@@ -251,7 +251,10 @@
     const kay = kok.querySelector('.kt-kay'); kay.max = n; kay.value = D.i + 1;
     kok.querySelector('.kt-say').textContent = D.cift && P[D.i + 1] ? `${D.i + 1}-${D.i + 2} / ${n}` : `${D.i + 1} / ${n}`;
     imIsaretle();
-    const p0 = P[D.i]; yz(YER, { s: D.s, a: D.sabit || (p0 && p0.ilk) || 1 }); D.sabit = 0;   // döndürünce yer kaymasın
+    const p0 = P[D.i], yerA = D.sabit || (p0 && p0.ilk) || 1; yz(YER, { s: D.s, a: yerA }); D.sabit = 0;   // döndürünce yer kaymasın
+    // v74.1: en son kitap modunda okunduysa ana sayfadaki "Kur'an Oku" yine kitabı bu sayfada açar
+    try { localStorage.setItem('hv_son_okuma', JSON.stringify({ mod: 'kitap', s: D.s, ts: Date.now() })); } catch (e) {}
+    try { if (typeof hvSetLastRead === 'function') hvSetLastRead(D.s, null, yerA, false); } catch (e) {}
     hatimZamanla();
   }
   function hatimZamanla() {

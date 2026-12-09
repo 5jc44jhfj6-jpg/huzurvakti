@@ -1781,10 +1781,13 @@ function yaKuranYaz() {
   const alt = $('ya-kuran-alt'); if (!alt) return;
   if (son && son.surah) {
     const ad = son.name || ((sureBul(son.surah) || {}).name) || '';
-    alt.textContent = `${ad}${son.ayah > 1 ? ' · ' + son.ayah + '. âyet' : ''}`;
+    alt.textContent = `${sonKitapMi() ? '📖 Kitap · ' : ''}${ad}${son.ayah > 1 ? ' · ' + son.ayah + '. âyet' : ''}`;
   } else alt.textContent = 'Mushafla devam';
 }
+const sonKitapMi = () => { try { const o = JSON.parse(localStorage.getItem('hv_son_okuma') || 'null'), y = JSON.parse(localStorage.getItem('hv_kitap_yer') || 'null'); return !!(o && o.mod === 'kitap' && y && y.s && typeof window.hvKitapAc === 'function'); } catch (e) { return false; } };
 window.hvYaKuran = () => {
+  // v74.1: en son kitap modunda okuduysa kitap, kaldığı sayfada açılır
+  if (sonKitapMi()) { try { const y = JSON.parse(localStorage.getItem('hv_kitap_yer')); window.hvKitapAc(y.s); return; } catch (e) {} }
   const son = (typeof hvGetLastRead === 'function') ? hvGetLastRead() : null;
   if (son && son.surah) openSurahAt(son.surah, son.ayah || 1); else navigateTo('kurandua');
 };
@@ -1940,17 +1943,25 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
   const ilkSatir = (s, a) => { try { const m = (window.DIYANET_MEAL && typeof hvMeal === 'function') ? hvMeal(s, a) : ''; return m.length > 110 ? m.slice(0, 108).replace(/\s+\S*$/, '') + '…' : m; } catch (e) { return ''; } };
   function ciz() {
     const kok = $('yerimleri-root'); if (!kok) return;
-    const M = imler(), son = (typeof hvGetLastRead === 'function') ? hvGetLastRead() : null;
-    kok.innerHTML = (son && son.surah ? `<button class="yi-son" onclick="openSurahAt(${son.surah},${son.ayah || 1})"><span class="yi-son-ik">📍</span><span><small>Kaldığın yer</small><b>${esc(son.name || hvSurahName(son.surah))} Sûresi · ${son.ayah || 1}. âyet</b></span><i>Devam ›</i></button>` : '') +
-      (M.length ? `<div class="yi-say">${M.length} yer imi</div><div class="yi-liste">${M.map(x => { const m = ilkSatir(x.surah, x.ayah); return `
+    const TUM = imler(), son = (typeof hvGetLastRead === 'function') ? hvGetLastRead() : null;
+    const KL = klasorler(), sec = _imKl && (_imKl === 'yok' || KL.some(k => k.id === _imKl)) ? _imKl : '';
+    const M = sec ? TUM.filter(x => (x.kl && KL.some(k => k.id === x.kl) ? x.kl : 'yok') === sec) : TUM;
+    const say = (id) => TUM.filter(x => (x.kl && KL.some(k => k.id === x.kl) ? x.kl : 'yok') === id).length;
+    const klBul = (id) => KL.find(k => k.id === id);
+    const cubuk = TUM.length ? `<div class="ik-cubuk"><button class="${sec ? '' : 'on'}" onclick="hvImKlasorSec('')">Tümü <i>${TUM.length}</i></button>${KL.map(k => `<button class="${sec === k.id ? 'on' : ''}" onclick="hvImKlasorSec('${k.id}')">${esc(k.ik)} ${esc(k.ad)} <i>${say(k.id)}</i></button>`).join('')}${say('yok') && KL.length ? `<button class="${sec === 'yok' ? 'on' : ''}" onclick="hvImKlasorSec('yok')">📌 Klasörsüz <i>${say('yok')}</i></button>` : ''}<button class="ik-yeni" onclick="hvImKlasorYeni()">＋ Klasör</button></div>
+      ${say('yok') && !sec && window.hvImOtoDuzenle ? `<button class="ik-oto-dz" onclick="hvImOtoDuzenle()">✨ Klasörsüz ${say('yok')} yer imini konusuna göre düzenle</button>` : ''}
+      ${sec && sec !== 'yok' ? `<div class="ik-bas"><b>${esc(klBul(sec).ik)} ${esc(klBul(sec).ad)}</b><button onclick="hvImKlasorAd('${sec}')">✏️ Adı</button><button onclick="hvImKlasorSil('${sec}')">🗑️ Sil</button></div>` : ''}` : '';
+    kok.innerHTML = cubuk + (son && son.surah && !sec ? `<button class="yi-son" onclick="openSurahAt(${son.surah},${son.ayah || 1})"><span class="yi-son-ik">📍</span><span><small>Kaldığın yer</small><b>${esc(son.name || hvSurahName(son.surah))} Sûresi · ${son.ayah || 1}. âyet</b></span><i>Devam ›</i></button>` : '') +
+      (M.length ? `<div class="yi-say">${M.length} yer imi · eklediğin sırayla (en yeni üstte)</div><div class="yi-liste">${M.map(x => { const m = ilkSatir(x.surah, x.ayah); return `
         <div class="yi-kart" id="yi-${x.surah}-${x.ayah}">
           <button class="yi-git" onclick="hvImAcKapa(${x.surah},${x.ayah})">
             <span class="yi-no">${x.ayah}</span>
-            <span class="yi-m"><b>${esc(x.name || hvSurahName(x.surah))} Sûresi <em>${x.ayah}. âyet</em></b>${m ? `<span class="yi-meal">${esc(m)}</span>` : ''}<small>${tarih(x.ts)}</small></span>
+            <span class="yi-m"><b>${esc(x.name || hvSurahName(x.surah))} Sûresi <em>${x.ayah}. âyet</em></b>${m ? `<span class="yi-meal">${esc(m)}</span>` : ''}<small>${tarih(x.ts)}${x.kl && klBul(x.kl) && !sec ? ` · <span class="ik-rozet">${esc(klBul(x.kl).ik)} ${esc(klBul(x.kl).ad)}</span>` : ''}</small></span>
           </button>
+          <button class="yi-tasi" onclick="hvImKlasorSor(${x.surah},${x.ayah},1)" aria-label="Klasöre taşı">📁</button>
           <button class="yi-sil" onclick="hvImSil(${x.surah},${x.ayah})" aria-label="Sil">✕</button>
         </div>`; }).join('')}</div>`
-        : `<div class="yi-bos"><div class="yi-bos-ik">☆</div><b>Henüz yer imin yok</b><p>Okurken bir âyete <b>basılı tut</b> ya da dokunup <b>☆ Yer imi</b> de. Kaydettiğin âyetler burada alt alta durur.</p><button onclick="navigateTo('kurandua')">Kur'an'a git ›</button></div>`);
+        : sec ? `<div class="yi-bos"><div class="yi-bos-ik">📁</div><b>Bu klasör boş</b><p>Okurken bir âyete dokun → ☆ Yer imi → bu klasörü seç.</p></div>` : `<div class="yi-bos"><div class="yi-bos-ik">☆</div><b>Henüz yer imin yok</b><p>Okurken bir âyete <b>basılı tut</b> ya da dokunup <b>☆ Yer imi</b> de. Kaydettiğin âyetler burada alt alta durur.</p><button onclick="navigateTo('kurandua')">Kur'an'a git ›</button></div>`);
     if (!window.DIYANET_MEAL && M.length && typeof hvMealHazir === 'function') hvMealHazir().then((ok) => { if (ok && APP_STATE.currentPage === 'yerimleri') ciz(); }).catch(() => {});
   }
   window.hvImSil = (s, a) => {
@@ -2007,7 +2018,75 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
   if (typeof eskiT === 'function') window.hvToggleBookmark = function (s, a, btn) {
     const eskiBild = window.showToastNotification; window.showToastNotification = function () {};
     try { eskiT.apply(this, arguments); } finally { window.showToastNotification = eskiBild; }
-    try { pil(!!hvGetBookmarks()[s + ':' + a], s, a); } catch (e) {}
+    // v74.1: eklenince "hangi klasöre?" sorulur (kaldırılınca eskisi gibi küçük işaret)
+    try { const on = !!hvGetBookmarks()[s + ':' + a]; if (on) window.hvImKlasorSor(s, a); else pil(false, s, a); } catch (e) {}
+  };
+
+  /* ── v74.1 · YER İMİ KLASÖRLERİ: hv_im_klasorler = [{id, ad, ik}], her yer iminde kl alanı ── */
+  const KLA = 'hv_im_klasorler';
+  const IKONLAR = ['🌍', '🤲', '⏳', '💚', '📖', '🌙', '⚖️', '👨‍👩‍👧', '🕋', '✨', '💡', '🛡️'];
+  function klasorler() { try { const v = JSON.parse(localStorage.getItem(KLA) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function klYaz(L) { try { localStorage.setItem(KLA, JSON.stringify(L)); } catch (e) {} }
+  function imKlasorAta(s, a, kl) {
+    try { const m = hvGetBookmarks(), k = s + ':' + a; if (!m[k]) return; if (kl && kl !== 'yok') m[k].kl = kl; else delete m[k].kl; localStorage.setItem('hv_bookmarks', JSON.stringify(m)); } catch (e) {}
+    try { if (kl) localStorage.setItem('hv_im_son_kl', kl); } catch (e) {}
+  }
+  let _imKl = '';
+  window.hvImKlasorSec = (id) => { _imKl = id || ''; ciz(); };
+  function pencere(html) {
+    let p = $('ik-pen'); if (p) p.remove();
+    p = document.createElement('div'); p.id = 'ik-pen';
+    p.innerHTML = `<div class="ik-ic">${html}</div>`;
+    p.addEventListener('click', (e) => { if (e.target === p) kapat(); });
+    document.body.appendChild(p); requestAnimationFrame(() => p.classList.add('ac'));
+  }
+  function kapat() { const p = $('ik-pen'); if (p) { p.classList.remove('ac'); setTimeout(() => p.remove(), 200); } }
+  window.hvImKlasorKapat = kapat;
+  // Yer imi eklenince / 📁 ile: klasör seç
+  window.hvImKlasorSor = (s, a, tasi) => {
+    const KL = klasorler(), m = hvGetBookmarks()[s + ':' + a] || {}, simdiki = m.kl && KL.some(k => k.id === m.kl) ? m.kl : 'yok';
+    pencere(`<b class="ik-t">${tasi ? '📁 Klasöre taşı' : '⭐ Yer imine eklendi'} · ${esc(hvSurahName(s))} ${a}</b>
+      <p class="ik-p">${KL.length ? 'Hangi klasöre koyalım?' : 'İstersen bir klasör aç (ör. Yaratılış); konu konu ayrılsın.'}</p>
+      <div class="ik-cipler">${KL.map(k => `<button class="${simdiki === k.id ? 'on' : ''}" onclick="hvImKlasorKoy(${s},${a},'${k.id}')">${esc(k.ik)} ${esc(k.ad)}</button>`).join('')}
+        <button class="${simdiki === 'yok' && tasi ? 'on' : ''}" onclick="hvImKlasorKoy(${s},${a},'yok')">📌 Klasörsüz</button>
+        <button class="ik-yeni" onclick="hvImKlasorYeni(${s},${a})">＋ Yeni klasör</button></div>
+      <div class="ik-alt"><button onclick="hvImKlasorKapat()">${tasi ? 'Vazgeç' : 'Tamam'}</button>${tasi ? '' : '<button onclick="hvImKlasorKapat();hvYerImleri()">Yer imlerim ›</button>'}</div>`);
+  };
+  window.hvImKlasorKoy = (s, a, kl) => {
+    imKlasorAta(s, a, kl); kapat();
+    const k = klasorler().find(x => x.id === kl);
+    try { hvToast('⭐ Kaydedildi', k ? `${k.ik} ${k.ad} klasörüne` : 'Klasörsüz'); } catch (e) {}
+    if (APP_STATE.currentPage === 'yerimleri') ciz();
+  };
+  // Yeni klasör (ad + simge); s,a verilmişse yer imi hemen oraya konur
+  window.hvImKlasorYeni = (s, a, eskiId) => {
+    const eski = eskiId ? klasorler().find(k => k.id === eskiId) : null;
+    window._ikIk = eski ? eski.ik : IKONLAR[klasorler().length % IKONLAR.length];
+    pencere(`<b class="ik-t">${eski ? '✏️ Klasörün adı' : '＋ Yeni klasör'}</b>
+      <input id="ik-ad" class="ik-girdi" maxlength="24" placeholder="Örn. Yaratılış, Dualar, Ahiret" value="${eski ? esc(eski.ad) : ''}">
+      <div class="ik-ikon">${IKONLAR.map(i => `<button class="${i === window._ikIk ? 'on' : ''}" onclick="window._ikIk='${i}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${i}</button>`).join('')}</div>
+      <div class="ik-alt"><button onclick="hvImKlasorKapat()">Vazgeç</button><button class="ana" onclick="hvImKlasorOlustur(${s || 0},${a || 0},'${eskiId || ''}')">${eski ? 'Kaydet' : 'Oluştur'}</button></div>`);
+    setTimeout(() => { const i = $('ik-ad'); if (i) i.focus(); }, 250);
+  };
+  window.hvImKlasorOlustur = (s, a, eskiId) => {
+    const ad = (($('ik-ad') || {}).value || '').trim(); if (!ad) { const i = $('ik-ad'); if (i) i.focus(); return; }
+    const L = klasorler();
+    if (eskiId) { const k = L.find(x => x.id === eskiId); if (k) { k.ad = ad; k.ik = window._ikIk || k.ik; } klYaz(L); kapat(); ciz(); return; }
+    const id = 'k' + Date.now().toString(36);
+    L.push({ id, ad, ik: window._ikIk || '📁' }); klYaz(L);
+    if (s && a) { window.hvImKlasorKoy(s, a, id); return; }
+    kapat(); _imKl = id; ciz();
+  };
+  window.hvImKlasorAd = (id) => window.hvImKlasorYeni(0, 0, id);
+  window.hvImKlasorSil = (id) => {
+    const k = klasorler().find(x => x.id === id); if (!k) return;
+    pencere(`<b class="ik-t">🗑️ "${esc(k.ad)}" silinsin mi?</b><p class="ik-p">İçindeki yer imleri silinmez, "Klasörsüz"e geçer.</p>
+      <div class="ik-alt"><button onclick="hvImKlasorKapat()">Vazgeç</button><button class="ana kirmizi" onclick="hvImKlasorSilEvet('${id}')">Klasörü sil</button></div>`);
+  };
+  window.hvImKlasorSilEvet = (id) => {
+    klYaz(klasorler().filter(k => k.id !== id));
+    try { const m = hvGetBookmarks(); Object.values(m).forEach(x => { if (x.kl === id) delete x.kl; }); localStorage.setItem('hv_bookmarks', JSON.stringify(m)); } catch (e) {}
+    kapat(); _imKl = ''; ciz();
   };
 })();
 
@@ -2161,7 +2240,7 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
         D.tamam[n] = 1; const a = D.ara[n]; if (!bas || a[0] < bas) bas = a[0]; if (a[1] > son) son = a[1];
       } else if (!gorunur && r.top >= kr.bottom) break;   // aşağıdakiler henüz gelmedi
     }
-    if (bas) isaretle(D.sid, bas, son);
+    if (bas) { isaretle(D.sid, bas, son); try { localStorage.setItem('hv_son_okuma', JSON.stringify({ mod: 'normal', s: D.sid, ts: Date.now() })); } catch (e) {} }   // v74.1
   }
   setInterval(() => { try { if (izD) izKontrol(); } catch (e) {} }, 700);
   function ilerle() {

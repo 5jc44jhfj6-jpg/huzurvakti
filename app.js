@@ -28,6 +28,8 @@ const APP_STATE = {
   notifyAyetSaat: 8,     // saat (0-23)
   sabahAlarm: false,     // v66.4: sabah ezanı alarmı (kullanıcının seçtiği saatte ezan sesiyle)
   sabahAlarmSaat: '06:30',
+  sabahSessiz: true,     // v74.1: telefon sessizdeyken de çalsın (yeni uygulamalarda)
+  sabahAlarmSes: 'zil',  // v74.1: 'zil' (sabah zili) | 'ezan'
   lightTheme: false,
   temaModu: 'acik',    // v67.5: varsayılan hep açık (krem); vakte göre / hep koyu Ayarlar'dan
   bigText: false,
@@ -306,6 +308,8 @@ function saveSettings() {
     notifyAyetSaat: APP_STATE.notifyAyetSaat,
     sabahAlarm: APP_STATE.sabahAlarm,
     sabahAlarmSaat: APP_STATE.sabahAlarmSaat,
+    sabahSessiz: APP_STATE.sabahSessiz,
+    sabahAlarmSes: APP_STATE.sabahAlarmSes,
     lightTheme: APP_STATE.lightTheme,
     temaModu: APP_STATE.temaModu || 'oto',
     bigText: APP_STATE.bigText,
@@ -871,7 +875,7 @@ function hvSabahAlarmBilgiYaz() {
   if (g) {
     html += `<div>🕌 ${gunAd}: İmsak <b>${g.imsak}</b> · Güneş <b>${g.gunes}</b></div>`;
     if (acik) {
-      html += `<div>⏰ Ezan <b>${g.alarm}</b>'de okunacak` +
+      html += (hvSessizAlarmKullan() && APP_STATE.sabahAlarmSes !== 'ezan' ? `<div>⏰ Alarm <b>${g.alarm}</b>'de çalacak` : `<div>⏰ Ezan <b>${g.alarm}</b>'de okunacak`) +
         (g.kaydi ? (g.erken ? ` <span class="sa-uyari">(seçtiğin ${g.secilen} İmsak'tan önce; sabah vakti girince)</span>`
                             : ` <span class="sa-uyari">(seçtiğin ${g.secilen} güneşe çok yakın/sonra; güneşten ${HV_SABAH_PAY} dk önce)</span>`) : '') + '</div>';
     }
@@ -880,10 +884,13 @@ function hvSabahAlarmBilgiYaz() {
   }
   if (typeof hvHasNativeNotifications === 'function' && !hvHasNativeNotifications()) {
     html += `<div class="sa-uyari">⚠️ Alarm, telefona kurulu Namaz Dostu uygulamasında çalışır (tarayıcıda çalmaz).</div>`;
+  } else if (acik && hvSessizAlarmKullan()) {
+    html += `<div class="sa-not">🔔 Telefon sessizdeyken de alarm gibi çalar.</div>`;
   } else if (acik) {
     html += `<div class="sa-not">📵 Telefon sessiz moddaysa bildirim sesi çıkmaz.</div>`;
   }
   el.innerHTML = html;
+  try { hvSessizAlarmUI(); } catch (e) {}
 }
 window.hvSabahAlarmBilgiYaz = hvSabahAlarmBilgiYaz;
 /* Sabah vakti panelinden ayara git */
@@ -909,7 +916,10 @@ function scheduleNativePrayerNotifications() {
 
   const vakitAcik = !!APP_STATE.notifyEnabled;
   const alarmAcik = !!APP_STATE.sabahAlarm && hvSaatDk(APP_STATE.sabahAlarmSaat) !== null;   // v66.4
-  if (!vakitAcik && !alarmAcik) { updateNotifyStatusUI(0); return 0; }
+  // v74.1: telefon sessizdeyken de çalan sabah alarmı (iOS 26 AlarmKit / Android alarm kanalı) — yeni uygulamalarda
+  const sessiz = alarmAcik && hvSessizAlarmKullan();
+  const sessizListe = [];
+  if (!vakitAcik && !alarmAcik) { hvSessizAlarmGonder(false, []); updateNotifyStatusUI(0); return 0; }
 
   const sched = hvNativeHandler('schedule-local-notification');
   if (!sched) { updateNotifyStatusUI(0); return 0; }
@@ -948,7 +958,11 @@ function scheduleNativePrayerNotifications() {
       if (g) {
         const at = new Date(day);
         at.setHours(Math.floor(g.alarmDk / 60), g.alarmDk % 60, 0, 0);
-        if (at.getTime() > now + 20000) {
+        if (at.getTime() > now + 20000 && sessiz) {
+          // sessizde de çalan gerçek alarm: telefonun alarmı gibi (bildirim kurulmaz, iki kez çalmasın)
+          if (sessizListe.length < 30) sessizListe.push({ ts: Math.floor(at.getTime() / 1000), baslik: `Sabah namazı · Güneş ${g.gunes}` });
+          daysCovered.add(`${day.getFullYear()}${hvPad2(day.getMonth() + 1)}${hvPad2(day.getDate())}`);
+        } else if (at.getTime() > now + 20000) {
           const dayKey = `${day.getFullYear()}${hvPad2(day.getMonth() + 1)}${hvPad2(day.getDate())}`;
           try {
             kur.postMessage({
@@ -1184,17 +1198,74 @@ function scheduleNativePrayerNotifications() {
     }
   } catch (e) {}
 
+  // v74.1: Sûre/Dua Öğren tekrar hatırlatmaları (öğrendikten 1, 3, 7 gün sonra akşam 20:00)
+  try {
+    const T = JSON.parse(localStorage.getItem('hv_og_tekrar') || '{}');
+    Object.keys(T).forEach((k) => {
+      const o = T[k];
+      if (!o || !o.zaman || o.zaman <= now + 60000 || o.zaman > now + 30 * 864e5 || count >= hvEnCok) return;
+      kur.postMessage({ id: 'hv_tekrar_' + k.slice(0, 40), title: '🔁 Tekrar zamanı', body: `${o.ad} — unutmaman için 1 dakikalık tekrar.`,
+        timestamp: Math.floor(o.zaman / 1000), sound: 'default' });
+      count++;
+    });
+  } catch (e) {}
+
   // v72.6: plan modunda hepsi tek mesajla gider (telefon kendisi sırayla kurar)
   if (hvPlan) {
     try { hvPlanH.postMessage(JSON.stringify(hvPlan)); }
     catch (e) { hvPlan.forEach(m => { try { sched.postMessage(m); } catch (e2) {} }); }
   }
 
+  hvSessizAlarmGonder(sessiz, sessizListe);   // v74.1
+
   try { localStorage.setItem('hv_notif_count', String(count)); } catch (e) {}
   updateNotifyStatusUI(count, daysCovered.size);
   return count;
 }
 window.scheduleNativePrayerNotifications = scheduleNativePrayerNotifications;
+
+/* v74.1 — Sessizde de çalan sabah alarmı
+   Telefonun yeni uygulaması 'sessiz-alarm' köprüsünü sunar (iPhone: iOS 26 AlarmKit, Android: alarm kanalı).
+   Açıkken sabah alarmı normal bildirim yerine gerçek alarm olarak kurulur: sessiz modda da çalar, "Kapat" ile susar.
+   Ses: 'zil' (yumuşak sabah zili, varsayılan) ya da 'ezan'. */
+function hvSessizAlarmDestek() { return !!(window.hvSessizAlarmVar && hvNativeHandler('sessiz-alarm')); }
+function hvSessizAlarmKullan() { return hvSessizAlarmDestek() && APP_STATE.sabahSessiz !== false; }
+// v74.1: 5 alarm sesi — telefon uygulamasındaki dosya adları
+const HV_ALARM_SESLERI = { zil: 'sabah_zil', kus: 'kus_civiltisi', bulbul: 'bulbul', can: 'kristal_can', melodi: 'melodi', klasik: 'klasik_alarm', ezan: 'ezan' };
+function hvAlarmSesi() { return HV_ALARM_SESLERI[APP_STATE.sabahAlarmSes] ? APP_STATE.sabahAlarmSes : 'zil'; }
+function hvSessizAlarmGonder(acik, liste) {
+  if (!hvSessizAlarmDestek()) return;
+  const s = hvAlarmSesi();
+  // ezan: Ayarlar'da seçilen ezan sesi (ezan, ezan2…)
+  const dosya = s === 'ezan' ? (typeof hvEzanBildirimSesi === 'function' ? hvEzanBildirimSesi() : 'ezan') : HV_ALARM_SESLERI[s];
+  try { hvNativeHandler('sessiz-alarm').postMessage({ acik: !!acik, ses: s, dosya: dosya, liste: acik ? liste : [] }); } catch (e) {}
+}
+window.hvSessizAlarmDurum = function (d) {
+  try {
+    if (d && d.izin === false) showToastNotification('⏰ Alarm izni gerekli', 'Sessizde de çalması için telefon ayarlarından Namaz Dostu\'na "Alarmlar" izni ver.');
+  } catch (e) {}
+};
+window.hvSessizAlarmDestek = hvSessizAlarmDestek;
+function hvSessizAlarmUI() {
+  const var_ = hvSessizAlarmDestek(), acik = !!APP_STATE.sabahAlarm;
+  const r1 = document.getElementById('sabah-sessiz-row'), r2 = document.getElementById('sabah-ses-row'), b = document.getElementById('sabah-zil-dinle');
+  if (r1) r1.style.display = var_ && acik ? 'flex' : 'none';
+  if (r2) r2.style.display = var_ && acik && APP_STATE.sabahSessiz !== false ? '' : 'none';
+  if (b) b.style.display = var_ ? '' : 'none';
+  const t = document.getElementById('sabah-sessiz-toggle'); if (t) t.checked = APP_STATE.sabahSessiz !== false;
+  const s = document.getElementById('sabah-alarm-ses'); if (s) s.value = hvAlarmSesi();
+}
+window.hvSessizAlarmUI = hvSessizAlarmUI;
+let _hvZilSes = null;
+window.hvSabahZilDinle = function () {
+  try {
+    if (_hvZilSes && !_hvZilSes.paused) { _hvZilSes.pause(); _hvZilSes = null; return; }
+    const s = hvAlarmSesi();
+    if (s === 'ezan') { if (typeof testAdhanSound === 'function') testAdhanSound(); return; }
+    _hvZilSes = new Audio('ses/' + HV_ALARM_SESLERI[s] + '.mp3'); _hvZilSes.play().catch(() => {});
+    setTimeout(() => { if (_hvZilSes) { _hvZilSes.pause(); _hvZilSes = null; } }, 12000);
+  } catch (e) {}
+};
 
 // Ayarlar ekranındaki durum satırı
 function updateNotifyStatusUI(count, daysCovered) {
@@ -3613,10 +3684,21 @@ function setupSettingsListeners() {
     setTimeout(scheduleNativePrayerNotifications, 400);
     if (APP_STATE.sabahAlarm) {
       const g = hvSabahAlarmGunu(new Date(new Date().setHours(0, 0, 0, 0)));
-      showToastNotification('⏰ Sabah Ezanı', `Her sabah ${g ? g.alarm : APP_STATE.sabahAlarmSaat}'de ezan okunacak.`);
+      showToastNotification('⏰ Sabah Ezanı', `Her sabah ${g ? g.alarm : APP_STATE.sabahAlarmSaat}'de ${hvSessizAlarmKullan() && APP_STATE.sabahAlarmSes !== 'ezan' ? 'alarm çalacak' : 'ezan okunacak'}.`);
     } else {
       showToastNotification('⏰ Sabah Ezanı', 'Sabah ezanı alarmı kapatıldı.');
     }
+  });
+  // v74.1 — sessizde de çalsın + alarm sesi (yalnız yeni iOS/Android uygulamasında görünür)
+  document.getElementById('sabah-sessiz-toggle')?.addEventListener('change', (e) => {
+    APP_STATE.sabahSessiz = e.target.checked; saveSettings(); hvSessizAlarmUI();
+    if (APP_STATE.sabahAlarm) setTimeout(scheduleNativePrayerNotifications, 300);
+    showToastNotification('⏰ Sabah alarmı', e.target.checked ? 'Telefon sessizdeyken de çalacak.' : 'Normal bildirim olarak gelecek (sessizde çalmaz).');
+  });
+  document.getElementById('sabah-alarm-ses')?.addEventListener('change', (e) => {
+    APP_STATE.sabahAlarmSes = HV_ALARM_SESLERI[e.target.value] ? e.target.value : 'zil'; saveSettings();
+    try { if (_hvZilSes) { _hvZilSes.pause(); _hvZilSes = null; } window.hvSabahZilDinle(); } catch (err) {}   // seçince kısaca çalsın
+    if (APP_STATE.sabahAlarm) setTimeout(scheduleNativePrayerNotifications, 300);
   });
   document.getElementById('sabah-alarm-saat')?.addEventListener('change', (e) => {
     const v = hvSaatGecerli(e.target.value);
