@@ -41,6 +41,7 @@
 .kt-bas{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-style:italic;opacity:.62;border-bottom:1px solid var(--kt-cizgi);padding-bottom:5px;margin-bottom:10px;font-family:Lora,Georgia,serif;white-space:nowrap;overflow:hidden}
 .kt-ic{flex:1;min-height:0;overflow:hidden;font-family:var(--kt-font);font-size:var(--kt-fs);line-height:var(--kt-lh);font-weight:var(--kt-kalin);font-style:var(--kt-italik);text-align:left;overflow-wrap:break-word}
 .kt-ic p{margin:0}
+#kt.kt-yasla .kt-ic p.kt-p{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
 .kt-no{text-align:center;font-size:12px;opacity:.6;padding-top:6px;font-family:Lora,Georgia,serif}
 .kt-bos{background:var(--kt-kagit);opacity:.9}
 .kt-s{white-space:nowrap}
@@ -78,7 +79,15 @@
 .kt-liste .kt-ls button{text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;font-size:14px}
 .kt-liste .kt-ls button.on{background:var(--kt-vurgu2);color:#1b120b}
 .kt-liste .kt-ls button small{opacity:.65;margin-right:6px}
-.kt-yuk{margin:auto;opacity:.8;font-family:Outfit,system-ui,sans-serif}`;
+.kt-yuk{margin:auto;opacity:.8;font-family:Outfit,system-ui,sans-serif}
+.kt-tamb{display:none}
+.kt-tamvar .kt-tamb{display:flex}
+#kt.kt-tam .kt-ust,#kt.kt-tam .kt-alt{position:absolute;left:0;right:0;z-index:2;background:linear-gradient(var(--kt-arka),rgba(0,0,0,0));transition:opacity .35s}
+#kt.kt-tam .kt-ust{top:0}
+#kt.kt-tam .kt-alt{bottom:0;background:linear-gradient(rgba(0,0,0,0),var(--kt-arka))}
+#kt.kt-tam.kt-gizle .kt-ust,#kt.kt-tam.kt-gizle .kt-alt{opacity:0;pointer-events:none}
+#kt.kt-tam.kt-gizle{cursor:none}
+#kt.kt-tam .kt-alan{padding:14px 18px}`;
 
   /* ── durum ── */
   const D = { s: 1, sayfalar: [], i: 0, cift: false, olc: null, isTm: 0, okundu: {}, boyutAnah: '' };
@@ -88,6 +97,7 @@
     const b = (window.hvOkumaGorunumBilgi && window.hvOkumaGorunumBilgi()) || { z: '#fbf3e3', y: '#2b1d14', v: '#a0662a', ton: '#fbf3e3', doku: '', koyu: false, font: '', k: false, i: false, fs: 20 };
     return b;
   }
+  function yaslaAcik() { const v = yk('hv_kitap_yasla', null); return v === null ? (window.innerWidth > window.innerHeight && window.innerWidth >= 600) : !!v; }
   function stilUygula() {
     const b = bilgi(), st = kok.style;
     const kisa = window.innerHeight < 520 && window.innerWidth > window.innerHeight;   // yan çevrilmiş telefon: sayfa alçak, yazı biraz küçülür
@@ -109,6 +119,7 @@
     st.setProperty('--kt-lh', lh + 'px');
     st.setProperty('--kt-lhpx', lh + 'px');
     kok.classList.toggle('kt-cizgili', !!yk(CIZ, false));
+    kok.classList.toggle('kt-yasla', yaslaAcik());   // iki yana yasla: varsayılan bilgisayar/yan ekranda açık, dar telefonda kapalı (boşluk açılmasın)
     if (!b.font) { try { if (!document.getElementById('kt-lora')) { const l = document.createElement('link'); l.id = 'kt-lora'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap'; document.head.appendChild(l); } } catch (e) {} }
     return [fs, b.font, b.k, b.i, b.fs].join('|');
   }
@@ -282,6 +293,7 @@
     const p = kok.querySelector('.kt-pan'), b = bilgi(), cz = !!yk(CIZ, false);
     p.innerHTML = `
       <div class="kt-sat"><span>Yazı boyutu</span><button class="kt-k" onclick="hvKitapBoyut(-1)">A−</button><b>${b.fs}</b><button class="kt-k" onclick="hvKitapBoyut(1)">A+</button></div>
+      <div class="kt-sat"><span>İki yana yasla</span><button class="kt-an ${yaslaAcik() ? 'on' : ''}" onclick="hvKitapYasla()" aria-label="İki yana yasla"></button></div>
       <div class="kt-sat"><span>Çizgili sayfa</span><button class="kt-an ${cz ? 'on' : ''}" onclick="hvKitapCizgi()" aria-label="Çizgili sayfa"></button></div>
       <div class="kt-sat"><button class="kt-genis" onclick="hvKitapRenk()">🎨 Renk, yazı tipi, kalın/italik ›</button></div>`;
   }
@@ -291,6 +303,7 @@
     try { if (window.hvOkumaBoyut) window.hvOkumaBoyut(d); else if (typeof adjustQuranFontSize === 'function') adjustQuranFontSize(d * 2); } catch (e) {}
     yenidenSayfala(a); panelCiz();
   };
+  window.hvKitapYasla = () => { yz('hv_kitap_yasla', !yaslaAcik()); stilUygula(); panelCiz(); };
   window.hvKitapCizgi = () => { yz(CIZ, !yk(CIZ, false)); stilUygula(); panelCiz(); };
   window.hvKitapRenk = () => { window.hvKitapPanel(true); try { window.hvOkumaRenk(); } catch (e) {} };
   // okuma görünümü panelinde (renk.js) yapılan her değişiklik kitaba da anında yansısın
@@ -321,12 +334,36 @@
   };
   window.hvKitapSureSec = (s) => { window.hvKitapListe(true); sureAc(s, 1); };
 
+  /* ── tam ekran (bilgisayar / tablet): üst ve alt çubuk 2,5 sn hareketsizlikte kaybolur, fare oynayınca geri gelir ── */
+  const tamEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const tamDestek = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  let gizT = 0;
+  function cubukGoster() {
+    if (!kok) return; kok.classList.remove('kt-gizle'); clearTimeout(gizT);
+    if (kok.classList.contains('kt-tam')) gizT = setTimeout(() => { if (kok && !kok.querySelector('.kt-pan.ac') && !kok.querySelector('.kt-liste.ac')) kok.classList.add('kt-gizle'); }, 2500);
+  }
+  function tamDegisti() {
+    if (!kok) return;
+    const ac = tamEl() === kok; kok.classList.toggle('kt-tam', ac);
+    if (!ac) { kok.classList.remove('kt-gizle'); clearTimeout(gizT); } else cubukGoster();
+    boyutDegisti();   // çubuklar yer değiştirdi: sayfa boyu değişti, yeniden sayfala
+  }
+  window.hvKitapTam = () => {
+    if (!kok) return;
+    try {
+      if (tamEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (kok.requestFullscreen || kok.webkitRequestFullscreen).call(kok);
+    } catch (e) {}
+  };
+  document.addEventListener('fullscreenchange', tamDegisti); document.addEventListener('webkitfullscreenchange', tamDegisti);
+
   /* ── aç / kapa ── */
   let gecmis = false;
   function kapat(gecmistenMi) {
     if (!kok) return;
     clearTimeout(D.isTm);
     window.removeEventListener('resize', boyutDegisti); window.removeEventListener('keydown', tus); window.removeEventListener('popstate', geriTus);
+    try { if (tamEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
     const k = kok; kok = null; D.olc = null; k.classList.remove('ac'); setTimeout(() => k.remove(), 200);
     if (gecmis && !gecmistenMi) { gecmis = false; try { history.back(); } catch (e) {} } else gecmis = false;
   }
@@ -338,17 +375,19 @@
     if (!kok) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); ileri(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); geri(); }
-    else if (e.key === 'Escape') kapat(false);
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); window.hvKitapTam(); }
+    else if (e.key === 'Escape' && !tamEl()) kapat(false);
   }
   window.hvKitapAc = async (s) => {
     try { if (typeof hvKrOyna === 'function') hvKrOyna(true); } catch (e) {}
     if (!document.getElementById('kt-stil')) { const st = document.createElement('style'); st.id = 'kt-stil'; st.textContent = CSS; document.head.appendChild(st); }
     if (kok) kapat(true);
-    kok = document.createElement('div'); kok.id = 'kt';
+    kok = document.createElement('div'); kok.id = 'kt'; kok.lang = 'tr';
     kok.innerHTML = `
       <div class="kt-ust">
         <button class="kt-yb" onclick="hvKitapKapat()" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="kt-ad" onclick="hvKitapListe()"></button>
+        <button class="kt-yb kt-tamb" onclick="hvKitapTam()" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <button class="kt-yb" onclick="hvKitapPanel()" aria-label="Görünüm" style="font:600 17px Lora,serif">Aa</button>
       </div>
       <div class="kt-alan"><div class="kt-kitap"><div class="kt-sayfa"><div class="kt-yuk">Meâl yükleniyor…</div></div></div></div>
@@ -356,6 +395,8 @@
       <div class="kt-pan"></div>
       <div class="kt-liste"><div class="kt-ust"><button class="kt-yb" onclick="hvKitapListe(true)" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="kt-ad" style="pointer-events:none">Sûre seç</div><span class="kt-yb"></span></div><div class="kt-ls"></div></div>`;
     document.body.appendChild(kok);
+    if (tamDestek() && window.innerWidth >= 600) kok.classList.add('kt-tamvar');
+    kok.addEventListener('mousemove', cubukGoster); kok.addEventListener('touchstart', cubukGoster, { passive: true });
     stilUygula();
     requestAnimationFrame(() => kok && kok.classList.add('ac'));
     try { history.pushState({ kt: 1 }, ''); gecmis = true; } catch (e) {}
