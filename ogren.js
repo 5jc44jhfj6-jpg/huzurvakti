@@ -83,7 +83,10 @@
   /* ── çizim ── */
   function cubuk() {
     const y = yer(S.adim);
+    // v74.3: adımlar adıyla görünür, istediğine dokunup geri/ileri gidilir
+    const KISA = { 2: 'Âyet âyet', 3: 'Birleştir', 4: 'Dene', 1: 'Hepsi', 5: 'Bitti' };
     return `<div class="ad-cubuk">${SIRA.map((a, n) => `<i class="${n + 1 < y ? 'on' : n + 1 === y ? 'su' : ''}" onclick="hvAdAdim(${a})" title="${ADIMLAR[a - 1][1]}"></i>`).join('')}</div>
+      <div class="ad-sekme">${SIRA.map((a, n) => `<button class="${a === S.adim ? 'on' : n + 1 < y ? 'gecti' : ''}" onclick="hvAdAdim(${a})">${n + 1}. ${KISA[a]}</button>`).join('')}</div>
       <div class="ad-bas"><b>${ADIMLAR[S.adim - 1][0]} ${y}. adım · ${ADIMLAR[S.adim - 1][1]}</b>${ADIMLAR[S.adim - 1][2] ? `<small>${ADIMLAR[S.adim - 1][2]}</small>` : ''}</div>`;
   }
   function sesYok() { return sesVar() ? '' : '<div class="ad-not">Bu dua Kur\'an\'dan olmadığı için hoca sesi yok. Okunuşa bakarak sesli tekrar et.</div>'; }
@@ -106,11 +109,14 @@
         <div class="ad-iki"><button class="ad-geri" onclick="hvAdGit(${i - 1})" ${i === 0 ? 'disabled' : ''}>←</button><button class="ad-ileri" onclick="hvAdGit(${i + 1})">${i === N - 1 ? 'Hepsini öğrendim → Birleştir' : 'Bu âyeti öğrendim →'}</button></div>`;
     } else if (S.adim === 3) {
       const k = Math.max(1, Math.min(S.k, N));
-      h += `<div class="ad-no">Şimdi: ${k === 1 ? '1' : Array.from({ length: k }, (_, n) => n + 1).join(' + ')} birlikte</div>
-        <div class="ad-tum">${P().map((_, i) => ayetHtml(i, i < k - 1 ? '' : i === k - 1 ? 'yeni' : 'soluk')).join('')}</div>
-        ${sesVar() ? `<div class="ad-kont"><button data-ses="b" onclick="hvAdCal('b')">▶ Bunları dinle</button><button data-ses="by" onclick="hvAdCal('by')">🐢 Yavaş</button></div>` : ''}
+      // v74.2: düğmeler hep üstte (aşağı inmeye gerek yok); okunan âyetler altında, sıradakiler en altta soluk
+      h += `<div class="ad-no">Şimdi: ${k === 1 ? '1' : Array.from({ length: k }, (_, n) => n + 1).join(' + ')} birlikte · ${k} / ${N}</div>
+        <div class="ad-ust-dug">
+          ${sesVar() ? `<div class="ad-kont"><button data-ses="b" onclick="hvAdCal('b')">▶ Bunları dinle</button><button data-ses="by" onclick="hvAdCal('by')">🐢 Yavaş</button></div>` : ''}
+          <div class="ad-iki"><button class="ad-geri" onclick="hvAdBirGeri()" title="Bir âyet geri">←</button><button class="ad-ileri" onclick="hvAdBirlestir()">${k >= N ? 'Akıcı okudum → Kendini dene' : 'Akıcı okudum, bir âyet ekle →'}</button></div>
+        </div>
         <div class="ad-ipucu">Önce dinle, sonra kendin sesli oku. Bir âyete dokunursan yalnız o okunur.</div>
-        <button class="ad-ileri" onclick="hvAdBirlestir()">${k >= N ? 'Akıcı okudum → Kendini dene' : 'Akıcı okudum, bir âyet ekle →'}</button>`;
+        <div class="ad-tum">${P().map((_, i) => ayetHtml(i, i < k - 1 ? '' : i === k - 1 ? 'yeni' : 'soluk')).join('')}</div>`;
     } else if (S.adim === 4) {
       const sira = S.tur ? S.takil.slice() : P().map((_, n) => n);
       if (!S.sira || S.sira.join() !== sira.join()) { S.sira = sira; S.j = 0; }
@@ -168,10 +174,11 @@
     };
     tur1();
   }
-  window.hvAdAdim = (n) => { dur(); S.adim = Math.max(1, Math.min(5, n)); if (n === 3) S.k = Math.max(1, S.k || 1); if (n === 4) { S.tur = 0; S.j = 0; S.acik = {}; S.takil = []; S.sira = null; } durumYaz(); ciz(); ust(); };
+  window.hvAdAdim = (n) => { dur(); if (n === 2 && S.adim !== 2 && S.i >= P().length) S.i = P().length - 1; S.adim = Math.max(1, Math.min(5, n)); if (n === 3) S.k = Math.max(1, S.k || 1); if (n === 4) { S.tur = 0; S.j = 0; S.acik = {}; S.takil = []; S.sira = null; } durumYaz(); ciz(); ust(); };
+  window.hvAdBirGeri = () => { dur(); if (S.k > 1) { S.k--; durumYaz(); ciz(); } else { S.i = P().length - 1; hvAdAdim(2); } };
   window.hvAdBitir = () => { dur(); bitir(); };
   window.hvAdGit = (i) => { dur(); const N = P().length; if (i >= N) { hvAdAdim(3); S.k = 1; durumYaz(); ciz(); return; } S.i = Math.max(0, i); durumYaz(); ciz(); };
-  window.hvAdBirlestir = () => { dur(); const N = P().length; if (S.k >= N) { hvAdAdim(4); return; } S.k++; durumYaz(); ciz(); };
+  window.hvAdBirlestir = () => { dur(); const N = P().length; if (S.k >= N) { hvAdAdim(4); return; } S.k++; durumYaz(); ciz(); try { const u = document.querySelector('#ad-kok .ad-ust-dug'); if (u) u.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} };
   window.hvAdAc = (i, n) => { S.acik[i + ':' + n] = 1; ciz(); };
   window.hvAdHepsiniAc = (i) => { String(P()[i].ok || '').split(/\s+/).forEach((_, n) => { S.acik[i + ':' + n] = 1; }); ciz(); };
   window.hvAdDene = (bildi) => {
@@ -236,7 +243,17 @@
     // Listeye dönerken sesi durdur
     const eskiR = window.renderEzber;
     try { const n = window.navigateTo; if (typeof n === 'function' && !n._ad) { window.navigateTo = function (id) { if (id !== 'ezber' && calan) dur(); const r = n.apply(this, arguments); if (id === 'ezber') setTimeout(tekrarKarti, 60); return r; }; window.navigateTo._ad = 1; } } catch (e) {}
-    if (typeof eskiR === 'function' && !eskiR._ad) { window.renderEzber = function () { if (calan) dur(); const r = eskiR.apply(this, arguments); setTimeout(tekrarKarti, 30); return r; }; window.renderEzber._ad = 1; }
+    if (typeof eskiR === 'function' && !eskiR._ad) { window.renderEzber = function () { if (calan) dur(); const son = K(); const r = eskiR.apply(this, arguments); setTimeout(tekrarKarti, 30); if (son) setTimeout(() => listeyeKonumlan(son), 120); return r; }; window.renderEzber._ad = 1; }
+  }
+
+  /* v74.4: "Listeye dön" → liste başına değil, açtığın sûrenin/duanın olduğu yere */
+  function listeyeKonumlan(k) {
+    try {
+      const ad = k.baslik, b = [...document.querySelectorAll('#ezber-root [onclick*="hvEzAc"]')].filter((x) => !x.closest('.ez2-devam, .ad-tekrar') && !x.classList.contains('ez2-devam')).find((x) => (x.getAttribute('onclick') || '').indexOf("'" + ad.replace(/'/g, "\\'") + "'") >= 0 || (x.getAttribute('onclick') || '').indexOf(ad) >= 0);
+      if (!b) return;
+      b.scrollIntoView({ block: 'center', behavior: 'auto' });
+      b.classList.add('ad-son-acilan'); setTimeout(() => b.classList.remove('ad-son-acilan'), 1800);
+    } catch (e) {}
   }
 
   /* Öğren listesinin üstünde: tekrar zamanı gelenler */
