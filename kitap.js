@@ -81,6 +81,16 @@
 .kt-liste .kt-ls button small{opacity:.65;margin-right:6px}
 .kt-yuk{margin:auto;opacity:.8;font-family:Outfit,system-ui,sans-serif}
 .kt-tamb{display:none}
+.kt-a.kt-sec{background:var(--kt-daire);box-shadow:0 0 0 2px var(--kt-daire);border-radius:4px}
+.kt-d.kt-im{background:var(--kt-vurgu);color:var(--kt-kagit-renk,#fffaf0)}
+.kt-am{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 64px);transform:translateX(-50%);width:min(420px,calc(100vw - 24px));background:#fffaf0;color:#2b1d14;border-radius:18px;
+  box-shadow:0 14px 36px rgba(0,0,0,.4);padding:12px;font-family:Outfit,system-ui,sans-serif;animation:ktAm .18s ease-out}
+@keyframes ktAm{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.kt-am b{display:block;font-size:14px;margin:0 4px 8px}
+.kt-am .kt-amd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kt-am .kt-amd button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:12px;background:#f6ecd8 !important;font-size:12px;white-space:nowrap;font-weight:600;color:#4a2e12 !important}
+.kt-am .kt-amd button i{font-style:normal;font-size:20px;line-height:1}
+.kt-am .kt-amd button.on{background:#e8c879 !important}
 .kt-tamvar .kt-tamb{display:flex}
 #kt.kt-tam .kt-ust,#kt.kt-tam .kt-alt{position:absolute;left:0;right:0;z-index:2;background:linear-gradient(var(--kt-arka),rgba(0,0,0,0));transition:opacity .35s}
 #kt.kt-tam .kt-ust{top:0}
@@ -105,6 +115,7 @@
     const lh = Math.round(fs * 1.7);
     st.setProperty('--kt-kagit', (b.doku ? b.doku + ', ' : '') + b.ton);
     st.setProperty('--kt-yazi', b.y);
+    st.setProperty('--kt-kagit-renk', b.z);
     st.setProperty('--kt-vurgu', b.v);
     st.setProperty('--kt-vurgu2', b.koyu ? b.v : '#e2b45e');
     st.setProperty('--kt-daire', rgba(b.v, b.koyu ? 0.16 : 0.1));
@@ -147,6 +158,7 @@
     p.innerHTML = '<div class="kt-bas"><span>x</span></div><div class="kt-ic"></div><div class="kt-no">0</div>';
     kok.appendChild(p); D.olc = p; return p.querySelector('.kt-ic');
   }
+  function ayetSpan(a) { const sp = document.createElement('span'); sp.className = 'kt-a'; sp.dataset.b = a.b; sp.dataset.e = a.s; return sp; }
   function sayfala(s) {
     const ic = olcSayfa(), L = ayetler(s), S = sure(s), sayfalar = [];
     const tasti = () => ic.scrollHeight > ic.clientHeight + 1;
@@ -160,7 +172,7 @@
     for (const a of L) {
       if (!ilk) ilk = a.b;
       const k = a.t.split(/\s+/).filter(Boolean);
-      const sp = document.createElement('span');
+      const sp = ayetSpan(a);
       sp.innerHTML = `<span class="kt-s"><span class="kt-d">${a.no}</span>${esc(k[0] || '')}</span>${k.length > 1 ? ' ' + esc(k.slice(1).join(' ')) : ''} `;
       par.appendChild(sp);
       if (!tasti()) { bitenler.push([a.b, a.s]); continue; }
@@ -176,7 +188,7 @@
         kapat();
         // kalan kelimeler sonraki sayfa(lar)a — çok uzun âyet birden çok sayfaya taşabilir
         while (kalan.length) {
-          const sp2 = document.createElement('span'); par.appendChild(sp2);
+          const sp2 = ayetSpan(a); par.appendChild(sp2);
           sp2.textContent = kalan.join(' ') + ' ';
           if (!tasti()) { bitenler.push([a.b, a.s]); if (!ilk) ilk = a.b; break; }
           let lo2 = 1, hi2 = kalan.length, en2 = 1;
@@ -193,7 +205,7 @@
         if (tasti()) {   // yeni sayfaya da sığmıyor: bölerek
           sp.remove(); let kal = k.slice(0); let ilkParca = true;
           while (kal.length) {
-            const sp3 = document.createElement('span'); par.appendChild(sp3);
+            const sp3 = ayetSpan(a); par.appendChild(sp3);
             const yaz = (n) => { sp3.innerHTML = ilkParca ? `<span class="kt-s"><span class="kt-d">${a.no}</span>${esc(kal[0])}</span>${n > 1 ? ' ' + esc(kal.slice(1, n).join(' ')) : ''} ` : esc(kal.slice(0, n).join(' ')) + ' '; };
             yaz(kal.length); if (!tasti()) { bitenler.push([a.b, a.s]); break; }
             let lo3 = 1, hi3 = kal.length, en3 = 1;
@@ -223,6 +235,7 @@
     return `<div class="kt-bas"><span>${esc(S.name)} Sûresi</span><span>Kur'an-ı Kerîm Meâli</span></div><div class="kt-ic">${p.html}</div><div class="kt-no">${no} / ${top}</div>`;
   }
   function goster(yon) {
+    ayetMenuKapat();
     const P = D.sayfalar, n = P.length; if (!n) return;
     if (D.cift) D.i -= D.i % 2;
     D.i = Math.max(0, Math.min(n - 1, D.i));
@@ -237,6 +250,7 @@
     kok.querySelector('.kt-ad').innerHTML = `${esc(S.name)} Sûresi<small>${D.s}. sûre ▾</small>`;
     const kay = kok.querySelector('.kt-kay'); kay.max = n; kay.value = D.i + 1;
     kok.querySelector('.kt-say').textContent = D.cift && P[D.i + 1] ? `${D.i + 1}-${D.i + 2} / ${n}` : `${D.i + 1} / ${n}`;
+    imIsaretle();
     const p0 = P[D.i]; yz(YER, { s: D.s, a: D.sabit || (p0 && p0.ilk) || 1 }); D.sabit = 0;   // döndürünce yer kaymasın
     hatimZamanla();
   }
@@ -357,6 +371,41 @@
   };
   document.addEventListener('fullscreenchange', tamDegisti); document.addEventListener('webkitfullscreenchange', tamDegisti);
 
+  /* ── âyete dokununca: yer imi · kaldığım yer · paylaş · kopyala (okuma ekranıyla aynı kayıtlar) ── */
+  const imler = () => { try { return JSON.parse(localStorage.getItem('hv_bookmarks') || '{}'); } catch (e) { return {}; } };
+  function imIsaretle() {
+    if (!kok) return; const M = imler();
+    kok.querySelectorAll('.kt-kitap .kt-a').forEach((el) => { const d = el.querySelector('.kt-d'); if (d) d.classList.toggle('kt-im', !!M[D.s + ':' + el.dataset.b]); });
+  }
+  function ayetMenuKapat() { if (!kok) return; const m = kok.querySelector('.kt-am'); if (m) m.remove(); kok.querySelectorAll('.kt-sec').forEach((x) => x.classList.remove('kt-sec')); }
+  function ayetMenu(b, e) {
+    ayetMenuKapat(); D.am = { b, e };
+    kok.querySelectorAll(`.kt-kitap .kt-a[data-b="${b}"]`).forEach((x) => x.classList.add('kt-sec'));
+    const on = !!imler()[D.s + ':' + b], ad = sure(D.s).name, no = b === e ? b : b + '-' + e;
+    const m = document.createElement('div'); m.className = 'kt-am';
+    m.innerHTML = `<b>${esc(ad)} Sûresi · ${no}. âyet</b><div class="kt-amd">
+      <button class="${on ? 'on' : ''}" onclick="hvKitapAyetIs('imi')"><i>${on ? '⭐' : '☆'}</i>${on ? 'Kaydedildi' : 'Yer imi'}</button>
+      <button onclick="hvKitapAyetIs('son')"><i>📍</i>Kaldığım yer</button>
+      <button onclick="hvKitapAyetIs('pay')"><i>↗</i>Paylaş</button>
+      <button onclick="hvKitapAyetIs('kop')"><i>⧉</i>Kopyala</button></div>`;
+    m.addEventListener('click', (ev) => ev.stopPropagation());
+    kok.appendChild(m);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {}
+  }
+  window.hvKitapAyetIs = (is) => {
+    const a = D.am; if (!a) return; const s = D.s, b = a.b;
+    if (is === 'imi') { try { hvToggleBookmark(s, b, null); } catch (e) {} imIsaretle(); ayetMenu(a.b, a.e); return; }
+    ayetMenuKapat();
+    if (is === 'son') { try { hvMarkLastRead(s, b, null); } catch (e) {} }
+    else if (is === 'pay') { try { window.hvShareAyah(s, b); } catch (e) {} }
+    else if (is === 'kop') {
+      const M = (window.DIYANET_MEAL && window.DIYANET_MEAL[String(s)]) || [];
+      const metin = `${M[b - 1] || ''}\n— ${sure(s).name} Sûresi, ${b === a.e ? b : b + '-' + a.e}. âyet`;
+      const bitti = () => { try { hvToast('⧉ Kopyalandı', `${sure(s).name} ${b}. âyet`); } catch (e) {} };
+      try { navigator.clipboard.writeText(metin).then(bitti, bitti); } catch (e) { bitti(); }
+    }
+  };
+
   /* ── aç / kapa ── */
   let gecmis = false;
   function kapat(gecmistenMi) {
@@ -409,7 +458,11 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (dx < 0) ileri(); else geri(); e.preventDefault(); }
     });
     alan.addEventListener('click', (e) => {
-      window.hvKitapPanel(true);
+      const panelAcikti = !!kok.querySelector('.kt-pan.ac'); window.hvKitapPanel(true);
+      if (kok.querySelector('.kt-am')) { ayetMenuKapat(); return; }
+      if (panelAcikti) return;
+      const ay = e.target.closest && e.target.closest('.kt-a');
+      if (ay) { ayetMenu(Number(ay.dataset.b), Number(ay.dataset.e), e); return; }   // âyete dokununca: yer imi, paylaş, kopyala
       const r = alan.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
       if (x > 0.7) ileri(); else if (x < 0.3) geri();
     });
