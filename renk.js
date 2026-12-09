@@ -308,4 +308,9 @@
   };
   function gorunumYenile() { document.querySelectorAll('.kr-gorunum').forEach(b => { const i = b.querySelector('i'); b.innerHTML = window.hvOkumaGorunumIc() + (i ? i.outerHTML : '<i>›</i>'); }); }
   window.hvOkumaGorunumYenile = gorunumYenile;
+  /* v73.8 · Kitap modu (kitap.js) aynı okuma temasını, yazı tipini ve boyutu kullanır */
+  window.hvOkumaGorunumBilgi = () => {
+    const o = etkin() || VARS, fo = fOku(), m = fBul(MFONT, fo.m); fYukle(m[3]);
+    return { z: o.z, y: o.y, v: vurgu(o.z), ton: ton(o.z), doku: DOKU, koyu: koyu(o.z), font: fo.m ? m[2] : '', k: !!fo.k, i: !!fo.i, fs: boyut() };
+  };
 })();

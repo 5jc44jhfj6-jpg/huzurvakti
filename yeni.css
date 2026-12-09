@@ -1351,8 +1351,8 @@ html.hv-buyuk #page-home .ya-metin { font-size: 17px; }
 .yh-hub:not(.kr-hub) { padding-top: 10px !important; }
 .yh-hub > .page-header-title:first-child, .yh-hub > h2:first-child { margin-top: 0 !important; }
 /* v67.7: sûre ekranında 5. sekme "Sayfa" (mushaf) */
-.kr-sekme { grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
-.kr-sekme button { font-size: .8rem !important; padding: 8px 0 !important; }
+.kr-sekme { grid-template-columns: repeat(6, 1fr) !important; gap: 3px !important; }
+.kr-sekme button { font-size: .76rem !important; padding: 8px 0 !important; min-width: 0; }
 /* v67.7: Duvar kâğıdı yazı boyutu */
 .dv-punto { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 2px; font-family: var(--ya-serif); color: var(--ya-yazi, #2b1d14); }
 .dv-punto span { font-size: .88rem; margin-right: 4px; }

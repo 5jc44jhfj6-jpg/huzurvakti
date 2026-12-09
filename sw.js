@@ -19,10 +19,10 @@
        – Ses akışları (Range istekleri) tarayıcıya bırakılır; kendi
          ezan/zil sesimiz çevrimdışıyken önbellekten parça parça verilir.
    ══════════════════════════════════════════════════════════════ */
-const CACHE_NAME = 'namaz-dostu-v73.7';
+const CACHE_NAME = 'namaz-dostu-v73.8';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '73.7';
+const V = '73.8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -43,6 +43,7 @@ const CORE_ASSETS = [
   './renk.js?v=' + V,
   './konular.js?v=' + V,
   './okuma.js?v=' + V,
+  './kitap.js?v=' + V,
   './manifest.json',
   './icon-192.png?v=60',
   './icon-512.png?v=60',

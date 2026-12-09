@@ -1140,6 +1140,7 @@ function okBaslik(id) {
     <div class="kr-sekme">
       <button class="${m === 'birlikte' ? 'on' : ''}" onclick="hvOkMod('birlikte')">${IK.kitap}<span>Âyet</span></button>
       <button class="${m === 'meal' ? 'on' : ''}" onclick="hvOkMod('meal')">${IK.mushaf}<span>Meâl</span></button>
+      <button onclick="hvKitapAc(${id})">${I('<path d="M5 6.5a2.5 2.5 0 0 1 2.5-2.5H19v13.5H7.5A2.5 2.5 0 0 0 5 20z"/><path d="M5 20a2.5 2.5 0 0 0 2.5 2H19v-4.5"/><path d="M10.5 4v6l2-1.4 2 1.4V4"/>')}<span>Kitap</span></button>
       <button class="${m === 'arapca' ? 'on' : ''}" onclick="hvOkMod('arapca')">${IK.harf}<span>Arapça</span></button>
       <button onclick="hvKrSayfa()">${IK.sayfa}<span>Sayfa</span></button>
       <button class="${m === 'bilgi' ? 'on' : ''}" onclick="hvOkMod('bilgi')">${IK.bilgi}<span>Bilgi</span></button>
@@ -2112,6 +2113,7 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
     mhYaz(o);
     if (deg && o.b.indexOf('0') < 0) { toast('🎉 Hatmini tamamladın', 'Allah kabul etsin. Hatim Takibi\'nden yeni hatme başlayabilirsin.'); try { window.hvPuanAni('hatim'); } catch (e) {} }
   }
+  window.hvHatimIsaretle = isaretle;   // v73.8: kitap modu (kitap.js) okunan âyetleri hatme yazar
 
   /* ── Okuma ekranı: izleme, ayraç, ilerleme ── */
   let io = null, sayac = {}, kap = null, ilerleTik = 0;
