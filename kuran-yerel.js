@@ -134,6 +134,8 @@
   // Açılışı yavaşlatmasın: 20 sn sonra arka planda bir kez indir (zaten telefondaysa hiçbir şey olmaz)
   // v73.6: Arapça indikten sonra Diyanet meâli de (meal.js) arka planda telefona kaydedilir;
   // böylece hiç sûre açmamış biri de internetsizken okuyabilir.
+  // v74.2: meâl açılıştan 4 sn sonra belleğe alınır (telefonda kayıtlıysa anında) → Kitap, Öğren, yer imleri beklemez
+  window.addEventListener('load', () => { setTimeout(() => { try { if (window.hvMealHazir) window.hvMealHazir(); } catch (e) {} }, 4000); });
   window.addEventListener('load', () => { setTimeout(() => {
     yukle().catch(() => {}).then(() => fetch('meal.js?v=' + (window.HV_SURUM || '1')).then((r) => r.blob()).catch(() => {}));
   }, 20000); });

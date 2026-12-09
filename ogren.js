@@ -11,13 +11,16 @@
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   const ADIMLAR = [
-    ['🎧', 'Dinle', 'Önce tamamını hocadan dinle. Okunan kelime dolar; sadece dinle ve takip et.'],
+    ['🎧', 'Hepsi bir arada', 'Son olarak tamamını baştan sona dinle ve hocayla birlikte oku.'],
     ['🧩', 'Âyet âyet', 'Her âyeti ayrı ayrı öğren: dinle, yavaşlat, tekrar et, sonra sen oku.'],
     ['🔗', 'Birleştir', 'Öğrendiklerini ekleyerek oku: 1, sonra 1+2, sonra 1+2+3…'],
     ['🎯', 'Kendini dene', 'Okunuş gizli. Arapçaya bakarak sesli oku; takıldığın kelimeye dokun.'],
     ['🌟', 'Tamam', '']
   ];
   const TEKRAR_GUN = [1, 3, 7];
+  // v74.2: sıra âyet âyet başlar, "hepsi bir arada" en sonda (iç numaralar: 1 hepsi, 2 âyet, 3 birleştir, 4 dene, 5 tamam)
+  const SIRA = [2, 3, 4, 1, 5];
+  const yer = (a) => SIRA.indexOf(a) + 1;
   const yk = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   const yz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,7 +28,7 @@
   const P = () => (K() ? K().parcalar : []);
   const anah = () => 'hv_ogad_' + K().anahtar;
   let S = null;   // {adim, i, k, takil:[], dinleme, acik:{}}
-  function durumYukle() { const d = yk(anah(), null) || {}; S = { adim: d.adim || 1, i: d.i || 0, k: d.k || 1, takil: d.takil || [], dinleme: 0, acik: {}, tur: 0 }; }
+  function durumYukle() { const d = yk(anah(), null) || {}; S = { adim: d.adim || 2, i: d.i || 0, k: d.k || 1, takil: d.takil || [], dinleme: 0, acik: {}, tur: 0 }; }
   function durumYaz() { yz(anah(), { adim: S.adim, i: S.i, k: S.k, takil: S.takil }); }
   const sesVar = () => P().some((p) => p.ses);
 
@@ -79,8 +82,9 @@
 
   /* ── çizim ── */
   function cubuk() {
-    return `<div class="ad-cubuk">${ADIMLAR.map((a, n) => `<i class="${n + 1 < S.adim ? 'on' : n + 1 === S.adim ? 'su' : ''}" onclick="hvAdAdim(${n + 1})" title="${a[1]}"></i>`).join('')}</div>
-      <div class="ad-bas"><b>${ADIMLAR[S.adim - 1][0]} ${S.adim}. adım · ${ADIMLAR[S.adim - 1][1]}</b>${ADIMLAR[S.adim - 1][2] ? `<small>${ADIMLAR[S.adim - 1][2]}</small>` : ''}</div>`;
+    const y = yer(S.adim);
+    return `<div class="ad-cubuk">${SIRA.map((a, n) => `<i class="${n + 1 < y ? 'on' : n + 1 === y ? 'su' : ''}" onclick="hvAdAdim(${a})" title="${ADIMLAR[a - 1][1]}"></i>`).join('')}</div>
+      <div class="ad-bas"><b>${ADIMLAR[S.adim - 1][0]} ${y}. adım · ${ADIMLAR[S.adim - 1][1]}</b>${ADIMLAR[S.adim - 1][2] ? `<small>${ADIMLAR[S.adim - 1][2]}</small>` : ''}</div>`;
   }
   function sesYok() { return sesVar() ? '' : '<div class="ad-not">Bu dua Kur\'an\'dan olmadığı için hoca sesi yok. Okunuşa bakarak sesli tekrar et.</div>'; }
   function ciz() {
@@ -90,8 +94,8 @@
     if (S.adim === 1) {
       h += `<div class="ad-tum">${P().map((_, i) => ayetHtml(i)).join('')}</div>
         <div class="ad-kont"><button data-ses="tum" onclick="hvAdCal('tum')">▶ Tamamını dinle</button><button data-ses="tumy" onclick="hvAdCal('tumy')">🐢 Yavaş</button></div>
-        <div class="ad-say">${S.dinleme >= 2 ? '✓ 2 kez dinledin' : `Dinleme: ${S.dinleme} / 2`}</div>
-        <button class="ad-ileri" onclick="hvAdAdim(2)">${S.dinleme >= 2 || !sesVar() ? 'Devam →' : 'Dinlemeden devam →'}</button>`;
+        <div class="ad-ipucu">Hocayla birlikte sesli oku. Takılmadan okuyabiliyorsan öğrendin demektir.</div>
+        <button class="ad-ileri" onclick="hvAdBitir()">✓ Hepsini okudum, bitir</button>`;
     } else if (S.adim === 2) {
       const i = Math.min(S.i, N - 1);
       h += `<div class="ad-no">${P()[i].besmele ? 'Besmele' : (P()[i].no ? P()[i].no + '. âyet' : (i + 1) + '. parça')} · ${i + 1} / ${N}</div>
@@ -165,6 +169,7 @@
     tur1();
   }
   window.hvAdAdim = (n) => { dur(); S.adim = Math.max(1, Math.min(5, n)); if (n === 3) S.k = Math.max(1, S.k || 1); if (n === 4) { S.tur = 0; S.j = 0; S.acik = {}; S.takil = []; S.sira = null; } durumYaz(); ciz(); ust(); };
+  window.hvAdBitir = () => { dur(); bitir(); };
   window.hvAdGit = (i) => { dur(); const N = P().length; if (i >= N) { hvAdAdim(3); S.k = 1; durumYaz(); ciz(); return; } S.i = Math.max(0, i); durumYaz(); ciz(); };
   window.hvAdBirlestir = () => { dur(); const N = P().length; if (S.k >= N) { hvAdAdim(4); return; } S.k++; durumYaz(); ciz(); };
   window.hvAdAc = (i, n) => { S.acik[i + ':' + n] = 1; ciz(); };
@@ -178,7 +183,7 @@
     if (S.j >= S.sira.length) {
       if (S.takil.length && !S.tur) { S.tur = 1; S.sira = null; S.acik = {}; try { hvToast('🔁 Takıldıkların tekrar', S.takil.length + ' âyet bir daha gelecek.'); } catch (e) {} }
       else if (S.takil.length && S.tur) { S.sira = null; S.acik = {}; }
-      else { bitir(); return; }
+      else { hvAdAdim(1); try { hvToast('🎧 Son adım', 'Şimdi hepsi bir arada.'); } catch (e) {} return; }
     }
     durumYaz(); ciz();
   };

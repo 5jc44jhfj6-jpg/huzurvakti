@@ -1948,7 +1948,7 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
     const M = sec ? TUM.filter(x => (x.kl && KL.some(k => k.id === x.kl) ? x.kl : 'yok') === sec) : TUM;
     const say = (id) => TUM.filter(x => (x.kl && KL.some(k => k.id === x.kl) ? x.kl : 'yok') === id).length;
     const klBul = (id) => KL.find(k => k.id === id);
-    const cubuk = TUM.length ? `<div class="ik-cubuk"><button class="${sec ? '' : 'on'}" onclick="hvImKlasorSec('')">Tümü <i>${TUM.length}</i></button>${KL.map(k => `<button class="${sec === k.id ? 'on' : ''}" onclick="hvImKlasorSec('${k.id}')">${esc(k.ik)} ${esc(k.ad)} <i>${say(k.id)}</i></button>`).join('')}${say('yok') && KL.length ? `<button class="${sec === 'yok' ? 'on' : ''}" onclick="hvImKlasorSec('yok')">📌 Klasörsüz <i>${say('yok')}</i></button>` : ''}<button class="ik-yeni" onclick="hvImKlasorYeni()">＋ Klasör</button></div>
+    const cubuk = TUM.length ? `<div class="ik-cubuk"><button class="${sec ? '' : 'on'}" onclick="hvImKlasorSec('')">Tümü <i>${TUM.length}</i></button>${KL.map(k => `<button class="${sec === k.id ? 'on' : ''}" onclick="hvImKlasorSec('${k.id}')">${esc(k.ik)} ${esc(k.ad)} <i>${say(k.id)}</i></button>`).join('')}${say('yok') && KL.length ? `<button class="${sec === 'yok' ? 'on' : ''}" onclick="hvImKlasorSec('yok')">📌 Klasörsüz <i>${say('yok')}</i></button>` : ''}<button class="ik-yeni" onclick="hvImKlasorEkle()">＋ Klasör</button></div>
       ${say('yok') && !sec && window.hvImOtoDuzenle ? `<button class="ik-oto-dz" onclick="hvImOtoDuzenle()">✨ Klasörsüz ${say('yok')} yer imini konusuna göre düzenle</button>` : ''}
       ${sec && sec !== 'yok' ? `<div class="ik-bas"><b>${esc(klBul(sec).ik)} ${esc(klBul(sec).ad)}</b><button onclick="hvImKlasorAd('${sec}')">✏️ Adı</button><button onclick="hvImKlasorSil('${sec}')">🗑️ Sil</button></div>` : ''}` : '';
     kok.innerHTML = cubuk + (son && son.surah && !sec ? `<button class="yi-son" onclick="openSurahAt(${son.surah},${son.ayah || 1})"><span class="yi-son-ik">📍</span><span><small>Kaldığın yer</small><b>${esc(son.name || hvSurahName(son.surah))} Sûresi · ${son.ayah || 1}. âyet</b></span><i>Devam ›</i></button>` : '') +
@@ -2049,8 +2049,18 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
       <p class="ik-p">${KL.length ? 'Hangi klasöre koyalım?' : 'İstersen bir klasör aç (ör. Yaratılış); konu konu ayrılsın.'}</p>
       <div class="ik-cipler">${KL.map(k => `<button class="${simdiki === k.id ? 'on' : ''}" onclick="hvImKlasorKoy(${s},${a},'${k.id}')">${esc(k.ik)} ${esc(k.ad)}</button>`).join('')}
         <button class="${simdiki === 'yok' && tasi ? 'on' : ''}" onclick="hvImKlasorKoy(${s},${a},'yok')">📌 Klasörsüz</button>
-        <button class="ik-yeni" onclick="hvImKlasorYeni(${s},${a})">＋ Yeni klasör</button></div>
+        <button class="ik-yeni" onclick="hvImKlasorYeni(${s},${a})">✏️ Kendi adımla</button></div>
+      ${hazirlar().length ? `<p class="ik-p" style="margin-top:12px">Hazır konular — dokun, klasör açılsın:</p><div class="ik-cipler ik-hazir">${hazirlar().map((k) => `<button onclick="hvImHazirKoy(${s},${a},'${k.ad.replace(/'/g, "\\'")}')">${esc(k.ik)} ${esc(k.ad)}</button>`).join('')}</div>` : ''}
       <div class="ik-alt"><button onclick="hvImKlasorKapat()">${tasi ? 'Vazgeç' : 'Tamam'}</button>${tasi ? '' : '<button onclick="hvImKlasorKapat();hvYerImleri()">Yer imlerim ›</button>'}</div>`);
+  };
+  // v74.2: hazır konu adları (Konulara Göre Kur'an) — kullanıcı yazmak zorunda kalmasın
+  const hazirlar = () => { const L = klasorler().map((k) => k.ad.toLocaleLowerCase('tr')); return (window.HV_KONU || []).filter((k) => L.indexOf(k.ad.toLocaleLowerCase('tr')) < 0); };
+  window.hvImHazirKoy = (s, a, ad) => {
+    const k0 = (window.HV_KONU || []).find((x) => x.ad === ad); if (!k0) return;
+    const L = klasorler(); let k = L.find((x) => x.ad === ad);
+    if (!k) { k = { id: 'k' + Date.now().toString(36), ad: k0.ad, ik: k0.ik }; L.push(k); klYaz(L); }
+    if (s && a) { window.hvImKlasorKoy(s, a, k.id); return; }
+    kapat(); _imKl = k.id; ciz();
   };
   window.hvImKlasorKoy = (s, a, kl) => {
     imKlasorAta(s, a, kl); kapat();
@@ -2076,6 +2086,13 @@ document.addEventListener('DOMContentLoaded', ayarKatla);
     L.push({ id, ad, ik: window._ikIk || '📁' }); klYaz(L);
     if (s && a) { window.hvImKlasorKoy(s, a, id); return; }
     kapat(); _imKl = id; ciz();
+  };
+  window.hvImKlasorEkle = () => {
+    const H = hazirlar();
+    pencere(`<b class="ik-t">＋ Klasör ekle</b><p class="ik-p">Hazır konulardan seç ya da kendi adını yaz.</p>
+      <div class="ik-cipler ik-hazir">${H.map((k) => `<button onclick="hvImHazirKoy(0,0,'${k.ad.replace(/'/g, "\\'")}')">${esc(k.ik)} ${esc(k.ad)}</button>`).join('')}
+      <button class="ik-yeni" onclick="hvImKlasorYeni()">✏️ Kendi adımla</button></div>
+      <div class="ik-alt"><button onclick="hvImKlasorKapat()">Vazgeç</button></div>`);
   };
   window.hvImKlasorAd = (id) => window.hvImKlasorYeni(0, 0, id);
   window.hvImKlasorSil = (id) => {

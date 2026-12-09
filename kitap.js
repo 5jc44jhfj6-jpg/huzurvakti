@@ -79,7 +79,7 @@
 .kt-liste .kt-ls button{text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;font-size:14px}
 .kt-liste .kt-ls button.on{background:var(--kt-vurgu2);color:#1b120b}
 .kt-liste .kt-ls button small{opacity:.65;margin-right:6px}
-.kt-yuk{margin:auto;opacity:.8;font-family:Outfit,system-ui,sans-serif}
+.kt-yuk{margin:auto;opacity:.85;font-family:Outfit,system-ui,sans-serif;text-align:center;line-height:1.5}
 .kt-tamb{display:none}
 .kt-a.kt-sec{background:var(--kt-daire);box-shadow:0 0 0 2px var(--kt-daire);border-radius:4px}
 .kt-d.kt-im{background:var(--kt-vurgu);color:var(--kt-kagit-renk,#fffaf0)}
@@ -471,7 +471,10 @@
     });
     kok.querySelector('.kt-kay').addEventListener('input', (e) => { D.i = Number(e.target.value) - 1; goster(0); });
     // meâl hazır olunca
+    // v74.2: meâl ilk kez iniyorsa bekleme yazısı; 12 sn'de gelmezse "tekrar dene"
+    const yukT = setTimeout(() => { const y = kok && kok.querySelector('.kt-yuk'); if (y) y.innerHTML = 'Meâl telefona kaydediliyor…<br><small>İlk seferde internet gerekir. Bağlantını kontrol et.</small><br><button onclick="hvKitapKapat();setTimeout(()=>hvKitapAc(' + (Number(s) || 0) + '),300)" style="margin-top:12px;padding:8px 14px;border-radius:12px;background:#f6dca6;color:#3b2410;font-weight:700">↻ Tekrar dene</button>'; }, 12000);
     try { if (!window.DIYANET_MEAL && typeof hvMealHazir === 'function') await hvMealHazir(); } catch (e) {}
+    clearTimeout(yukT);
     if (!kok) return;
     if (!window.DIYANET_MEAL) { kok.querySelector('.kt-yuk').textContent = 'Meâl yüklenemedi. İnternete bağlanıp tekrar dene.'; return; }
     const yer = yk(YER, null), hedef = Number(s) || (yer && yer.s) || 1;
