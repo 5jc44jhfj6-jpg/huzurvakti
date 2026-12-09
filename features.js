@@ -50,7 +50,7 @@ function hvDayIndex(len) {
 }
 
 // Paylaşılan her metnin altına düşen imza (uygulamanın kendini yayması için)
-const HV_SHARE_SIG = "\n\n\ud83c\udf19 Namaz Dostu \u2014 namaz vakitleri, ezan, Kur'an, k\u0131ble\nhttps://huzurvaktinamazuygulamasi.vercel.app";
+const HV_SHARE_SIG = "\n\n\ud83c\udf19 Namaz Dostu \u2014 namaz vakitleri, ezan, Kur'an, k\u0131ble\nhttps://5jc44jhfj6-jpg.github.io/huzurvakti/indir.html";
 
 // Paylaşım: Web Share API varsa onu, yoksa WhatsApp'ı kullanır
 function hvShareText(text) {
@@ -2172,7 +2172,7 @@ function hvBackupImport(input) {
   reader.readAsText(file);
 }
 function hvShareApp() {
-  hvShareText('🌙 Namaz Dostu — namaz vakitleri, Kur\'an, dualar, zikirmatik ve daha fazlası tek uygulamada. Ücretsiz, reklamsız, çevrimdışı çalışır:\nhttps://huzurvaktinamazuygulamasi.vercel.app');
+  hvShareText('🌙 Namaz Dostu — namaz vakitleri, Kur\'an, dualar, zikirmatik ve daha fazlası tek uygulamada. Ücretsiz, reklamsız, çevrimdışı çalışır:\nhttps://5jc44jhfj6-jpg.github.io/huzurvakti/indir.html');
 }
 window.hvBackupExport = hvBackupExport;
 window.hvBackupImport = hvBackupImport;

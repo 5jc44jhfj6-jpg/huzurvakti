@@ -57,9 +57,11 @@ function anAdimlar(nKey, pIdx) {
       ekle('kiyam', 'Sübhâneke', 'Ayakta, gözler secde yerine bakarken Sübhâneke duası içinden okunur.', dua('subhaneke'), r);
       ekle('kiyam', 'Eûzü – Besmele', 'Ardından Eûzü ve Besmele çekilir.', SABIT.euzu, r);
     } else if (r === 3 && gayriMuekked) {
-      ekle('kiyam', '3. Rekâta Kalkış', '“Allâhu Ekber” diyerek kalkılır. Bu sünnette 3. rekâtın başında yine Sübhâneke okunur, sonra Eûzü-Besmele çekilir.', dua('subhaneke'), r);
+      // v73.6: gayr-i müekked sünnette 3. rekât yeni bir namaza başlar gibi: Sübhâneke → Eûzü-Besmele → Fâtiha
+      ekle('kiyam', '3. Rekât · Sübhâneke', '“Allâhu Ekber” diyerek ayağa kalkılır, eller bağlanır. Bu sünnet gayr-i müekked olduğu için 3. rekâta 1. rekât gibi Sübhâneke ile başlanır.', dua('subhaneke'), r);
+      ekle('kiyam', 'Eûzü – Besmele', 'Ardından Eûzü ve Besmele çekilir.', SABIT.euzu, r);
     }
-    ekle('kiyam', 'Fâtiha', r === 1 ? 'Fâtiha Sûresi okunur. Sonunda içinden “Âmin” denir.' : '“Allâhu Ekber” diyerek ayağa kalkılır, eller bağlanır. Besmele çekilip Fâtiha okunur.', dua('fatiha'), r);
+    ekle('kiyam', 'Fâtiha', (r === 1 || (r === 3 && gayriMuekked)) ? 'Fâtiha Sûresi okunur. Sonunda içinden “Âmin” denir.' : '“Allâhu Ekber” diyerek ayağa kalkılır, eller bağlanır. Besmele çekilip Fâtiha okunur.', dua('fatiha'), r);
     const zamm = tip !== 'farz' || r <= 2;
     if (zamm) {
       const s = (r % 2 === 1) ? kisaSure('Kevser') : kisaSure('İhlâs');
@@ -75,9 +77,14 @@ function anAdimlar(nKey, pIdx) {
     ekle('celse', 'İki Secde Arası', '“Allâhu Ekber” diyerek doğrulup kısa bir süre oturulur (bir “Sübhânallah” diyecek kadar).', null, r);
     ekle('secde', '2. Secde', '“Allâhu Ekber” diyerek ikinci kez secdeye varılır ve aynı tesbih okunur.', SABIT.secde, r);
     if (r === 2 && R > 2) {
-      ekle('oturus', 'İlk Oturuş', gayriMuekked
-        ? 'İkinci secdeden sonra oturulur. Bu sünnette ilk oturuşta Ettehiyyâtü ile birlikte Salli ve Bârik de okunur, sonra “Allâhu Ekber” diyerek kalkılır.'
-        : 'İkinci secdeden sonra oturulur, yalnız Ettehiyyâtü okunur. Sonra “Allâhu Ekber” diyerek 3. rekâta kalkılır.', dua('ettehiyyatu'), r);
+      if (gayriMuekked) {
+        // v73.6: ikindinin sünneti ve yatsının ilk sünneti — ilk oturuşta Ettehiyyâtü + Salli + Bârik (Diyanet)
+        ekle('oturus', 'İlk Oturuş · Ettehiyyâtü', 'İkinci secdeden sonra oturulur ve Ettehiyyâtü okunur. Bu sünnet gayr-i müekked olduğu için ilk oturuşta salavatlar da okunur.', dua('ettehiyyatu'), r);
+        ekle('oturus', 'Allâhümme Salli', 'İlk oturuşta Allâhümme Salli de okunur.', dua('allahummeSalli'), r);
+        ekle('oturus', 'Allâhümme Bârik', 'Ardından Allâhümme Bârik okunur. Sonra “Allâhu Ekber” diyerek 3. rekâta kalkılır.', dua('allahummeBarik'), r);
+      } else {
+        ekle('oturus', 'İlk Oturuş', 'İkinci secdeden sonra oturulur, yalnız Ettehiyyâtü okunur. Sonra “Allâhu Ekber” diyerek 3. rekâta kalkılır.', dua('ettehiyyatu'), r);
+      }
     }
     if (r === R) {
       ekle('oturus', 'Son Oturuş · Ettehiyyâtü', 'Son rekâtın secdelerinden sonra oturulur ve Ettehiyyâtü okunur.', dua('ettehiyyatu'), r);
@@ -915,7 +922,7 @@ function krTemaUygula() {
   const t = krTema();
   ['page-kurandua', 'page-quran', 'page-mushaf', 'page-dinle', 'page-hatim'].forEach(id => { const s = $(id); if (s) { s.classList.add('kr'); s.classList.toggle('kr-yesil', t === 'yesil'); s.classList.toggle('kr-krem', t !== 'yesil'); } });
 }
-const krFoto = () => `img/vakit_${(document.body && document.body.dataset.foto) || 'ikindi'}.jpg?v=k2`;
+const krFoto = () => `img/vakit_${(document.body && document.body.dataset.foto) || 'ikindi'}.webp?v=w1`;
 const KR_SERIT = ['13', '16', '17', '18', '19', '06', '22', '24', '14', '25'];
 const krSerit = (id) => `img/duvar_${KR_SERIT[Number(id) % 10]}.jpg`;
 /* v67.7: her caminin kendi gövdesi görünsün diye dikey konum (resme göre) */
@@ -1024,7 +1031,7 @@ function renderKrHub() {
     </button>
     <div class="kr-baslik"><h3>Daha fazlası</h3></div>
     <div class="kr-diger">
-      <button onclick="navigateTo('dinle')"><span>${IK.kulak}</span><b>Kesintisiz Dinle</b><small>10 hâfız · sırayla</small></button>
+      <button onclick="navigateTo('dinle')"><span>${IK.kulak}</span><b>Kesintisiz Dinle</b><small>${(window.HV_DINLE_QARILER || []).length || 14} hâfız · sırayla</small></button>
       <button onclick="navigateTo('ayet-arama')"><span>${IK.ara}</span><b>Meâlde Ara</b><small>Kelimeyle âyet bul</small></button>
       <button onclick="hvKrIndir()"><span>${IK.katman}</span><b>Çevrimdışı Kur'an</b><small>İnternetsiz okumak için indir</small></button>
       <button onclick="navigateTo('kuran-nedir')"><span>${IK.bilgi}</span><b>Kur'an Nedir?</b><small>Neden okumalı</small></button>
@@ -3022,7 +3029,7 @@ window.hvWidgetAc = function (h) {
 (function () {
   const A = [
     ['img/acilis.jpg', 'Hoş geldin', 'Namaz Dostu', 'Reklam yok, ücret yok, verilerin telefonunda kalır. Bir dakikada neler var gösterelim.'],
-    ['img/vakit_ikindi.jpg?v=k2', 'Vakitler ve ezan', 'Diyanet vakitleri, ezanlı bildirim', 'Şehrini seç, vakit girince ezan okunsun. Kıble pusulası ve Zikirmatik ana sayfanın altında.'],
+    ['img/vakit_ikindi.webp?v=w1', 'Vakitler ve ezan', 'Diyanet vakitleri, ezanlı bildirim', 'Şehrini seç, vakit girince ezan okunsun. Kıble pusulası ve Zikirmatik ana sayfanın altında.'],
     ['img/kart_kuran.jpg', 'Kur’an-ı Kerim', 'Oku, dinle, hatmet', 'Meâliyle oku, hâfızlardan dinle. Okudukça hatmin kendiliğinden ilerler; Kur’an internetsiz de açılır.'],
     ['img/kart_anlayarak.jpg', 'Öğren', 'Anlayarak namaz, dualar, sûreler', 'Namazı fotoğraflarla adım adım öğren; duaları ve kısa sûreleri satır satır ezberle.'],
     ['img/kart_dua.jpg', 'Takip et ve bul', 'Namaz, kaza, oruç takibi', 'Aradığını bulamazsan ana sayfadaki büyüteçe dokun: “tesbihat”, “kaza”, “Yâsîn” yazman yeter.']

@@ -132,5 +132,9 @@
   };
 
   // Açılışı yavaşlatmasın: 20 sn sonra arka planda bir kez indir (zaten telefondaysa hiçbir şey olmaz)
-  window.addEventListener('load', () => { setTimeout(() => { yukle().catch(() => {}); }, 20000); });
+  // v73.6: Arapça indikten sonra Diyanet meâli de (meal.js) arka planda telefona kaydedilir;
+  // böylece hiç sûre açmamış biri de internetsizken okuyabilir.
+  window.addEventListener('load', () => { setTimeout(() => {
+    yukle().catch(() => {}).then(() => fetch('meal.js?v=' + (window.HV_SURUM || '1')).then((r) => r.blob()).catch(() => {}));
+  }, 20000); });
 })();

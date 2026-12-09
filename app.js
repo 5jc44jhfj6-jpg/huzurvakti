@@ -166,7 +166,7 @@ function hvFotoGecis(eski) {
   document.querySelectorAll('.ya-foto').forEach(el => {
     const o = document.createElement('div');
     o.className = 'ya-foto-eski';
-    o.style.backgroundImage = `url(img/vakit_${eski}.jpg?v=k2)`;
+    o.style.backgroundImage = `url(img/vakit_${eski}.webp?v=w1)`;
     el.appendChild(o);
     requestAnimationFrame(() => requestAnimationFrame(() => { o.style.opacity = '0'; }));
     setTimeout(() => o.remove(), 2600);
@@ -1237,7 +1237,7 @@ function hvSendFeedback() {
     'Ortam: ' + ortam + '\n'
   );
   try {
-    window.location.href = 'mailto:yaldizzfahrettin@gmail.com?subject=' + konu + '&body=' + govde;
+    window.location.href = 'mailto:fahrettinyaldiz@outlook.com?subject=' + konu + '&body=' + govde;
   } catch (e) {
     if (typeof hvShareText === 'function') hvShareText('Namaz Dostu geri bildirim: ');
   }
@@ -1263,7 +1263,7 @@ function hvNativePlatform() {
 function hvStoreUrl(platform) {
   if (platform === 'ios') return 'itms-apps://itunes.apple.com/app/id6800597930?action=write-review';
   if (platform === 'android') return 'market://details?id=com.namazdostu.app';
-  return 'https://huzurvaktinamazuygulamasi.vercel.app';
+  return 'https://5jc44jhfj6-jpg.github.io/huzurvakti/indir.html';
 }
 
 function hvMaybeAskRating() {
@@ -1594,7 +1594,7 @@ function renderPrayerCards(timings) {
     // v68.0: altın kemerli Kul Şerif vakit kartı (resim) + ad levhada + saat altta
     card.classList.add('vk');
     card.innerHTML = `
-      <span class="vk-kart" style="background-image:url(img/vk_${HV_VAKIT_RESIM[id] || 'ogle'}.png?v=k2)"><span class="prayer-name">${info.name}</span></span>
+      <span class="vk-kart" style="background-image:url(img/vk_${HV_VAKIT_RESIM[id] || 'ogle'}.webp?v=w1)"><span class="prayer-name">${info.name}</span></span>
       <span class="prayer-time">${timeVal}</span>
     `;
     container.appendChild(card);
@@ -3025,8 +3025,8 @@ function renderSurahVerses(id, verses, ayahWrap) {
   } else {
     ayahWrap.innerHTML = `
       <div style="text-align:center; padding: 40px; color: var(--text-sub);">
-        <p>Ayetler yüklenirken internet bağlantısı kurulamadı.</p>
-        <p style="font-size:.8rem;margin-top:6px;">Bu sure daha önce indirilmediği için çevrimdışı gösterilemiyor. İnternet varken <b>Kur'an → Çevrimdışı Kur'an</b> ile tüm Kur'an'ı cihazınıza kaydedebilirsiniz.</p>
+        <p>İnternet bağlantısı yok.</p>
+        <p style="font-size:.8rem;margin-top:6px;">Kur'an henüz telefona kaydedilmemiş. İnternete bağlıyken uygulamayı yarım dakika açık tutman yeterli; Kur'an ve meâli kendiliğinden kaydedilir, sonra internetsiz de okunur.</p>
         <button class="gold-primary-btn" style="margin-top: 12px;" onclick="retryLoadSurah(${id})">Tekrar Deneyin</button>
       </div>
     `;

@@ -19,10 +19,10 @@
        – Ses akışları (Range istekleri) tarayıcıya bırakılır; kendi
          ezan/zil sesimiz çevrimdışıyken önbellekten parça parça verilir.
    ══════════════════════════════════════════════════════════════ */
-const CACHE_NAME = 'namaz-dostu-v73.5';
+const CACHE_NAME = 'namaz-dostu-v73.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '73.5';
+const V = '73.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -66,19 +66,19 @@ const CORE_ASSETS = [
   './img/kart_dinle.jpg',
   './img/kart_dua.jpg',
   './img/kart_kuran.jpg',
-  './img/vakit_aksam.jpg',
-  './img/vakit_gece.jpg',
-  './img/vakit_ikindi.jpg',
-  './img/vakit_ogle.jpg',
-  './img/vakit_sabah.jpg',
-  './img/vakit_safak.jpg',
+  './img/vakit_aksam.webp?v=w1',
+  './img/vakit_gece.webp?v=w1',
+  './img/vakit_ikindi.webp?v=w1',
+  './img/vakit_ogle.webp?v=w1',
+  './img/vakit_sabah.webp?v=w1',
+  './img/vakit_safak.webp?v=w1',
   // v68.0 altın kemerli vakit kartları (internetsiz de görünsün)
-  './img/vk_safak.png',
-  './img/vk_gunes.png',
-  './img/vk_ogle.png',
-  './img/vk_ikindi.png',
-  './img/vk_aksam.png',
-  './img/vk_yatsi.png',
+  './img/vk_safak.webp?v=w1',
+  './img/vk_gunes.webp?v=w1',
+  './img/vk_ogle.webp?v=w1',
+  './img/vk_ikindi.webp?v=w1',
+  './img/vk_aksam.webp?v=w1',
+  './img/vk_yatsi.webp?v=w1',
   './img/kt_oku.jpg',
   './img/kt_dinle.jpg'
 ];
@@ -88,17 +88,40 @@ const DOSYA_SURE = 8000;   // eski sürümü elimizde olan dosya için ağ bekle
 const DIS_SURE = 10000;    // dış servisler için ağ bekleme sınırı
 
 // ─── Kurulum: çekirdek dosyaları tek tek önbelleğe al ───
+// v73.6: Değişmemiş dosya (aynı adres, aynı etiket) eski sürümün önbelleğinden kopyalanır,
+// yeniden indirilmez. Yalnızca sayfanın kendisi (index.html, manifest) her sürümde tazelenir.
+// Meâl (meal.js) eski önbellekteyse kalıcı meâl önbelleğine taşınır.
+const KALICI = ['hv-kuran-1', 'hv-meal-1'];
+const TAZE = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(
-        CORE_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
-        )
-      )
-    )
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const eskiler = (await caches.keys()).filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0);
+    async function eskide(url) {
+      for (const n of eskiler) {
+        try { const c = await caches.open(n); const h = await c.match(url); if (h) return h; } catch (e) {}
+      }
+      return null;
+    }
+    await Promise.allSettled(CORE_ASSETS.map(async (url) => {
+      if (TAZE.indexOf(url) < 0) {
+        const h = await eskide(url);
+        if (h) { await cache.put(url, h); return; }
+      }
+      await cache.add(new Request(url, TAZE.indexOf(url) >= 0 ? { cache: 'reload' } : {}));
+    }));
+    try {
+      const mc = await caches.open('hv-meal-1');
+      if (!(await mc.match('./meal.js', { ignoreSearch: true }))) {
+        for (const n of eskiler) {
+          const c = await caches.open(n);
+          const m = await c.match('./meal.js', { ignoreSearch: true });
+          if (m) { await mc.put('./meal.js', m); break; }
+        }
+      }
+    } catch (e) {}
+  })());
 });
 
 // ─── Aktivasyon: eski önbellekleri temizle ───
@@ -106,7 +129,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((names) => Promise.all(
-        names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))
+        names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0).map((n) => caches.delete(n))   // v73.6: internetsiz Kur'an ve meâl silinmesin
       ))
       .then(() => self.clients.claim())
   );
@@ -219,12 +242,13 @@ async function kendiDosya(event, url) {
     catch (e) { return parcaCevap(istek, tam); }
   }
 
-  // meal.js (1 MB, içerik değişmez): sürüm etiketi değişse de önbellektekini kullan
+  // meal.js (1 MB, içerik değişmez): kalıcı meâl önbelleğinde tutulur, güncellemede silinmez (v73.6)
   if (url.pathname.endsWith('/meal.js')) {
-    const h = await c.match(istek, { ignoreSearch: true });
+    const mc = await caches.open('hv-meal-1');
+    const h = (await mc.match('./meal.js', { ignoreSearch: true })) || (await c.match(istek, { ignoreSearch: true }));
     if (h) return h;
     const cevap = await fetch(istek);
-    sakla(istek, cevap);
+    if (cevap && cevap.status === 200) { const kopya = cevap.clone(); mc.put('./meal.js', kopya).catch(() => {}); }
     return cevap;
   }
 
