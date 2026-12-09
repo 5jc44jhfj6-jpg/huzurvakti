@@ -1948,7 +1948,26 @@ function updatePrayerCountdown() {
   if (targetLabel) targetLabel.textContent = labelText;
 
   const nextEl = document.getElementById('countdown-next');
-  if (nextEl) nextEl.textContent = pillPrefix + nextTimeDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const ezanSaat = nextTimeDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  if (nextEl) nextEl.textContent = pillPrefix + ezanSaat;
+
+  // v73.7: geri sayımın sağında Ezan saati, altında önceki vakitten bu yana geçen süre şeridi
+  try {
+    const ezEt = document.getElementById('ya-ez-etiket'), ezSa = document.getElementById('ya-ez-saat');
+    if (ezEt) ezEt.textContent = nextPrayer.id === 'Sunrise' ? 'Güneş' : pillPrefix.trim();   // güneş doğuşunda ezan okunmaz
+    if (ezSa) ezSa.textContent = ezanSaat;
+    const dolu = document.getElementById('ya-serit-dolu'), dug = document.getElementById('ya-serit-dug');
+    if (dolu && dug) {
+      const ni = order.indexOf(nextPrayer.id);
+      const onceId = ni > 0 ? order[ni - 1] : 'Isha';
+      const [ph, pm] = String(APP_STATE.prayerTimes[onceId] || '0:0').split(':').map(Number);
+      const once = new Date(nextTimeDate); once.setHours(ph, pm, 0, 0);
+      if (once >= nextTimeDate) once.setDate(once.getDate() - 1);
+      const oran = Math.max(0, Math.min(1, (now - once) / (nextTimeDate - once)));
+      const yuzde = (oran * 100).toFixed(1) + '%';
+      dolu.style.width = yuzde; dug.style.left = yuzde;
+    }
+  } catch (e) {}
 
   const ramazanBadge = document.getElementById('ramazan-badge');
   if (ramazanBadge) ramazanBadge.style.display = ramazan ? 'inline-flex' : 'none';

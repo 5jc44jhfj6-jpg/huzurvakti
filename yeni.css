@@ -2237,3 +2237,18 @@ body.dark-theme .ok-ilg-lis button span { color: #d9c7ad; }
 .ayet-daha { display: block; width: 100%; margin: 10px 0 4px; padding: 12px; border-radius: 14px; border: 1.5px solid rgba(201,154,75,.45); background: #fffaf0; font: 600 .95rem Outfit, sans-serif; color: #5a3517; cursor: pointer; }
 body.dark-theme .sa-kutu input, body.dark-theme .sa-s, body.dark-theme .ayet-daha { background: #22170f; border-color: #4a3420; color: #f3e6cf; }
 body.dark-theme .sa-s b { color: #f3cf86; }
+
+
+/* ═════ v73.7 · Geri sayım: sağda Ezan saati + altında ilerleme şeridi ═════ */
+#page-home .ya-sayac { bottom: 13px !important; }
+#page-home .ya-foto::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none;
+  background: linear-gradient(rgba(12,7,3,0), rgba(12,7,3,.55)); }
+#page-home .ya-satir { display: flex; align-items: center; justify-content: center; }
+#page-home .ya-ez-ayr { width: 1px; height: 2.3rem; margin: 0 .7rem 0 .85rem; background: linear-gradient(rgba(255,228,175,0), rgba(255,228,175,.8), rgba(255,228,175,0)); }
+#page-home .ya-ez { text-align: center; line-height: 1.15; }
+#page-home .ya-ez small { display: block; font-family: var(--ya-serif); font-size: .78rem; color: #f3e6cc; text-shadow: 0 1px 5px rgba(0,0,0,.7); }
+#page-home .ya-ez b { font-family: var(--ya-serif); font-size: 1.18rem; font-weight: 700; color: #f0c46a; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#page-home .ya-serit { position: relative; height: 3px; width: 66%; max-width: 330px; margin: 6px auto 0; border-radius: 3px; background: rgba(255,240,210,.28); }
+#page-home .ya-serit i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: linear-gradient(90deg, #b98326, #f0c46a); }
+#page-home .ya-serit b { position: absolute; top: 50%; left: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff1cf; box-shadow: 0 0 0 2px #e2b25a, 0 0 8px rgba(240,196,106,.8); }
+@media (max-height: 720px) { #page-home .ya-ez b { font-size: 1.02rem; } #page-home .ya-ez-ayr { height: 2rem; } }
