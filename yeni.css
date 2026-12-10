@@ -130,18 +130,18 @@ body.dark-theme .yn-nav .nav-tab.active .tab-label { color: #2b1d14; }
 }
 .ya-foto {
   position: absolute; inset: 0; background-size: cover; background-position: center 59%;
-  background-image: url(img/vakit_ogle.webp?v=w2); filter: saturate(1.1);
+  background-image: url(img/vakit_ogle.webp?v=w3); filter: saturate(1.1);
   transition: background-image .8s ease;
 }
 /* v70.4: vakit değişince eski fotoğraf üstte kalıp yavaşça kaybolur */
 .ya-foto-eski { position: absolute; inset: 0; background-size: inherit; background-position: inherit; background-repeat: no-repeat;
   opacity: 1; transition: opacity 2.2s ease; pointer-events: none; }
-body[data-foto="safak"] .ya-foto { background-image: url(img/vakit_safak.webp?v=w2); }
-body[data-foto="sabah"] .ya-foto { background-image: url(img/vakit_sabah.webp?v=w2); }
-body[data-foto="ogle"] .ya-foto { background-image: url(img/vakit_ogle.webp?v=w2); }
-body[data-foto="ikindi"] .ya-foto { background-image: url(img/vakit_ikindi.webp?v=w2); }
-body[data-foto="aksam"] .ya-foto { background-image: url(img/vakit_aksam.webp?v=w2); }
-body[data-foto="gece"] .ya-foto { background-image: url(img/vakit_gece.webp?v=w2); }
+body[data-foto="safak"] .ya-foto { background-image: url(img/vakit_safak.webp?v=w3); }
+body[data-foto="sabah"] .ya-foto { background-image: url(img/vakit_sabah.webp?v=w3); }
+body[data-foto="ogle"] .ya-foto { background-image: url(img/vakit_ogle.webp?v=w3); }
+body[data-foto="ikindi"] .ya-foto { background-image: url(img/vakit_ikindi.webp?v=w3); }
+body[data-foto="aksam"] .ya-foto { background-image: url(img/vakit_aksam.webp?v=w3); }
+body[data-foto="gece"] .ya-foto { background-image: url(img/vakit_gece.webp?v=w3); }
 .ya-hero::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(rgba(15, 8, 3, .42), rgba(15, 8, 3, .12) 45%, rgba(15, 8, 3, 0) 62%);
@@ -2401,3 +2401,36 @@ body.dark-theme .ad-gizli { color: #e8c27a; }
   #page-home .ya-saat { font-size: 1.2rem !important; }
   #page-home .ya-ez small, #page-home .ya-ez b { font-size: .56rem !important; }
 }
+
+/* ===== v75.1: şeritsiz geri sayım, seçenek D (kullanıcı onayı 10 Aralık) ===== */
+/* Şeritsiz: yazı doğrudan fotoğrafın üstünde, alt kısım yumuşak koyulaşır */
+#page-home .ya-sayac { background: none !important; filter: none !important; height: 96px !important; bottom: 18px !important; }
+#page-home .ya-foto::after { height: 58% !important;
+  background: linear-gradient(to bottom, rgba(20,12,5,0) 0%, rgba(20,12,5,.35) 40%, rgba(20,12,5,.72) 78%, rgba(20,12,5,.82) 100%) !important; }
+#page-home .ya-kalan { top: 4% !important; font-size: .9rem !important; font-weight: 500 !important; color: #f6ead0 !important;
+  letter-spacing: .6px !important; text-shadow: 0 1px 8px rgba(0,0,0,.8) !important; }
+#page-home .ya-saat { top: 22% !important; font-size: 2.5rem !important; font-weight: 600 !important; letter-spacing: 1.5px !important;
+  background: linear-gradient(#fff6dc, #f0cd7c 60%, #d6a64e) !important; -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+#page-home .ya-ez { top: 80% !important; }
+#page-home .ya-ez small, #page-home .ya-ez b { font-size: .82rem !important; text-shadow: 0 1px 6px rgba(0,0,0,.8) !important; }
+#page-home .ya-ez small { color: #f3e6cc !important; }
+#page-home .ya-ez small::after { content: '' !important; }
+#page-home .ya-ez b { color: #f0c46a !important; font-weight: 700 !important; }
+/* ince altın çizgi = vaktin ilerleyişi */
+#page-home .ya-serit { top: 73% !important; bottom: auto !important; left: 22% !important; right: 22% !important; height: 1px !important;
+  background: linear-gradient(90deg, rgba(240,196,106,0), rgba(240,196,106,.55) 20%, rgba(240,196,106,.55) 80%, rgba(240,196,106,0)) !important; }
+#page-home .ya-serit i { opacity: 1 !important; height: 1px !important; background: linear-gradient(90deg, rgba(255,226,160,0), #ffe2a0) !important; }
+#page-home .ya-serit b { width: 7px !important; height: 7px !important; margin: -3.5px 0 0 -3.5px !important; border-radius: 1px !important;
+  transform: rotate(45deg); background: #ffe7b0 !important; box-shadow: 0 0 8px rgba(255,210,120,.9) !important; }
+@media (max-height: 720px) {
+  #page-home .ya-sayac { height: 82px !important; }
+  #page-home .ya-saat { font-size: 2.1rem !important; }
+  #page-home .ya-kalan { font-size: .78rem !important; }
+  #page-home .ya-ez small, #page-home .ya-ez b { font-size: .72rem !important; }
+}
+#page-home .ya-kalan{left:50%!important;right:auto!important;transform:translateX(-50%);top:0!important;padding:3px 14px!important;border:1px solid rgba(233,199,126,.7);border-radius:20px;background:rgba(20,12,5,.45);font-size:.66rem!important;letter-spacing:2.5px!important;color:#f0d08a!important;font-weight:600!important;white-space:nowrap}
+#page-home .ya-saat{top:30%!important;font-size:2.7rem!important}
+#page-home .ya-serit{top:86%!important}
+#page-home .ya-ez{display:none!important}
+@media (max-height: 720px){#page-home .ya-saat{font-size:2.25rem!important}#page-home .ya-kalan{font-size:.6rem!important}}
