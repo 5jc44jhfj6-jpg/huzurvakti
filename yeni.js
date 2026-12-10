@@ -1784,10 +1784,10 @@ function yaKuranYaz() {
     alt.textContent = `${sonKitapMi() ? '📖 Kitap · ' : ''}${ad}${son.ayah > 1 ? ' · ' + son.ayah + '. âyet' : ''}`;
   } else alt.textContent = 'Mushafla devam';
 }
-const sonKitapMi = () => { try { const o = JSON.parse(localStorage.getItem('hv_son_okuma') || 'null'), y = JSON.parse(localStorage.getItem('hv_kitap_yer') || 'null'); return !!(o && o.mod === 'kitap' && y && y.s && typeof window.hvKitapAc === 'function'); } catch (e) { return false; } };
+const sonKitapMi = () => { try { const o = JSON.parse(localStorage.getItem('hv_son_okuma') || 'null'), y = JSON.parse(localStorage.getItem((window.hvKitapYerAnahtar ? window.hvKitapYerAnahtar() : 'hv_kitap_yer')) || 'null'); return !!(o && o.mod === 'kitap' && y && y.s && typeof window.hvKitapAc === 'function'); } catch (e) { return false; } };
 window.hvYaKuran = () => {
   // v74.1: en son kitap modunda okuduysa kitap, kaldığı sayfada açılır
-  if (sonKitapMi()) { try { const y = JSON.parse(localStorage.getItem('hv_kitap_yer')); window.hvKitapAc(y.s); return; } catch (e) {} }
+  if (sonKitapMi()) { try { const y = JSON.parse(localStorage.getItem(window.hvKitapYerAnahtar ? window.hvKitapYerAnahtar() : 'hv_kitap_yer')); window.hvKitapAc(y.s); return; } catch (e) {} }
   const son = (typeof hvGetLastRead === 'function') ? hvGetLastRead() : null;
   if (son && son.surah) openSurahAt(son.surah, son.ayah || 1); else navigateTo('kurandua');
 };

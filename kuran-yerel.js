@@ -131,12 +131,39 @@
     return asilFetch(girdi, ayar);
   };
 
+  /* v74.6 · Uygulamanın tamamı internetsiz çalışsın: fotoğraflar (namaz adımları, duvar kâğıdı küçükleri, sûre şeritleri,
+     paylaşım arka planları, kartlar) ve ezan sesleri de arka planda bir kez indirilir (sürüm başına bir kez, sırayla, yavaşça).
+     Büyük duvar kâğıdı (HD) dosyaları indirilmez; onlar seçilince iner. */
+  async function gorselleriIndir() {
+    try {
+      const V = String(window.HV_SURUM || '1');
+      if (localStorage.getItem('hv_onbellek_v') === V) return;
+      if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
+      const L = [], iki = (n) => String(n).padStart(2, '0');
+      for (let i = 1; i <= 79; i++) L.push('img/dv_k_' + iki(i) + '.jpg?v=3');
+      ['13', '16', '17', '18', '19', '06', '22', '24', '14', '25'].forEach((n) => L.push('img/duvar_' + n + '.jpg'));
+      ['01_niyet', '02_tekbir', '03_tekbir_yakin', '04_kiyam', '05_ruku', '06_dogrulma', '07_secde', '08_celse', '09_tahiyyat', '10_selam_sag', '11_selam_sol', '12_dua']
+        .forEach((n) => { L.push('img/namaz_' + n + '.jpg'); L.push('img/namaz_k_' + n + '.jpg?v=3'); });
+      for (let i = 1; i <= 10; i++) L.push('img/kucuk_' + iki(i) + '.jpg');
+      ['safak', 'sabah', 'ogle', 'ikindi', 'aksam', 'gece', 'yatsi'].forEach((n) => L.push('img/paylas_' + n + '.jpg'));
+      ['kart_cocuk.jpg', 'kart_gece.jpg', 'an_e.jpg', 'an_ikili.jpg', 'an_k.jpg', 'zikir_bg.jpg'].forEach((n) => L.push('img/' + n));
+      ['ezan2', 'ezan3', 'ezan4'].forEach((n) => L.push('ses/' + n + '.mp3'));
+      for (const u of L) {
+        if (document.visibilityState === 'hidden') await new Promise((r) => setTimeout(r, 4000));
+        try { const r = await asilFetch(u); if (r && r.ok) await r.blob(); } catch (e) {}
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      localStorage.setItem('hv_onbellek_v', V);
+    } catch (e) {}
+  }
+  window.hvGorselleriIndir = gorselleriIndir;
+
   // Açılışı yavaşlatmasın: 20 sn sonra arka planda bir kez indir (zaten telefondaysa hiçbir şey olmaz)
   // v73.6: Arapça indikten sonra Diyanet meâli de (meal.js) arka planda telefona kaydedilir;
   // böylece hiç sûre açmamış biri de internetsizken okuyabilir.
   // v74.2: meâl açılıştan 4 sn sonra belleğe alınır (telefonda kayıtlıysa anında) → Kitap, Öğren, yer imleri beklemez
   window.addEventListener('load', () => { setTimeout(() => { try { if (window.hvMealHazir) window.hvMealHazir(); } catch (e) {} }, 4000); });
   window.addEventListener('load', () => { setTimeout(() => {
-    yukle().catch(() => {}).then(() => fetch('meal.js?v=' + (window.HV_SURUM || '1')).then((r) => r.blob()).catch(() => {}));
+    yukle().catch(() => {}).then(() => fetch('meal.js?v=' + (window.HV_SURUM || '1')).then((r) => r.blob()).catch(() => {})).then(gorselleriIndir);
   }, 20000); });
 })();

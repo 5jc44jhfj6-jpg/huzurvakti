@@ -9,7 +9,13 @@
      sonu o sayfada biten âyetler hatme yazılır (yeni.js › hvHatimIsaretle).
    ═══════════════════════════════════════════════════════════════ */
 (function () {
-  const YER = 'hv_kitap_yer', CIZ = 'hv_kitap_cizgi';
+  const CIZ = 'hv_kitap_cizgi';
+  // v74.6: Kur'an'ı İNİŞ SIRASINA göre okuyan için kitap da o sırayla ilerler; kaldığı yer iki sıra için ayrı tutulur
+  const nuzul = () => { try { return localStorage.getItem('hv_sure_sira') === 'nuzul'; } catch (e) { return false; } };
+  const yerAnah = () => nuzul() ? 'hv_kitap_yer_nuzul' : 'hv_kitap_yer';
+  window.hvKitapYerAnahtar = yerAnah;
+  const komsu = (no, yon) => (typeof window.hvSureKomsu === 'function' ? window.hvSureKomsu(no, yon) : ((no + yon >= 1 && no + yon <= 114) ? no + yon : 0));
+  const sureSirali = () => { const L = sureler(); if (!nuzul() || !Array.isArray(window.hvNuzulListe)) return L; return window.hvNuzulListe.map((n) => L.find((x) => Number(x.id) === n)).filter(Boolean); };
   const yk = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   const yz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -79,6 +85,8 @@
 .kt-liste .kt-ls button{text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-family:Outfit,system-ui,sans-serif;font-size:14px}
 .kt-liste .kt-ls button.on{background:var(--kt-vurgu2);color:#1b120b}
 .kt-liste .kt-ls button small{opacity:.65;margin-right:6px}
+.kt-nz{grid-column:1/-1;font:600 13px Outfit,system-ui,sans-serif;padding:4px 2px}
+.kt-sira{display:flex;gap:6px}.kt-sira button{flex:1;padding:9px 8px !important;border-radius:12px;background:rgba(255,255,255,.08) !important;text-align:center !important}.kt-sira button.on{background:var(--kt-vurgu2) !important;color:#1b120b}
 .kt-yuk{margin:auto;opacity:.85;font-family:Outfit,system-ui,sans-serif;text-align:center;line-height:1.5}
 .kt-tamb{display:none}
 .kt-a.kt-sec{background:var(--kt-daire);box-shadow:0 0 0 2px var(--kt-daire);border-radius:4px}
@@ -247,11 +255,11 @@
       if (yon) { el.classList.remove('kt-gec', 'kt-gecg'); void el.offsetWidth; el.classList.add(yon > 0 ? 'kt-gec' : 'kt-gecg'); }
     });
     const S = sure(D.s);
-    kok.querySelector('.kt-ad').innerHTML = `${esc(S.name)} Sûresi<small>${D.s}. sûre ▾</small>`;
+    kok.querySelector('.kt-ad').innerHTML = `${esc(S.name)} Sûresi<small>${nuzul() && window.hvNuzulSira ? 'İniş ' + window.hvNuzulSira(D.s) + '. · ' : ''}${D.s}. sûre ▾</small>`;
     const kay = kok.querySelector('.kt-kay'); kay.max = n; kay.value = D.i + 1;
     kok.querySelector('.kt-say').textContent = D.cift && P[D.i + 1] ? `${D.i + 1}-${D.i + 2} / ${n}` : `${D.i + 1} / ${n}`;
     imIsaretle();
-    const p0 = P[D.i], yerA = D.sabit || (p0 && p0.ilk) || 1; yz(YER, { s: D.s, a: yerA }); D.sabit = 0;   // döndürünce yer kaymasın
+    const p0 = P[D.i], yerA = D.sabit || (p0 && p0.ilk) || 1; yz(yerAnah(), { s: D.s, a: yerA }); D.sabit = 0;   // döndürünce yer kaymasın
     // v74.1: en son kitap modunda okunduysa ana sayfadaki "Kur'an Oku" yine kitabı bu sayfada açar
     try { localStorage.setItem('hv_son_okuma', JSON.stringify({ mod: 'kitap', s: D.s, ts: Date.now() })); } catch (e) {}
     try { if (typeof hvSetLastRead === 'function') hvSetLastRead(D.s, null, yerA, false); } catch (e) {}
@@ -282,7 +290,7 @@
     D.sabit = sona ? 0 : hedefAyet;
     goster(0);
   }
-  function simdiki(P) { const y = yk(YER, null); return (y && y.s === D.s && y.a) || (P && P.ilk) || 1; }
+  function simdiki(P) { const y = yk(yerAnah(), null); return (y && y.s === D.s && y.a) || (P && P.ilk) || 1; }
   function sureAc(s, a, sona) {
     s = Math.max(1, Math.min(114, Number(s) || 1));
     D.s = s; D.okundu = {};
@@ -294,14 +302,14 @@
     if (!kok) return;
     const adim = D.cift ? 2 : 1;
     if (D.i + adim < D.sayfalar.length) { D.i += adim; goster(1); return; }
-    if (D.s < 114) { sureAc(D.s + 1, 1); goster(1); }
+    const son = komsu(D.s, 1); if (son) { sureAc(son, 1); goster(1); }
   }
   function geri() {
     if (!kok) return;
     const adim = D.cift ? 2 : 1;
     if (D.i - adim >= 0) { D.i -= adim; goster(-1); return; }
     if (D.i > 0) { D.i = 0; goster(-1); return; }
-    if (D.s > 1) { sureAc(D.s - 1, 0, true); goster(-1); }
+    const once = komsu(D.s, -1); if (once) { sureAc(once, 0, true); goster(-1); }
   }
   window.hvKitapIleri = ileri; window.hvKitapGeri = geri;
 
@@ -345,10 +353,12 @@
   window.hvKitapListe = (kapat) => {
     const l = kok && kok.querySelector('.kt-liste'); if (!l) return;
     if (kapat) { l.classList.remove('ac'); return; }
-    l.querySelector('.kt-ls').innerHTML = sureler().map((x) => `<button class="${Number(x.id) === D.s ? 'on' : ''}" onclick="hvKitapSureSec(${x.id})"><small>${x.id}</small>${esc(x.name)}</button>`).join('');
+    l.querySelector('.kt-ls').innerHTML = `<div class="kt-nz kt-sira"><button class="${nuzul() ? '' : 'on'}" onclick="hvKitapSira('mushaf')">📖 Mushaf sırası</button><button class="${nuzul() ? 'on' : ''}" onclick="hvKitapSira('nuzul')">🕰️ İniş sırası</button></div>` + sureSirali().map((x, n) => `<button class="${Number(x.id) === D.s ? 'on' : ''}" onclick="hvKitapSureSec(${x.id})"><small>${nuzul() ? (n + 1) : x.id}</small>${esc(x.name)}</button>`).join('');
     l.classList.add('ac');
     const on = l.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' });
   };
+  // v74.6: kitabın içinden sıra seçimi (uygulamanın genel "Mushaf / İniş sırası" ayarıyla aynı)
+  window.hvKitapSira = (m) => { try { localStorage.setItem('hv_sure_sira', m === 'nuzul' ? 'nuzul' : 'mushaf'); } catch (e) {} window.hvKitapListe(); goster(0); };
   window.hvKitapSureSec = (s) => { window.hvKitapListe(true); sureAc(s, 1); };
 
   /* ── tam ekran (bilgisayar / tablet): üst ve alt çubuk 2,5 sn hareketsizlikte kaybolur, fare oynayınca geri gelir ── */
@@ -477,7 +487,7 @@
     clearTimeout(yukT);
     if (!kok) return;
     if (!window.DIYANET_MEAL) { kok.querySelector('.kt-yuk').textContent = 'Meâl yüklenemedi. İnternete bağlanıp tekrar dene.'; return; }
-    const yer = yk(YER, null), hedef = Number(s) || (yer && yer.s) || 1;
+    const yer = yk(yerAnah(), null), hedef = Number(s) || (yer && yer.s) || 1;
     sureAc(hedef, yer && yer.s === hedef ? yer.a : 1);
   };
 })();

@@ -19,10 +19,10 @@
        – Ses akışları (Range istekleri) tarayıcıya bırakılır; kendi
          ezan/zil sesimiz çevrimdışıyken önbellekten parça parça verilir.
    ══════════════════════════════════════════════════════════════ */
-const CACHE_NAME = 'namaz-dostu-v74.5';
+const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '74.5';
+const V = '74.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -129,9 +129,31 @@ self.addEventListener('install', (event) => {
 });
 
 // ─── Aktivasyon: eski önbellekleri temizle ───
+// v74.6: sonradan inen her şey (fotoğraflar, sesler, yazı tipleri, vakit cevapları) güncellemede SİLİNMEZ:
+// eski önbellekteki dosyalar yeni önbelleğe taşınır (yalnız eski sürüm kodu — ?v=… etiketli js/css — ve sayfa taşınmaz).
+async function tasi(eskiler) {
+  const yeni = await caches.open(CACHE_NAME);
+  for (const n of eskiler) {
+    try {
+      const c = await caches.open(n);
+      for (const req of await c.keys()) {
+        try {
+          const u = new URL(req.url);
+          if (u.origin === self.location.origin) {
+            if (/\/$|\.html$|manifest\.json$|sw\.js$/.test(u.pathname)) continue;
+            if (/\.(js|css)$/.test(u.pathname) && /[?&]v=/.test(u.search)) continue;
+          }
+          if (await yeni.match(req)) continue;
+          const h = await c.match(req); if (h) await yeni.put(req, h);
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+}
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
+      .then(async (names) => { await tasi(names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0)); return names; })
       .then((names) => Promise.all(
         names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0).map((n) => caches.delete(n))   // v73.6: internetsiz Kur'an ve meâl silinmesin
       ))
