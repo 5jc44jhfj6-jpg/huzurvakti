@@ -79,7 +79,7 @@
         } catch (e) {}
       })();
     </script>
-    <script>window.HV_SURUM = '75.2';try{if(!localStorage.getItem('hv_qari_v677')){localStorage.setItem('hv_dinle_qari','alfaqih');localStorage.setItem('hv_ogren_qari','alfaqih');localStorage.setItem('hv_qari_v677','1');}}catch(e){}try{if(!localStorage.getItem('hv_qari_v674')){localStorage.setItem('hv_dinle_qari','alfaqih');localStorage.setItem('hv_qari_v674','1');}}catch(e){}try{if(!localStorage.getItem('hv_qari_v687')){localStorage.setItem('hv_dinle_qari','yasser');localStorage.setItem('hv_ogren_qari','yasser');localStorage.setItem('hv_qari_v687','1');}}catch(e){}try{if(!localStorage.getItem('hv_tema_v675')){var _o=JSON.parse(localStorage.getItem('namaz_vakti_v25')||'null');if(_o&&(!_o.temaModu||_o.temaModu==='oto')){_o.temaModu='acik';localStorage.setItem('namaz_vakti_v25',JSON.stringify(_o));}localStorage.setItem('hv_tema_v675','1');}}catch(e){}</script>
+    <script>window.HV_SURUM = '75.3';try{if(!localStorage.getItem('hv_qari_v677')){localStorage.setItem('hv_dinle_qari','alfaqih');localStorage.setItem('hv_ogren_qari','alfaqih');localStorage.setItem('hv_qari_v677','1');}}catch(e){}try{if(!localStorage.getItem('hv_qari_v674')){localStorage.setItem('hv_dinle_qari','alfaqih');localStorage.setItem('hv_qari_v674','1');}}catch(e){}try{if(!localStorage.getItem('hv_qari_v687')){localStorage.setItem('hv_dinle_qari','yasser');localStorage.setItem('hv_ogren_qari','yasser');localStorage.setItem('hv_qari_v687','1');}}catch(e){}try{if(!localStorage.getItem('hv_tema_v675')){var _o=JSON.parse(localStorage.getItem('namaz_vakti_v25')||'null');if(_o&&(!_o.temaModu||_o.temaModu==='oto')){_o.temaModu='acik';localStorage.setItem('namaz_vakti_v25',JSON.stringify(_o));}localStorage.setItem('hv_tema_v675','1');}}catch(e){}</script>
     <script src="kuran-yerel.js?v=74.6" defer></script>
     <script src="cities.js?v=74.6" defer></script>
     <script src="data.js?v=74.6" defer></script>
@@ -1312,7 +1312,7 @@
         window.HV_DONGU = dongu;
         if (!('serviceWorker' in navigator)) return;
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('sw.js?v=74.6').then(function (reg) {
+          navigator.serviceWorker.register('sw.js?v=75.3').then(function (reg) {
             if (dongu) return;
             try { reg.update(); } catch (e) {}
             var son = Date.now();
@@ -1322,6 +1322,43 @@
             });
           }).catch(function (err) { console.warn('[PWA] SW reg failed:', err); });
         });
+      })();
+    </script>
+    <!-- v75.3: Yeni sürüm kendiliğinden gelsin. Açılışta ve uygulamaya her dönüşte sunucudaki sürüme bakılır;
+         yeniyse (okumuyor/dinlemiyorsa) sayfa BİR KEZ yenilenir. Aynı sürüm için oturumda tek deneme → döngü olmaz. -->
+    <script>
+      (function () {
+        function mesgul() {
+          try {
+            var kt = document.getElementById('kt'); if (kt && kt.offsetParent !== null) return true;
+            var m = document.querySelectorAll('audio,video'); for (var i = 0; i < m.length; i++) if (!m[i].paused) return true;
+            var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return true;
+          } catch (e) {}
+          return false;
+        }
+        var bakiyor = false;
+        function kontrol() {
+          if (bakiyor || !navigator.onLine) return; bakiyor = true;
+          fetch('index.html?sk=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'text/html' } })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (t) {
+              var m = t && t.match(/HV_SURUM = '([\d.]+)'/);
+              if (!m || m[1] === window.HV_SURUM) return;
+              var k = 'hv_yeni_surum_' + m[1];
+              try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { return; }
+              var yap = function () { if (mesgul()) { setTimeout(yap, 20000); return; } location.reload(); };
+              try {
+                navigator.serviceWorker.getRegistration().then(function (reg) {
+                  if (reg) { try { reg.update(); } catch (e) {} }
+                  setTimeout(yap, 2500);
+                }).catch(function () { setTimeout(yap, 1500); });
+              } catch (e) { setTimeout(yap, 1500); }
+            })
+            .catch(function () {})
+            .then(function () { bakiyor = false; });
+        }
+        window.addEventListener('load', function () { setTimeout(kontrol, 6000); });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) kontrol(); });
       })();
     </script>
 </body>
