@@ -11,10 +11,10 @@
 (function () {
   /* Firebase ayarları (konsoldan). apiKey boşken bölüm hiç görünmez. */
   const C = Object.assign({
-    apiKey: '',
-    projectId: '',
-    googleWeb: '',   // OAuth "Web" istemci kimliği (tarayıcı + Android)
-    googleIos: ''    // OAuth "iOS" istemci kimliği (iPhone uygulaması)
+    apiKey: 'AIzaSyCAwouJBqjZF75LtuFO9kQmMFc0TDZRtF4',
+    projectId: 'namaz-dostu-f6d0f',
+    googleWeb: '926550179159-v5anqs65krmg82vvie5r28sfv0e96ecp.apps.googleusercontent.com',   // OAuth "Web" istemci kimliği (tarayıcı + Android)
+    googleIos: '926550179159-kmjpq3pit77vbc9ihq1tlfaecedpovgb.apps.googleusercontent.com'    // OAuth "iOS" istemci kimliği (iPhone uygulaması)
   }, window.HV_FIREBASE || {});
   const hazir = () => !!(C.apiKey && C.projectId);
   const HK = 'nd_hesap', ES = 'nd_hesap_es';
@@ -23,7 +23,9 @@
   const toast = (a, b) => { try { (window.hvToast || window.showToastNotification)(a, b || ''); } catch (e) {} };
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const yerel = () => { try { return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.giris); } catch (e) { return false; } };
-  const platform = () => (window.hvIsAndroid ? 'android' : (yerel() ? 'ios' : 'web'));
+  // iPhone kabuğu: eski sürümde 'giris' köprüsü yok ama başka köprüler var → yine 'ios' say (web Google düğmesi uygulama içinde çalışmaz)
+  const iosKabuk = () => { try { return !!(window.webkit && window.webkit.messageHandlers); } catch (e) { return false; } };
+  const platform = () => ((window.hvIsAndroid || window.NamazDostuBridge) ? 'android' : ((yerel() || iosKabuk()) ? 'ios' : 'web'));
   const cihazAdi = () => platform() === 'ios' ? 'iPhone' : platform() === 'android' ? 'Android' : (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : 'Bilgisayar');
 
   /* ── eşitlenecek veriler: yedekleme ile aynı anahtarlar, cihaza özel olanlar hariç ── */
@@ -276,7 +278,7 @@
       k.innerHTML = `<div class="offset-hint">İstersen giriş yap: yer imlerin, hatmin, namaz/kaza/oruç takibin, zikirlerin ve ayarların hesabına yedeklensin. Telefonun değişse ya da uygulamayı silip kursan da kaldığın yerden devam edersin. Giriş yapmadan da her şey aynen çalışır.</div>
         ${appleVar ? `<button class="nd-g nd-g-apple" onclick="hvHesapGiris('apple')">${APPLE}<span>Apple ile giriş yap</span></button>` : ''}
         ${googleVar ? `<button class="nd-g nd-g-google" onclick="hvHesapGiris('google')">${GOOGLE}<span>Google ile giriş yap</span></button>` : ''}
-        ${!appleVar && !googleVar ? '<div class="offset-hint">Giriş için Namaz Dostu uygulamasını güncelle.</div>' : ''}
+        ${!appleVar && !googleVar ? '<div class="offset-hint">Apple / Google ile giriş, Namaz Dostu uygulamasının yeni sürümüyle geliyor. Güncelleme gelince burada görünecek.</div>' : ''}
         <div class="nd-durum" id="nd-durum">${esc(durumMetni)}</div>`;
       return;
     }
