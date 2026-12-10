@@ -130,18 +130,18 @@ body.dark-theme .yn-nav .nav-tab.active .tab-label { color: #2b1d14; }
 }
 .ya-foto {
   position: absolute; inset: 0; background-size: cover; background-position: center 59%;
-  background-image: url(img/vakit_ogle.webp?v=w1); filter: saturate(1.1);
+  background-image: url(img/vakit_ogle.webp?v=w2); filter: saturate(1.1);
   transition: background-image .8s ease;
 }
 /* v70.4: vakit değişince eski fotoğraf üstte kalıp yavaşça kaybolur */
 .ya-foto-eski { position: absolute; inset: 0; background-size: inherit; background-position: inherit; background-repeat: no-repeat;
   opacity: 1; transition: opacity 2.2s ease; pointer-events: none; }
-body[data-foto="safak"] .ya-foto { background-image: url(img/vakit_safak.webp?v=w1); }
-body[data-foto="sabah"] .ya-foto { background-image: url(img/vakit_sabah.webp?v=w1); }
-body[data-foto="ogle"] .ya-foto { background-image: url(img/vakit_ogle.webp?v=w1); }
-body[data-foto="ikindi"] .ya-foto { background-image: url(img/vakit_ikindi.webp?v=w1); }
-body[data-foto="aksam"] .ya-foto { background-image: url(img/vakit_aksam.webp?v=w1); }
-body[data-foto="gece"] .ya-foto { background-image: url(img/vakit_gece.webp?v=w1); }
+body[data-foto="safak"] .ya-foto { background-image: url(img/vakit_safak.webp?v=w2); }
+body[data-foto="sabah"] .ya-foto { background-image: url(img/vakit_sabah.webp?v=w2); }
+body[data-foto="ogle"] .ya-foto { background-image: url(img/vakit_ogle.webp?v=w2); }
+body[data-foto="ikindi"] .ya-foto { background-image: url(img/vakit_ikindi.webp?v=w2); }
+body[data-foto="aksam"] .ya-foto { background-image: url(img/vakit_aksam.webp?v=w2); }
+body[data-foto="gece"] .ya-foto { background-image: url(img/vakit_gece.webp?v=w2); }
 .ya-hero::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(rgba(15, 8, 3, .42), rgba(15, 8, 3, .12) 45%, rgba(15, 8, 3, 0) 62%);
@@ -2371,3 +2371,33 @@ body.dark-theme .ad-gizli { color: #e8c27a; }
 .ad-ust-dug .ad-iki { margin-top: 6px; }
 
 .ad-son-acilan { box-shadow: 0 0 0 3px #b0812e !important; transition: box-shadow .4s; }
+
+/* ===== v75.0: Tezhipli şerit geri sayım (kullanıcı onayı 10 Aralık) ===== */
+/* v75.0 Tezhipli şerit geri sayım (görsel: sayac-serit.webp, 852x466) */
+#page-home .ya-sayac {
+  left: 0 !important; right: 0 !important; bottom: 17px !important; transform: none !important;
+  aspect-ratio: auto; height: 74px !important;
+  padding: 0 !important; text-align: center;
+  background: url(img/sayac-serit-l.webp?v=s1) left top / auto 100% no-repeat, url(img/sayac-serit-r.webp?v=s1) right top / auto 100% no-repeat, url(img/sayac-serit-c.webp?v=s1) center top / auto 100% no-repeat, url(img/sayac-serit-f.webp?v=s1) center top / 100% 100% no-repeat !important;
+  filter: drop-shadow(0 -3px 10px rgba(0,0,0,.3));
+}
+#page-home .ya-sayac > * { position: absolute; left: 0; right: 0; }
+#page-home .ya-kalan { top: 11%; margin: 0 !important; font-size: .64rem !important; color: #f6ead0 !important; letter-spacing: .4px !important; }
+#page-home .ya-satir { top: 0; bottom: 0; display: block !important; }
+#page-home .ya-saat { position: absolute; left: 0; right: 0; top: 27%; }
+#page-home .ya-saat { font-size: 1.36rem !important; font-weight: 500 !important; letter-spacing: 1px !important; line-height: 1 !important;
+  background: none !important; color: #f6dfa8 !important; -webkit-text-fill-color: #f6dfa8 !important; text-shadow: 0 2px 10px rgba(0,0,0,.5) !important; }
+#page-home .ya-ez-ayr { display: none !important; }
+#page-home .ya-ez { position: absolute; left: 0; right: 0; top: 68%; display: flex !important; justify-content: center; align-items: baseline; gap: 5px; }
+#page-home .ya-ez small { display: inline !important; font-size: .62rem !important; color: #f6ead0 !important; }
+#page-home .ya-ez small::after { content: ' Saati:'; }
+#page-home .ya-ez b { font-size: .62rem !important; font-weight: 500 !important; color: #f6ead0 !important; }
+#page-home .ya-serit { top: auto !important; bottom: -1px !important; left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; height: 2px !important; border-radius: 0 !important; background: transparent !important; }
+#page-home .ya-serit i { opacity: 0; }
+#page-home .ya-serit b { width: 7px !important; height: 7px !important; margin: -3.5px 0 0 -3.5px !important; }
+@media (max-height: 720px) {
+  #page-home .ya-sayac { height: 66px !important; }
+  #page-home .ya-kalan { font-size: .58rem !important; }
+  #page-home .ya-saat { font-size: 1.2rem !important; }
+  #page-home .ya-ez small, #page-home .ya-ez b { font-size: .56rem !important; }
+}

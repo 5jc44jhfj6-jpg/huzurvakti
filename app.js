@@ -1665,7 +1665,7 @@ function renderPrayerCards(timings) {
     // v68.0: altın kemerli Kul Şerif vakit kartı (resim) + ad levhada + saat altta
     card.classList.add('vk');
     card.innerHTML = `
-      <span class="vk-kart" style="background-image:url(img/vk_${HV_VAKIT_RESIM[id] || 'ogle'}.webp?v=w1)"><span class="prayer-name">${info.name}</span></span>
+      <span class="vk-kart" style="background-image:url(img/vk_${HV_VAKIT_RESIM[id] || 'ogle'}.webp?v=w2)"><span class="prayer-name">${info.name}</span></span>
       <span class="prayer-time">${timeVal}</span>
     `;
     container.appendChild(card);
