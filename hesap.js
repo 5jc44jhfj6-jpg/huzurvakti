@@ -29,7 +29,8 @@
   const cihazAdi = () => platform() === 'ios' ? 'iPhone' : platform() === 'android' ? 'Android' : (/iPad|Tablet/i.test(navigator.userAgent) ? 'Tablet' : 'Bilgisayar');
 
   /* ── eşitlenecek veriler: yedekleme ile aynı anahtarlar, cihaza özel olanlar hariç ── */
-  const HARIC = /^(hv_cal_|hv_acilislar|hv_notif_count|hv_open_count|hv_sw_|hv_son_kontrol|hv_kitap_yasla|hv_hatirlat)/;
+  // v74.8: cihaza özel / kendiliğinden değişen anahtarlar eşitlenmez (gereksiz "hangi kayıtlar kalsın" uyarısı çıkmasın)
+  const HARIC = /^(hv_cal_|hv_acilislar|hv_notif_count|hv_open_count|hv_sw_|hv_son_kontrol|hv_kitap_yasla|hv_hatirlat|hv_rated|hv_adhan_|hv_kible_ofset|hv_last_hadis_idx|hv_ayet_gun|hv_kart_son|hv_mp2_|hv_dinle_pos|hv_tasima|hv_qari_v|hv_tema_v|hv_dongu_son|hv_onbellek|hv_og_geri_|hv_tanitim|hv_puan_ts|hv_konum_kuruldu|hv_konum_atla|hv_ek_acik|namaz_vakti_notified|namaz_vakti_v25_prompted|qibla_permission)|cache|onbellek|stok/i;
   function topla() {
     const d = {};
     try {
@@ -94,12 +95,29 @@
 
   /* ── eşitleme ── */
   let calisiyor = false;
-  function uygula(b) {
-    try { if (Date.now() - Number(sessionStorage.getItem('nd_uyg') || 0) < 30000) return false; sessionStorage.setItem('nd_uyg', String(Date.now())); } catch (e) {}
+  // Kullanıcı bir şeyle meşgul mü? (kitap açık, ses çalıyor, yazı yazıyor) → sayfa yenilemesi bekletilir
+  function mesgul() {
+    try {
+      const kt = document.getElementById('kt'); if (kt && kt.offsetParent !== null) return true;
+      if ([...document.querySelectorAll('audio,video')].some((a) => !a.paused)) return true;
+      const ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return true;
+      if (document.getElementById('nd-panel')) return true;
+    } catch (e) {}
+    return false;
+  }
+  let yenileBekliyor = false;
+  function yenile() {
+    if (mesgul()) { yenileBekliyor = true; return; }
+    yenileBekliyor = false;
+    toast('☁️ Kayıtların güncellendi', 'Diğer cihazdaki değişiklikler geldi.');
+    setTimeout(() => location.reload(), 900);
+  }
+  function uygula(b, zorla) {
+    // aynı kaydı art arda uygulama (sonsuz yenilenme olmasın); elle seçimde her zaman uygula
+    try { if (!zorla && sessionStorage.getItem('nd_uyg_ts') === String(b.ts)) return false; sessionStorage.setItem('nd_uyg_ts', String(b.ts)); } catch (e) {}
     Object.keys(b.veri || {}).forEach((k) => { if (/^(hv_|namaz_vakti|qibla_)/.test(k) && !HARIC.test(k) && typeof b.veri[k] === 'string') { try { localStorage.setItem(k, b.veri[k]); } catch (e) {} } });
     yaz(ES, { ts: b.ts, oz: ozet(topla()) });
-    toast('☁️ Kayıtların geldi', 'Uygulama yenileniyor…');
-    setTimeout(() => location.reload(), 900);
+    yenile();
     return true;
   }
   async function yukle(canliTut) {
@@ -109,6 +127,7 @@
   }
   async function esitle(neden) {
     if (!hazir() || !oku(HK) || calisiyor || !navigator.onLine) return;
+    if (neden !== 'elle' && document.getElementById('nd-panel')) return;   // soru penceresi açıkken otomatik eşitleme beklesin
     calisiyor = true;
     try {
       const es = oku(ES), v = topla(), degisti = !es || ozet(v) !== es.oz;
@@ -116,9 +135,12 @@
       if (!es) {   // bu cihazda ilk giriş
         if (b && ozet(b.veri) === ozet(v)) { yaz(ES, { ts: b.ts, oz: ozet(v) }); calisiyor = false; ciz(); return; }
         if (b && anlamli(b.veri) && anlamli(v) && ozet(b.veri) !== ozet(v)) { calisiyor = false; secimSor(b); return; }
+        if (b && Object.keys(b.veri || {}).length && !anlamli(v)) { uygula(b); return; }   // bu cihaz boş, bulutta kayıt var → bulutu al
         if (b && anlamli(b.veri)) { uygula(b); return; }
         await yukle(); if (neden === 'giris') toast('☁️ Yedeklendi', 'Kayıtların artık hesabında saklanıyor.');
       } else if (b && b.ts > es.ts) {   // başka cihazda değişmiş
+        // arka planda (okurken/dinlerken) asla sayfayı yenileme: uygulama yeniden açılınca/geri dönülünce alınır
+        if (neden === 'degisti' || neden === 'aralik') { calisiyor = false; return; }
         if (!degisti) { uygula(b); return; }
         calisiyor = false; secimSor(b); return;
       } else if (degisti || !b) {
@@ -221,7 +243,7 @@
       <button class="gold-outline-btn" onclick="hvHesapSec('yerel')">📱 Bu telefondakileri kullan</button></div>`);
     window.hvHesapSec = async (n) => {
       panelKapat();
-      if (n === 'bulut') uygula(b);
+      if (n === 'bulut') uygula(b, true);
       else { try { await yukle(); toast('☁️ Yedeklendi', 'Hesabındaki kayıtlar bu telefondakilerle güncellendi.'); } catch (e) { toast('❌ Yedeklenemedi', e.message); } }
     };
   }
@@ -300,11 +322,29 @@
     // Ayarlar sayfası her açıldığında güncel görünsün
     try { const n = window.navigateTo; if (typeof n === 'function' && !n._nd) { window.navigateTo = function (p) { const r = n.apply(this, arguments); if (p === 'settings') setTimeout(ciz, 50); return r; }; window.navigateTo._nd = 1; } } catch (e) {}
     setTimeout(() => esitle('acilis'), 4000);
-    setInterval(() => { const es = oku(ES); if (oku(HK) && es && ozet(topla()) !== es.oz) esitle('aralik'); }, 180000);
+    // v74.8: otomatik eşitleme — GÖNDERME her an (sayfa yenilenmez); ALMA sadece açılışta / uygulamaya geri dönünce
+    setInterval(() => {
+      if (!oku(HK) || document.visibilityState !== 'visible') return;
+      const es = oku(ES); if (es && ozet(topla()) !== es.oz) esitle('aralik');
+    }, 60000);
+    // bir şey değişince (yer imi, takip…) 5 sn sonra hemen gönder
+    let degTimer = null;
+    try {
+      const asil = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        const r = asil.apply(this, arguments);
+        try {
+          if (this === window.localStorage && /^(hv_|namaz_vakti|qibla_)/.test(k) && !HARIC.test(k) && oku(HK)) {
+            clearTimeout(degTimer); degTimer = setTimeout(() => esitle('degisti'), 5000);
+          }
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
     document.addEventListener('visibilitychange', () => {
       if (!oku(HK)) return;
       if (document.visibilityState === 'hidden') { const es = oku(ES); if (es && ozet(topla()) !== es.oz) esitle('gizlendi'); }
-      else esitle('dondu');
+      else if (yenileBekliyor) yenile(); else esitle('dondu');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(basla, 300)); else setTimeout(basla, 300);
