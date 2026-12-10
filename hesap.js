@@ -116,13 +116,53 @@
     // aynı kaydı art arda uygulama (sonsuz yenilenme olmasın); elle seçimde her zaman uygula
     try { if (!zorla && sessionStorage.getItem('nd_uyg_ts') === String(b.ts)) return false; sessionStorage.setItem('nd_uyg_ts', String(b.ts)); } catch (e) {}
     Object.keys(b.veri || {}).forEach((k) => { if (/^(hv_|namaz_vakti|qibla_)/.test(k) && !HARIC.test(k) && typeof b.veri[k] === 'string') { try { localStorage.setItem(k, b.veri[k]); } catch (e) {} } });
-    yaz(ES, { ts: b.ts, oz: ozet(topla()) });
+    esYaz(b.ts, topla());
     yenile();
     return true;
   }
+  // son eşitlemedeki her kaydın özeti tutulur → hangi kaydı bu cihaz, hangisini öbür cihaz değiştirdi anlaşılır
+  const anahtarOz = (v) => { const h = {}; Object.keys(v).forEach((k) => { h[k] = ozet(v[k]); }); return h; };
+  const esYaz = (ts, v) => yaz(ES, { ts, oz: ozet(v), h: anahtarOz(v) });
+  // v74.9: iki cihazda da değişiklik varsa SORMADAN birleştir
+  function birlestir(yerel, bulut, es) {
+    const taban = es && es.h, s = {};
+    const dizi = (x) => { try { const a = JSON.parse(x); return Array.isArray(a) ? a : null; } catch (e) { return null; } };
+    const birles = (l, c) => {   // ikisi de liste ise (yer imleri vb.) ikisini topla
+      const a = dizi(l), b = dizi(c); if (!a || !b) return null;
+      const gor = new Set(a.map((x) => JSON.stringify(x))), r = a.slice();
+      b.forEach((x) => { const j = JSON.stringify(x); if (!gor.has(j)) { gor.add(j); r.push(x); } });
+      return JSON.stringify(r);
+    };
+    new Set([...Object.keys(yerel), ...Object.keys(bulut)]).forEach((k) => {
+      const l = yerel[k], c = bulut[k];
+      if (l === c) { if (l !== undefined) s[k] = l; return; }
+      if (!taban) {   // eski kayıt / ilk giriş: bulut esas, sadece bu cihazda olanlar korunur, listeler toplanır
+        if (c === undefined) { s[k] = l; return; }
+        if (l === undefined) { s[k] = c; return; }
+        s[k] = birles(l, c) || c; return;
+      }
+      const t = taban[k];
+      const yDeg = l === undefined ? t !== undefined : ozet(l) !== t;
+      const bDeg = c === undefined ? t !== undefined : ozet(c) !== t;
+      let v;
+      if (yDeg && !bDeg) v = l;
+      else if (!yDeg) v = c;
+      else v = (l !== undefined && c !== undefined && birles(l, c)) || (l !== undefined ? l : c);   // ikisi de değiştirdi
+      if (v !== undefined) s[k] = v;
+    });
+    return s;
+  }
+  async function birlestirVeUygula(b) {
+    const once = topla(), s = birlestir(once, b.veri || {}, oku(ES));
+    Object.keys(s).forEach((k) => { if (s[k] !== once[k]) { try { localStorage.setItem(k, s[k]); } catch (e) {} } });
+    Object.keys(once).forEach((k) => { if (!(k in s)) { try { localStorage.removeItem(k); } catch (e) {} } });
+    const yeni = topla();
+    if (ozet(yeni) !== ozet(b.veri || {})) { const ts = await bulutYaz(yeni); esYaz(ts, yeni); } else esYaz(b.ts, yeni);
+    if (ozet(yeni) !== ozet(once)) yenile();
+  }
   async function yukle(canliTut) {
     const v = topla(); const ts = await bulutYaz(v, canliTut);
-    yaz(ES, { ts, oz: ozet(v) }); ciz();
+    esYaz(ts, v); ciz();
     return ts;
   }
   async function esitle(neden) {
@@ -133,8 +173,8 @@
       const es = oku(ES), v = topla(), degisti = !es || ozet(v) !== es.oz;
       const b = await bulutOku();
       if (!es) {   // bu cihazda ilk giriş
-        if (b && ozet(b.veri) === ozet(v)) { yaz(ES, { ts: b.ts, oz: ozet(v) }); calisiyor = false; ciz(); return; }
-        if (b && anlamli(b.veri) && anlamli(v) && ozet(b.veri) !== ozet(v)) { calisiyor = false; secimSor(b); return; }
+        if (b && ozet(b.veri) === ozet(v)) { esYaz(b.ts, v); calisiyor = false; ciz(); return; }
+        if (b && anlamli(b.veri) && anlamli(v) && ozet(b.veri) !== ozet(v)) { await birlestirVeUygula(b); calisiyor = false; ciz(); return; }
         if (b && Object.keys(b.veri || {}).length && !anlamli(v)) { uygula(b); return; }   // bu cihaz boş, bulutta kayıt var → bulutu al
         if (b && anlamli(b.veri)) { uygula(b); return; }
         await yukle(); if (neden === 'giris') toast('☁️ Yedeklendi', 'Kayıtların artık hesabında saklanıyor.');
@@ -142,7 +182,7 @@
         // arka planda (okurken/dinlerken) asla sayfayı yenileme: uygulama yeniden açılınca/geri dönülünce alınır
         if (neden === 'degisti' || neden === 'aralik') { calisiyor = false; return; }
         if (!degisti) { uygula(b); return; }
-        calisiyor = false; secimSor(b); return;
+        await birlestirVeUygula(b); calisiyor = false; ciz(); return;
       } else if (degisti || !b) {
         await yukle(neden === 'gizlendi');
       }
