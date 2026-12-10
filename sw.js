@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '75.1';
+const V = '75.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -57,6 +57,7 @@ const CORE_ASSETS = [
   './ezan.mp3',   // kendi ezan sesi — çevrimdışı da çalar (v64.8)
   // v67.0 yeni arayüz görselleri
   './img/acilis.jpg',
+  './img/acilis2.jpg?v=1',
   './img/ikon_k_dua.png',
   './img/ikon_k_kible.png',
   './img/ikon_k_takip.png',

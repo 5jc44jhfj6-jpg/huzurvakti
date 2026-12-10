@@ -402,7 +402,7 @@ body.dark-theme .yh-ok { color: #c9b08c; }
 
 /* ══════════ AÇILIŞ EKRANI (Kul Şerif gün batımı) ══════════ */
 #loading-screen.ya-acilis {
-  background: #1d1410 url(img/acilis.jpg) center center / cover no-repeat !important;
+  background: #1d1410 url(img/acilis2.jpg?v=1) center center / cover no-repeat !important;
   align-items: flex-end;
 }
 /* Görselin içinde zaten hilal + "Namaz Dostu · Her vakit yanında" yazısı var */
