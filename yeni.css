@@ -29,7 +29,7 @@ body.light-theme {
   --gold-gradient: linear-gradient(135deg, #b97a35 0%, #e0b468 100%);
   --text-main: #2b1d14;
   --text-sub: rgba(43, 29, 20, 0.78);
-  --text-muted: rgba(43, 29, 20, 0.52);
+  --text-muted: rgba(43, 29, 20, 0.66);   /* v75.4: okunurluk (WCAG 4.5:1) */
   --border-gold: #e2bd73;
   --border-light: #ecd6ac;
   --shadow-card: 0 4px 12px rgba(120, 75, 25, 0.10);
@@ -477,7 +477,7 @@ body.dark-theme .an-ok { color: #f3cf86; }
 .tk-g span.tam { background: #4f8a5b; border-color: #4f8a5b; color: #fff; }
 .tk-g span.yari { background: rgba(79, 138, 91, calc(var(--o) * .55)); border-color: #8ab894; color: #2f5d3a; }
 .tk-g span.mz, .tk-mz-not .mz { background: #ece2f6; border-color: #b9a2d6; color: #5b3f86; }
-.tk-g.bu small { color: var(--ya-bakir); font-weight: 700; }
+.tk-g.bu small { color: #96592a; font-weight: 700; }
 .tk-g.gel span { opacity: .45; }
 .tk-mz-not { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: .76rem; color: var(--text-sub); }
 .tk-mz-not .mz { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 700; border: 1.2px solid #b9a2d6; }
@@ -489,7 +489,7 @@ body.dark-theme .tk-halka b { color: #f3cf86; }
 .tk-ay-m { flex: 1; display: flex; flex-direction: column; }
 .tk-ay-m small { font-size: .8rem; color: var(--text-sub); }
 .tk-ay-m b { font-family: var(--ya-serif); font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
-.tk-ay-m span { font-size: .85rem; font-weight: 700; color: #c06a1c; }
+.tk-ay-m span { font-size: .85rem; font-weight: 700; color: #9c5414; }
 .tk-rz-bas { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 2px 8px; }
 .tk-rz-bas b { font-family: var(--ya-serif); font-size: 1.15rem; font-weight: 600; color: var(--text-main); }
 .tk-rz-bas button { background: none; border: none; color: var(--ya-bakir); font-weight: 700; font-size: .8rem; cursor: pointer; }
@@ -663,7 +663,7 @@ body.light-theme .quran-search-bar, body.light-theme .search-bar-wrap { backgrou
 }
 body.dark-theme #surah-list-wrap .surah-badge-num { color: #f3cf86 !important; }
 #surah-list-wrap .surah-title-tr { font-size: 1.02rem; font-weight: 600; color: var(--text-main) !important; }
-#surah-list-wrap .surah-title-ar { color: var(--ya-bakir) !important; font-size: 1.35rem; }
+#surah-list-wrap .surah-title-ar { color: #96592a !important; font-size: 1.35rem; }
 body.dark-theme #surah-list-wrap .surah-title-ar { color: #f3cf86 !important; }
 
 /* ══════════ KUR'AN DİNLE (fotoğraflı çalar) ══════════ */
@@ -2434,3 +2434,93 @@ body.dark-theme .ad-gizli { color: #e8c27a; }
 #page-home .ya-serit{top:86%!important}
 #page-home .ya-ez{display:none!important}
 @media (max-height: 720px){#page-home .ya-saat{font-size:2.25rem!important}#page-home .ya-kalan{font-size:.6rem!important}}
+
+/* v75.4 · Yurt dışı konum (Diyanet yurt dışı listesi) */
+.kn-yd { display: block; width: 100%; margin-top: 12px; padding: 12px 16px; border-radius: 14px; border: 1.2px solid rgba(212,175,55,.55); background: rgba(212,175,55,.10); color: var(--gold-light); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.kn-yd:active { background: rgba(212,175,55,.22); }
+.yd-yol { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.yd-yol:empty { display: none; }
+.yd-yol button { flex: 0 0 auto; border: 1px solid rgba(212,175,55,.55); background: transparent; color: var(--gold-light); border-radius: 999px; padding: 7px 13px; font-weight: 700; font-size: .92rem; cursor: pointer; }
+.yd-yol span { color: var(--text-primary); font-weight: 600; font-size: .95rem; text-align: left; }
+#yurtdisi-btn { width: 100%; margin-top: 10px; }
+.gece-selam { margin: 10px 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(212,175,55,.12); color: var(--gold-light); font-weight: 700; font-size: .98rem; line-height: 1.45; }
+
+/* v75.4 · iki parmakla büyütme açık; çift dokunuşta kendiliğinden büyüme yok */
+html { touch-action: manipulation; }
+
+/* ═════════ v75.4 · Ana sayfa düzeni (kullanıcı onayı 11 Aralık) ═════════ */
+/* 1) Bugünün tarihi + hicri tarih, "Namaz Dostu" yazısının altında */
+#page-home .ya-tarih { position: absolute; z-index: 3; left: 16px; right: 120px; top: 52px; font-family: var(--ya-serif); font-size: 13px; font-weight: 500; letter-spacing: .3px; color: #fff4df; text-shadow: 0 1px 4px rgba(0, 0, 0, .65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+#page-home .ya-tarih:empty { display: none; }
+/* 2) Üç Aylar bandı (Ramazan'a kalan günler, Miraç · Berat · Ramazan çizgisi) */
+#page-home .ozel-serit .ua-bant { display: block; width: 100%; padding: 6px 14px 3px; border: none; border-bottom: 1px solid var(--ya-cizgi); background: linear-gradient(#fbf2de, #f4e3c0); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.ua-bant .ua-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--ya-serif); }
+.ua-bant .ua-b { font-size: 13.5px; font-weight: 700; color: #5a3517; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ua-bant .ua-r { font-size: 13px; color: #7a4a1e; white-space: nowrap; }
+.ua-bant .ua-r b { font-size: 16px; color: #5a3517; }
+.ua-bant .ua-yol { position: relative; display: block; height: 25px; margin: 4px 8px 0 6px; }
+.ua-bant .ua-yol::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 4px; border-radius: 3px; background: rgba(168, 105, 47, .18); }
+.ua-bant .ua-dolu { position: absolute; left: 0; top: 4px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, #c98a3c, #8a531f); }
+.ua-bant .ua-n { position: absolute; top: 0; width: 0; }
+.ua-bant .ua-n em { position: absolute; left: -6px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #fffaf0; border: 2px solid #b97a35; box-sizing: border-box; }
+.ua-bant .ua-n small { position: absolute; top: 13px; left: 0; transform: translateX(-50%); font-family: var(--ya-serif); font-size: 11px; line-height: 1.1; color: #6a4a2c; white-space: nowrap; }
+.ua-bant .ua-n.sag small { left: auto; right: -7px; transform: none; }
+.ua-bant .ua-n.sol small { left: -7px; transform: none; }
+.ua-bant .ua-n.gecti em { background: #b97a35; }
+.ua-bant .ua-n.gecti small { color: #9b8a78; }
+.ua-bant .ua-n.son em { left: -7px; top: -1px; width: 14px; height: 14px; background: #8a531f; border-color: #8a531f; }
+.ua-bant .ua-n.son small { font-weight: 700; color: #5a3517; }
+.ua-bant .ua-n.bugun em { left: -4px; top: 2px; width: 8px; height: 8px; background: #5a3517; border: none; }
+body.dark-theme #page-home .ozel-serit .ua-bant { background: linear-gradient(#271a10, #1e140b); border-bottom-color: #3b2a1b; }
+body.dark-theme .ua-bant .ua-b, body.dark-theme .ua-bant .ua-r b, body.dark-theme .ua-bant .ua-n.son small { color: #f3cf86; }
+body.dark-theme .ua-bant .ua-r, body.dark-theme .ua-bant .ua-n small { color: #d8c4a3; }
+body.dark-theme .ua-bant .ua-n em { background: #1e140b; border-color: #c99a4b; }
+body.dark-theme .ua-bant .ua-n.son em, body.dark-theme .ua-bant .ua-n.gecti em { background: #c99a4b; }
+body.dark-theme .ua-bant .ua-n.bugun em { background: #f3cf86; }
+/* Ramazan'a Hazırlık sayfası (banda dokununca) */
+.rh { text-align: left !important; }
+.rh h3 { text-align: center; margin-bottom: 2px !important; }
+.rh .kn-sonra { display: block; margin: 14px auto 0; }
+.rh .kn-alt { text-align: center; margin-bottom: 12px !important; font-size: .93rem !important; }
+.rh-ayet { font-family: var(--ya-serif); font-style: italic; font-size: 14.5px; line-height: 1.45; color: var(--text-main); background: rgba(212, 175, 55, .08); border: 1px solid var(--border-light); border-radius: 14px; padding: 10px 12px; text-align: center; }
+.rh-ayet small { display: block; font-style: normal; font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+.rh-baslik { margin: 14px 2px 6px; font-family: var(--ya-serif); font-weight: 700; font-size: 13px; letter-spacing: .6px; color: var(--gold-light); text-transform: uppercase; }
+.rh-liste { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-light); border-radius: 14px; overflow: hidden; }
+.rh-liste li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px; font-family: var(--ya-serif); font-size: 14.5px; color: var(--text-main); border-bottom: 1px solid var(--border-light); }
+.rh-liste li:last-child { border-bottom: none; }
+.rh-liste li b { font-weight: 600; color: var(--gold-light); white-space: nowrap; }
+.rh-liste li.gecti, .rh-liste li.gecti b { color: var(--text-muted); }
+.rh-liste li.vurgu { background: rgba(212, 175, 55, .14); font-weight: 700; }
+.rh-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rh-izgara button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 76px; padding: 10px 4px; border-radius: 14px; border: 1px solid var(--border-light); background: rgba(212, 175, 55, .06); font-family: var(--ya-serif); color: var(--text-main); font-size: 20px; cursor: pointer; }
+.rh-izgara button b { font-size: 13px; font-weight: 700; line-height: 1.15; }
+.rh-izgara button small { font-size: 11.5px; color: var(--text-sub); line-height: 1.2; }
+.rh-izgara button.acik { border-color: var(--gold); background: rgba(212, 175, 55, .16); }
+.rh-iftar { margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border-light); text-align: center; }
+.rh-iftar .ar { font-family: 'Amiri Quran', 'Amiri', var(--font-ar); direction: rtl; font-size: 1.35rem; line-height: 1.8; color: var(--gold-light); }
+.rh-iftar .tr { font-family: var(--ya-serif); font-style: italic; font-size: 14px; line-height: 1.45; color: var(--text-main); }
+/* 3) Kur'an Oku + Anlayarak Namaz yan yana (Kur'an Dinle, Kur'an sekmesinde) */
+#page-home .ya-ikili .ya-anl-kt { display: flex; gap: 2px; overflow: hidden; background: #e9d8b8; }
+#page-home .ya-ikili .ya-anl-kt i { flex: 1 1 0; background: center top / cover no-repeat; }
+#page-home .ya-ikili .ya-anl-kt i.e { background-image: url(img/an_e.jpg); }
+#page-home .ya-ikili .ya-anl-kt i.k { background-image: url(img/an_k.jpg); }
+#page-home .ya-ikili .ya-m b.iki { white-space: normal; line-height: 1.06; font-size: .98rem; }
+body.dark-theme #page-home .ya-ikili .ya-anl-kt { background: #3b2a1b; }
+/* 4) Günün Âyeti bir tık büyük (sığmazsa küçültülür ya da başka âyet seçilir; yazı kesilmez) */
+#page-home .ya-ayet .ya-metin { font-size: 16px; line-height: 1.4; }
+html.hv-buyuk #page-home .ya-ayet .ya-metin { font-size: 17.5px; }
+/* 5) Küçük yazılar büyüdü (vakit adları, sayaç etiketi, kısayollar) */
+#page-home .prayer-card .prayer-name { font-size: clamp(11.5px, 3.2vw, 13px) !important; }
+#page-home .ya-sayac .ya-kalan { font-size: 12.5px !important; }
+#page-home .ya-kisa button { height: 64px !important; }
+#page-home .ya-kisa img { width: 28px !important; height: 28px !important; margin-top: 8px !important; }
+#page-home .ya-kisa button b { font-size: min(11.5px, 2.95vw) !important; line-height: 1.08 !important; letter-spacing: -.1px; overflow-wrap: normal !important; word-break: keep-all; }
+/* 6) Profil simgesi → Hesap ve Yedek; giriş yapınca adın baş harfi */
+#page-home .ya-yuv .ya-harf { font-family: var(--ya-serif); font-size: 17px; font-weight: 700; color: #fff; line-height: 1; }
+#page-home .ya-yuv.girisli svg { display: none; }
+#page-home .ya-yuv.girisli { background: linear-gradient(#b97a35, #7a4517); box-shadow: inset 0 0 0 1.3px rgba(255, 236, 200, .85); }
+/* 7) Dokunma alanı en az 44 px (görünüş aynı) */
+#page-home .ya-ust .ya-ikon, #page-home .ya-konum, #page-home .ya-af .ya-paylas { position: relative; }
+#page-home .ya-ust .ya-ikon::after { content: ''; position: absolute; inset: -5px -3px; }
+#page-home .ya-konum::after { content: ''; position: absolute; inset: -10px -2px; }
+#page-home .ya-af .ya-paylas::after { content: ''; position: absolute; inset: -8px -3px; }

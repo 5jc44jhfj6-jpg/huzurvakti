@@ -18,7 +18,7 @@
 <body>
 <main>
   <h1>Namaz Dostu — Gizlilik Politikası</h1>
-  <p class="muted">Son güncelleme: 9 Aralık 2026 (hesap ve bulut yedeği eklendi) · iOS ve Android uygulamaları ile web sürümü için geçerlidir.</p>
+  <p class="muted">Son güncelleme: 11 Aralık 2026 (yurt dışı konum ve KVKK aydınlatma metni eklendi) · iOS ve Android uygulamaları ile web sürümü için geçerlidir.</p>
 
   <p>Namaz Dostu; namaz vakitleri, ezan bildirimi, Kur'an-ı Kerim, kıble, dua ve zikir araçları sunan ücretsiz ve reklamsız bir uygulamadır. Gizliliğinize saygı duyarız. Bu sayfa hangi verilerin nasıl kullanıldığını açıklar.</p>
 
@@ -39,7 +39,7 @@
 <li>Silinen hesapta hiçbir veri saklanmaz. Cihazınızdaki kayıtlar ise siz uygulamayı silene kadar cihazınızda kalır.</li>
 </ul>
 <h2>2. Konum</h2>
-  <p>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz kullanılır. Konumu isterseniz şehir listesinden elle seçebilir, isterseniz cihazın GPS'ine izin verebilirsiniz. Konum bilgisi cihazınızda saklanır (giriş yaptıysanız seçtiğiniz şehir hesabınızdaki yedekte de bulunur). Vakitler seçtiğiniz ilçenin Diyanet vakit tablosundan alınır; GPS kullanıldığında enlem-boylam yedek vakit servisi Aladhan'a iletilebilir. Konum geçmişi tutulmaz, üçüncü kişilerle paylaşılmaz.</p>
+  <p>Namaz vakitlerini ve kıble yönünü hesaplamak için konumunuz kullanılır. Konumu isterseniz şehir listesinden elle seçebilir, isterseniz cihazın GPS'ine izin verebilirsiniz. Konum bilgisi cihazınızda saklanır (giriş yaptıysanız seçtiğiniz şehir hesabınızdaki yedekte de bulunur). Vakitler seçtiğiniz ilçenin Diyanet vakit tablosundan alınır; Türkiye dışındaysanız Diyanet'in yurt dışı listesinden ülke ve şehir seçebilirsiniz. Diyanet tablosuna ulaşılamadığında yedek vakit servisi Aladhan'a enlem-boylam bilgisi iletilebilir; yurt dışı şehir seçtiğinizde kıble yönü için o şehrin koordinatı yalnızca şehir adıyla Open-Meteo adres aramasından sorgulanır. Konum geçmişi tutulmaz, üçüncü kişilerle paylaşılmaz.</p>
 
   <h2>3. Bildirimler</h2>
   <p>Vakit bildirimleri cihazınızda yerel olarak kurulur. Bildirim izni vermeniz isteğe bağlıdır; vermezseniz uygulama diğer tüm özellikleriyle çalışmaya devam eder.</p>
@@ -50,10 +50,14 @@
   <h2>5. Üçüncü taraf servisler</h2>
   <p>Uygulama içerik almak için aşağıdaki açık servislere bağlanır. Bu bağlantılar sırasında yalnızca istenen içeriğin bilgisi (ör. ilçe kodu, sure numarası, koordinat) iletilir:</p>
   <ul>
-    <li><strong>ezanvakti.emushaf.net</strong> — Diyanet namaz vakitleri</li>
-    <li><strong>Aladhan API</strong> — yedek namaz vakitleri ve hicri takvim</li>
-    <li><strong>Al Quran Cloud</strong> — Kur'an metni ve okunuş</li>
-    <li><strong>mp3quran.net, everyayah.com</strong> — sure sesli okuma</li>
+    <li><strong>ezanvakti.emushaf.net</strong> — Diyanet namaz vakitleri ve yurt dışı şehir listesi</li>
+    <li><strong>Aladhan API</strong> — yedek namaz vakitleri ve imsakiye</li>
+    <li><strong>Open-Meteo (geocoding-api.open-meteo.com)</strong> — yurt dışı şehir koordinatı (yalnızca şehir adı gönderilir)</li>
+    <li><strong>Al Quran Cloud, Açık Kuran (acikkuran.com)</strong> — Kur'an metni, okunuş ve yedek kaynak</li>
+    <li><strong>mp3quran.net, everyayah.com, cdn.islamic.network, tvquran.com</strong> — sûre, âyet ve ezan sesleri</li>
+    <li><strong>islamcan.com, mixkit.co</strong> — ezan ve uyarı sesleri</li>
+    <li><strong>Google Firebase (Authentication, Cloud Firestore)</strong> — yalnızca giriş yapanlar için hesap ve bulut yedeği</li>
+    <li><strong>Google ile giriş, Apple ile giriş</strong> — yalnızca giriş yapmayı seçerseniz</li>
     <li><strong>Google Fonts</strong> — yazı tipleri</li>
   </ul>
   <p>Bu servislerin kendi gizlilik politikaları geçerlidir. Uygulama reklam ağı, analitik veya izleme SDK'sı içermez.</p>
@@ -67,6 +71,17 @@
   <h2>8. İletişim</h2>
   <p>Sorularınız için: <a href="mailto:fahrettinyaldiz@outlook.com">fahrettinyaldiz@outlook.com</a></p>
 
+
+  <h2>9. KVKK Aydınlatma Metni</h2>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bilgilendirme:</p>
+  <ul>
+    <li><b>Veri sorumlusu:</b> Fahrettin Yaldız (Namaz Dostu uygulamasının geliştiricisi) — <a href="mailto:fahrettinyaldiz@outlook.com">fahrettinyaldiz@outlook.com</a></li>
+    <li><b>İşlenen veriler:</b> Yalnızca giriş yapmayı seçerseniz; Apple/Google hesap kimliği, e-posta adresi, ad ve uygulamadaki kayıtlarınızın yedeği (yer imleri, takip kayıtları, zikirler, ayarlar ve seçtiğiniz şehir). Giriş yapmazsanız kişisel veri işlenmez.</li>
+    <li><b>Amaç ve hukuki sebep:</b> Hesabınızın oluşturulması ve kayıtlarınızın cihazlar arasında yedeklenip geri yüklenmesi; hukuki sebep, sizinle kurulan kullanım ilişkisi kapsamında hizmetin sunulması için verinin işlenmesinin gerekli olmasıdır (KVKK m.5/2-c).</li>
+    <li><b>Aktarım:</b> Yedek, Google LLC'nin Firebase hizmetinde saklanır; bu nedenle verileriniz yurt dışındaki sunuculara aktarılabilir. Veriler reklam ya da pazarlama amacıyla kullanılmaz, başka kimseyle paylaşılmaz.</li>
+    <li><b>Saklama süresi:</b> Hesabınızı silene kadar. "Hesabımı sil" ile hesabınız ve bulut kayıtlarınız hemen ve kalıcı olarak silinir.</li>
+    <li><b>Haklarınız (KVKK m.11):</b> Verinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme. Başvurularınızı yukarıdaki e-posta adresine iletebilirsiniz; en geç 30 gün içinde yanıtlanır.</li>
+  </ul>
   <p class="muted" style="margin-top:36px">Namaz Dostu · <a href="https://5jc44jhfj6-jpg.github.io/huzurvakti/indir.html">Uygulamayı indir</a></p>
 </main>
 </body>

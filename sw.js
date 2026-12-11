@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '75.3';
+const V = '75.4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -155,10 +155,26 @@ async function tasi(eskiler) {
     } catch (e) {}
   }
 }
+// v75.4: eski sürümlerin ?v= etiketli js/css kopyaları silinir (her güncellemede önbellek şişmesin)
+async function eskiSurumTemizle() {
+  try {
+    const c = await caches.open(CACHE_NAME);
+    const tut = new Set(CORE_ASSETS.map((u) => new URL(u, self.location.href).href));
+    for (const req of await c.keys()) {
+      try {
+        const u = new URL(req.url);
+        if (u.origin !== self.location.origin) continue;
+        if (!/\.(js|css)$/.test(u.pathname) || !/[?&]v=/.test(u.search)) continue;
+        if (tut.has(u.href)) continue;
+        await c.delete(req);
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then(async (names) => { await tasi(names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0)); return names; })
+      .then(async (names) => { await tasi(names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0)); await eskiSurumTemizle(); return names; })
       .then((names) => Promise.all(
         names.filter((n) => n !== CACHE_NAME && KALICI.indexOf(n) < 0).map((n) => caches.delete(n))   // v73.6: internetsiz Kur'an ve meâl silinmesin
       ))
