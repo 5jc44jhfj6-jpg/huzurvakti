@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '75.6';
+const V = '75.8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ const CORE_ASSETS = [
   './kitap.js?v=' + V,
   './mushafkitap.js?v=' + V,
   './hesap.js?v=' + V,
+  './sohbet.js?v=' + V,
   './ogren.js?v=' + V,
   './imkonu.js?v=' + V,
   './manifest.json',
@@ -72,8 +73,8 @@ const CORE_ASSETS = [
   './img/kart_dinle.jpg',
   './img/kart_dua.jpg',
   './img/kart_kuran.jpg',
-  './img/kr_oku.webp?v=w4',
-  './img/kr_dinle.webp?v=w4',
+  './img/kr_oku.webp?v=w8',
+  './img/kr_dinle.webp?v=w8',
   './img/ik_sureler.webp?v=w6',
   './img/ik_cuzler.webp?v=w6',
   './img/ik_mushaf.webp?v=w6',
