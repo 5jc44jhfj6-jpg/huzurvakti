@@ -2881,3 +2881,17 @@ body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
 .kr-rhero.kr-rhero-s{background:radial-gradient(120% 90% at 50% 20%,rgba(120,80,40,.35),rgba(0,0,0,0) 60%),url(img/kr_zemin.webp?v=w6) center top/100% auto repeat,#3b2512!important;border-bottom:2px solid #d9ad55}
 .kr-rhero.kr-rhero-s::before{background:linear-gradient(rgba(30,18,8,0),rgba(30,18,8,.25))!important}
 .kr-rhero.kr-rhero-s h2,.kr-rhero.kr-rhero-s .kr-rh-ad{color:#f3d48a!important}
+
+/* v76.3 · kısayollar arası dikey çizgi yok */
+#page-home .ya-kisa button + button{border-left:0!important}
+body.dark-theme #page-home .ya-kisa button + button{border-left:0!important}
+/* v76.3 · Günün Âyeti düz yazı */
+#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-family:'Cormorant Garamond',var(--ya-serif)!important;font-style:normal!important;font-weight:500!important;font-size:19px!important;line-height:1.3!important}
+html.hv-buyuk #page-home .ya-ayet .ya-metin{font-size:21px!important}
+/* v76.3 · kısayollar arası belli belirsiz kısa çizgi (alt menüdeki gibi) */
+#page-home .ya-kisa button{position:relative}
+#page-home .ya-kisa button + button::after{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:linear-gradient(transparent,rgba(170,125,55,.45),transparent);pointer-events:none}
+body.dark-theme #page-home .ya-kisa button + button::after{background:linear-gradient(transparent,#5a4026,transparent)}
+/* v76.3 · vakit kartları ile saatler bitişik */
+#page-home .ya-vakit .prayer-time{margin-top:0!important}
+#page-home .ya-vakit{padding-bottom:2px!important}
