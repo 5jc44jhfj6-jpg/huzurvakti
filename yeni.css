@@ -2875,12 +2875,6 @@ body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
 /* v75.8 · Oku/Dinle görselinin altında buğu kalmasın: kart üstü görselle aynı renk, kısa geçiş */
 .kr-od-k{background:linear-gradient(#fcf5e6 0,#fcf5e6 45%,#f6e8ca 100%)!important}
 .kr-od-bas .kr-res{-webkit-mask-image:linear-gradient(#000 92%,transparent)!important;mask-image:linear-gradient(#000 92%,transparent)!important}
-/* v75.8 · sûre ekranının başlığında fotoğraf yok: Kur'an sayfasındaki kemerli, fenerli başlık */
-.kr-rhero.kr-rhero-s{background:url(img/kr_baslik.webp?v=w4) center 35%/cover no-repeat,#3b2512!important}
-.kr-rhero.kr-rhero-s::before{background:linear-gradient(rgba(30,18,8,.15),rgba(30,18,8,0) 55%,rgba(30,18,8,.35))!important}
-.kr-rhero.kr-rhero-s{background:radial-gradient(120% 90% at 50% 20%,rgba(120,80,40,.35),rgba(0,0,0,0) 60%),url(img/kr_zemin.webp?v=w6) center top/100% auto repeat,#3b2512!important;border-bottom:2px solid #d9ad55}
-.kr-rhero.kr-rhero-s::before{background:linear-gradient(rgba(30,18,8,0),rgba(30,18,8,.25))!important}
-.kr-rhero.kr-rhero-s h2,.kr-rhero.kr-rhero-s .kr-rh-ad{color:#f3d48a!important}
 
 /* v76.3 · kısayollar arası dikey çizgi yok */
 #page-home .ya-kisa button + button{border-left:0!important}
@@ -2895,3 +2889,8 @@ body.dark-theme #page-home .ya-kisa button + button::after{background:linear-gra
 /* v76.3 · vakit kartları ile saatler bitişik */
 #page-home .ya-vakit .prayer-time{margin-top:0!important}
 #page-home .ya-vakit{padding-bottom:2px!important}
+
+/* v76.4 · sûre ekranı (Oku/Dinle) başlığında o anki vaktin cami fotoğrafı */
+.kr-rhero.kr-rhero-s{background-position:var(--krh,50% 40%)!important}
+/* v76.4 · Günün Âyeti yarı kalın */
+#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-weight:600!important}
