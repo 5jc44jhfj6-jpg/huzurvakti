@@ -2869,10 +2869,9 @@ body.dark-theme .kr-od-k::before{filter:brightness(.22) sepia(.6)!important}
 .kr-as-ayet mark{background:#f3d48a;color:#2a1a0a;border-radius:3px;padding:0 1px}
 body.dark-theme .kr-ara-sonuc{background:#2a1c11;border-color:rgba(226,189,115,.35)}
 body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
-.ya-kisa4 img{width:36px!important;height:36px!important}.ya-kisa4 b{font-size:.82rem!important}
+
 /* v75.8 · Oku/Dinle HD görseller (Gemini) + ana sayfa Kur'an Oku küçük resmi */
 .kr-od-bas .kr-res{aspect-ratio:800/500!important}
-
 /* v75.8 · Oku/Dinle görselinin altında buğu kalmasın: kart üstü görselle aynı renk, kısa geçiş */
 .kr-od-k{background:linear-gradient(#fcf5e6 0,#fcf5e6 45%,#f6e8ca 100%)!important}
 .kr-od-bas .kr-res{-webkit-mask-image:linear-gradient(#000 92%,transparent)!important;mask-image:linear-gradient(#000 92%,transparent)!important}
@@ -2882,38 +2881,3 @@ body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
 .kr-rhero.kr-rhero-s{background:radial-gradient(120% 90% at 50% 20%,rgba(120,80,40,.35),rgba(0,0,0,0) 60%),url(img/kr_zemin.webp?v=w6) center top/100% auto repeat,#3b2512!important;border-bottom:2px solid #d9ad55}
 .kr-rhero.kr-rhero-s::before{background:linear-gradient(rgba(30,18,8,0),rgba(30,18,8,.25))!important}
 .kr-rhero.kr-rhero-s h2,.kr-rhero.kr-rhero-s .kr-rh-ad{color:#f3d48a!important}
-
-/* v75.8 · Günün Âyeti: Cormorant Garamond, düz (eğik değil) */
-#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-family:'Cormorant Garamond',var(--ya-serif)!important;font-style:normal!important;font-weight:500!important;font-size:19px!important;line-height:1.3!important}
-html.hv-buyuk #page-home .ya-ayet .ya-metin{font-size:21px!important}
-/* v75.8 · ana sayfa kısayollarında yeni ikonlar biraz büyük */
-.ya-kisa img{width:36px!important;height:36px!important}
-.ya-kisa img{width:42px!important;height:42px!important;margin-top:12px!important}
-.ya-kisa4 img{width:46px!important;height:46px!important}
-
-/* v75.8 · alt menü 4 sekme; Takibim Öğren sekmesinin başında */
-.yh-takip{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:12px 14px;border-radius:18px;border:1.3px solid #e3c991;background:linear-gradient(#fffaf0,#f6e8ca);box-shadow:0 4px 12px rgba(90,55,20,.1);text-align:left;cursor:pointer}
-.yh-takip img{width:44px;height:44px;object-fit:contain}
-.yh-takip span{flex:1;display:flex;flex-direction:column}.yh-takip b{font:600 1.15rem var(--ya-serif,serif);color:#3a2714}.yh-takip small{font-size:.8rem;color:#7a5e3e}
-.yh-takip i{font-style:normal;font-size:1.4rem;color:#9a6b2c}
-.yn-nav .tab-img{width:36px!important;height:36px!important}
-#page-home .ya-kisa.ya-kisa4 img{width:44px!important;height:44px!important;margin-top:6px!important}
-#page-home .ya-kisa.ya-kisa4 img{width:38px!important;height:38px!important;margin-top:4px!important}#page-home .ya-kisa.ya-kisa4 b{margin-top:1px!important;line-height:1.05!important}
-/* ═══ v75.8 deneme · ana sayfa alt kısmı: tek renk ailesi (sıcak altın-krem), ayrı kartlar ═══ */
-#page-home .hero-frame-box, #page-home{background:#f3e2bb!important}
-#page-home .ya-ikili{gap:8px;padding:8px 10px 0;border:none!important;background:transparent!important}
-#page-home .ya-ikili button{border-radius:16px!important;border:1.2px solid #dcbb78!important;background:linear-gradient(#fdf4de,#f6e3b8)!important;box-shadow:0 3px 8px rgba(110,70,20,.12)}
-#page-home .ya-ikili button + button{border-left:1.2px solid #dcbb78!important}
-#page-home .ya-ikili .ya-anl-kt{background:#ead2a0!important}
-#page-home .ya-ayet{margin:8px 10px 8px!important;border-radius:18px!important;border:1.2px solid #dcbb78!important;background:radial-gradient(120% 90% at 50% 40%,#fffaf0,#f6e3b8)!important;box-shadow:0 3px 8px rgba(110,70,20,.12)}
-#page-home .ya-kisa{margin:0 10px 8px!important;border-radius:18px!important;border:1.2px solid #dcbb78!important;background:linear-gradient(#fbefd2,#f2dcaa)!important;box-shadow:0 3px 8px rgba(110,70,20,.14)!important;overflow:hidden}
-#page-home .ya-kisa button::before{display:none!important}
-#page-home .ya-kisa button + button{border-left:1px solid rgba(180,135,60,.35)!important}
-#page-home .ya-kisa.ya-kisa4 img{margin-top:8px!important}
-#page-home .ya-ikili{padding-top:6px!important}
-#page-home .ya-ikili button{height:56px!important}
-#page-home .ya-ayet{margin:6px 10px!important;min-height:0!important;padding:6px 14px 8px!important}
-#page-home .ya-kisa{margin:0 10px 6px!important}
-#page-home .ya-kisa button{height:62px!important}
-#page-home .ya-kisa.ya-kisa4 img{width:32px!important;height:32px!important;margin-top:7px!important}
-#page-home .ozel-serit .ua-bant{background:transparent!important;border-bottom:none!important;padding:4px 14px 0!important}
