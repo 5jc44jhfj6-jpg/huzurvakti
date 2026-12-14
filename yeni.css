@@ -2881,30 +2881,3 @@ body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
 .kr-rhero.kr-rhero-s{background:radial-gradient(120% 90% at 50% 20%,rgba(120,80,40,.35),rgba(0,0,0,0) 60%),url(img/kr_zemin.webp?v=w6) center top/100% auto repeat,#3b2512!important;border-bottom:2px solid #d9ad55}
 .kr-rhero.kr-rhero-s::before{background:linear-gradient(rgba(30,18,8,0),rgba(30,18,8,.25))!important}
 .kr-rhero.kr-rhero-s h2,.kr-rhero.kr-rhero-s .kr-rh-ad{color:#f3d48a!important}
-/* v76.0 · ana sayfa kısayol çizgileri daha belirgin */
-#page-home .ya-kisa{border-top:1.5px solid #d4ad66!important;border-bottom:1.5px solid #d4ad66!important}
-#page-home .ya-kisa button + button{border-left:1.5px solid #d4ad66!important}
-body.dark-theme #page-home .ya-kisa,body.dark-theme #page-home .ya-kisa button + button{border-color:#6a4d2c!important}
-/* v76.0 · Günün Âyeti: Cormorant Garamond, düz (eğik değil) */
-#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-family:'Cormorant Garamond',var(--ya-serif)!important;font-style:normal!important;font-weight:500!important;font-size:19px!important;line-height:1.3!important}
-html.hv-buyuk #page-home .ya-ayet .ya-metin{font-size:21px!important}
-/* v76.0 · alt menü: üstteki 4'lü ile aynı hizada, aynı çizgiler */
-#bottom-nav.yn-nav{display:flex!important;gap:0!important;padding-left:0!important;padding-right:0!important;border-top:1.5px solid #d4ad66!important}
-#bottom-nav.yn-nav .nav-tab{flex:1 1 0!important;min-width:0;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#bottom-nav.yn-nav .nav-tab::before,#bottom-nav.yn-nav .nav-tab::after{display:none!important}
-#bottom-nav.yn-nav .nav-tab + .nav-tab{border-left:1.5px solid #d4ad66!important}
-#bottom-nav.yn-nav .nav-tab.active{background:linear-gradient(#f8e7bd,#efd394)!important}
-body.dark-theme #bottom-nav.yn-nav,body.dark-theme #bottom-nav.yn-nav .nav-tab + .nav-tab{border-color:#6a4d2c!important}
-body.dark-theme #bottom-nav.yn-nav .nav-tab.active{background:linear-gradient(#4a3420,#3a2816)!important}
-/* v76.0 · Takibim Ayarlar sayfasında */
-.yh-takip{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:12px 14px;border-radius:18px;border:1.3px solid #e3c991;background:linear-gradient(#fffaf0,#f6e8ca);box-shadow:0 4px 12px rgba(90,55,20,.1);text-align:left;cursor:pointer}
-.yh-takip img{width:44px;height:44px;object-fit:contain}
-.yh-takip span{flex:1;display:flex;flex-direction:column}.yh-takip b{font:600 1.15rem var(--ya-serif,serif);color:#3a2714}.yh-takip small{font-size:.8rem;color:#7a5e3e}
-.yh-takip i{font-style:normal;font-size:1.4rem;color:#9a6b2c}
-body.dark-theme .yh-takip{background:linear-gradient(#2a1c11,#21160d);border-color:#6a4d2c}body.dark-theme .yh-takip b{color:#f1e3cc}body.dark-theme .yh-takip small{color:#c9b394}
-/* v76.1 · 4'lü sıra ile alt menü arasında boşluk yok (simge boyutları aynı) */
-#page-home .ya-kisa{border-bottom:0!important;box-shadow:none!important}
-#bottom-nav.yn-nav{padding-top:0!important}
-/* v76.1 · iki sıra ayrı belli olsun: hafif koyu çizgi */
-#bottom-nav.yn-nav{border-top:1.5px solid rgba(60,35,15,.55)!important}
-body.dark-theme #bottom-nav.yn-nav{border-top-color:rgba(0,0,0,.6)!important}
