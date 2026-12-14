@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '75.5';
+const V = '75.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -44,6 +44,7 @@ const CORE_ASSETS = [
   './konular.js?v=' + V,
   './okuma.js?v=' + V,
   './kitap.js?v=' + V,
+  './mushafkitap.js?v=' + V,
   './hesap.js?v=' + V,
   './ogren.js?v=' + V,
   './imkonu.js?v=' + V,
@@ -71,6 +72,18 @@ const CORE_ASSETS = [
   './img/kart_dinle.jpg',
   './img/kart_dua.jpg',
   './img/kart_kuran.jpg',
+  './img/kr_oku.webp?v=w4',
+  './img/kr_dinle.webp?v=w4',
+  './img/ik_sureler.webp?v=w6',
+  './img/ik_cuzler.webp?v=w6',
+  './img/ik_mushaf.webp?v=w6',
+  './img/ik_hatim.webp?v=w6',
+  './img/ik_hedef.webp?v=w6',
+  './img/ik_imler.webp?v=w6',
+  './img/ik_konular.webp?v=w6',
+  './img/ik_notlar.webp?v=w6',
+  './img/ik_duvar.webp?v=w6',
+  './img/kr_zemin.webp?v=w6',
   './img/vakit_aksam.webp?v=w4',
   './img/vakit_gece.webp?v=w4',
   './img/vakit_ikindi.webp?v=w4',
