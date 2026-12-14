@@ -2902,11 +2902,9 @@ body.dark-theme #bottom-nav.yn-nav .nav-tab.active{background:linear-gradient(#4
 .yh-takip span{flex:1;display:flex;flex-direction:column}.yh-takip b{font:600 1.15rem var(--ya-serif,serif);color:#3a2714}.yh-takip small{font-size:.8rem;color:#7a5e3e}
 .yh-takip i{font-style:normal;font-size:1.4rem;color:#9a6b2c}
 body.dark-theme .yh-takip{background:linear-gradient(#2a1c11,#21160d);border-color:#6a4d2c}body.dark-theme .yh-takip b{color:#f1e3cc}body.dark-theme .yh-takip small{color:#c9b394}
-/* v76.0 · 4'lü sıra ile alt menü arasında boşluk yok, simgeler bir tık küçük */
+/* v76.1 · 4'lü sıra ile alt menü arasında boşluk yok (simge boyutları aynı) */
 #page-home .ya-kisa{border-bottom:0!important;box-shadow:none!important}
-#page-home .ya-kisa button{height:54px!important;gap:1px}
-#page-home .ya-kisa img{width:24px!important;height:24px!important;margin-top:6px!important}
 #bottom-nav.yn-nav{padding-top:0!important}
-#bottom-nav.yn-nav .nav-tab{padding-top:5px!important;padding-bottom:3px!important;gap:1px!important}
-#bottom-nav.yn-nav .tab-img{width:26px!important;height:26px!important}
-#bottom-nav.yn-nav .nav-tab.active .tab-label{margin-bottom:0!important}
+/* v76.1 · iki sıra ayrı belli olsun: hafif koyu çizgi */
+#bottom-nav.yn-nav{border-top:1.5px solid rgba(60,35,15,.55)!important}
+body.dark-theme #bottom-nav.yn-nav{border-top-color:rgba(0,0,0,.6)!important}
