@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '76.4';
+const V = '76.6';
 const CORE_ASSETS = [
   './',
   './index.html',
