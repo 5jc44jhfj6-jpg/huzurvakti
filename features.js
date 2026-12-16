@@ -2920,7 +2920,7 @@ async function hvBuildShareCard(data) {
   if (!TM && !sade) { ctx.fillStyle = vg; ctx.fillRect(0, 0, HV_CARD_W, HV_CARD_H); }
 
   const GOLD = acik ? '#8A5A1C' : (TM ? TM.v : '#F3CF86'), CREAM = acik ? '#4A2E14' : (TM ? TM.y : '#F6E4C0'), WHITE = acik ? '#3A2410' : (TM ? TM.y : '#FFFFFF');
-  const M = 82;
+  const M = sade ? 132 : 82;   // v76.7: tezhipte yazı çerçevenin içinde kalsın
   const cx = HV_CARD_W / 2;
 
   // ── İnce altın çerçeve — v67.8: cami fotoğrafında çizilmez (fotoğrafın içinde kare gibi duruyordu) ──
@@ -2939,7 +2939,7 @@ async function hvBuildShareCard(data) {
     .trim().toLocaleUpperCase('tr');
 
   const boxW = HV_CARD_W - M * 2;
-  const BOTTOM = HV_CARD_H - (yaziAlt ? 420 : 470);   // Instagram hikayesi güvenli alanı
+  const BOTTOM = HV_CARD_H - (yaziAlt ? 420 : (sade ? 330 : 470));   // Instagram hikayesi güvenli alanı
   const LBL = yaziAlt ? 44 : 52;
   const lblH = label ? LBL + 58 : 0;
   const srcH = d.source ? 118 : 0;
@@ -2955,23 +2955,35 @@ async function hvBuildShareCard(data) {
       });
       arH = arFit.lines.length * arFit.size * arFit.lh + 112;
     }
-    const pz = Math.max(0.6, Math.min(1.8, Number(d.punto) || 1));   // v70: punto ayarı
+    const pz = Math.max(0.6, Math.min(1.8, d.punto == null ? (d._pz || 1.2) : (Number(d.punto) || 1)));   // v70: punto ayarı · v76.7: varsayılan %120
     const bodyFit = hvCardFit(ctx, '\u201C' + (d.text || '') + '\u201D', boxW,
       (avail - lblH - arH - 130) * pz, { max: Math.round(bodyMax * pz), min: Math.round(34 * Math.min(1, pz)), weight: TM && TM.k ? '700' : '500', lineHeight: 1.36, family: TM && TM.font ? TM.font : "'Lora', Georgia, serif" });
     const bodyH = bodyFit.lines.length * bodyFit.size * bodyFit.lh;
     return { TOP, avail, arFit, arH, bodyFit, bodyH, top: lblH + arH + bodyH + srcH };
   };
   let L;
+  const yerlesim = () => {
   if (yaziAlt) {
     for (const t of [0.55, 0.5, 0.45, 0.4, 0.13]) {
       L = yerlestir(Math.round(HV_CARD_H * t), 62, 54);
       if (L.top <= L.avail && L.bodyFit.size >= 50) break;
     }
-  } else L = sade ? yerlestir(Math.round(HV_CARD_H * (bg._ust || 0.4)), 70, 62) : yerlestir(250, 80, 76);
+  } else if (sade) {   // v76.7: yazı süslemenin altında kalır; uzun âyet sığmazsa yazı küçülür (süslemenin üstüne çıkmaz)
+    const T = Math.round(HV_CARD_H * (bg._ust || 0.4));
+    for (const z of [d._pz || 1.2, 1, 0.85, 0.72, 0.6]) {
+      if (d.punto == null) d._pz = z;
+      L = yerlestir(T, 70, 62);
+      if (L.top <= L.avail || d.punto != null) break;
+    }
+  } else L = yerlestir(250, 80, 76);
+  };
+  yerlesim();
+  if (d.punto == null && !d._pz && (L.top > L.avail || (yaziAlt && L.bodyFit.size < 50))) { d._pz = 1; yerlesim(); }   // v76.7: %120 sığmazsa %100
   const { TOP, avail, arFit, arH, bodyFit, bodyH } = L;
 
   let y = yaziAlt ? (bg._enAlt ? HV_CARD_H - 250 - L.top : Math.max(TOP, BOTTOM - L.top))   // v76.5: yeni arka planlarda yazı en altta
-                  : TOP + Math.max(0, (avail - (lblH + arH + bodyH + srcH)) / 2);
+                  : (sade ? Math.max(TOP, HV_CARD_H - 300 - L.top)   // v76.7: tezhipte de yazı altta
+                  : TOP + Math.max(0, (avail - (lblH + arH + bodyH + srcH)) / 2));
   // v70: kullanıcı yazıyı sürükleyerek yukarı/aşağı taşıdıysa
   y = Math.max(120, Math.min(HV_CARD_H - 250 - L.top, y + (Number(d.ofset) || 0)));   // v73.2: aşağı da taşınabilir (imza yazının altına kayar)
 
