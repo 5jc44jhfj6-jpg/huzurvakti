@@ -3067,7 +3067,7 @@ async function hvOpenShareCard(data) {
         <button class="hv-sc-btn" id="hv-sc-save">📲 Galeriye Kaydet</button>
         <button class="hv-sc-btn" id="hv-sc-share">📤 Paylaş</button>`
         : d.duvar ? `<button class="hv-sc-btn hv-sc-primary" id="hv-sc-save">📲 Fotoğraflara Kaydet</button>
-        <div class="hv-sc-ipucu">Açılan menüden <b>“Görüntüyü Kaydet”</b>e dokun. Duvar kâğıdı yaparken kaymasın diye <b>“Perspektif yakınlaştırma”</b>yı kapat; görsel ekranınla birebir boyutta hazırlandı.</div>
+        <div class="hv-sc-ipucu">Açılan menüden <b>“Görüntüyü Kaydet”</b>e dokun. Duvar kâğıdı yaparken kaymasın diye <b>“Perspektif yakınlaştırma”</b>yı kapat.</div>
         <button class="hv-sc-btn" id="hv-sc-share">📤 Paylaş</button>`
         : `<button class="hv-sc-btn hv-sc-primary" id="hv-sc-share">📤 Paylaş</button>
         <button class="hv-sc-btn" id="hv-sc-save">📲 Fotoğraflara Kaydet</button>
