@@ -3223,3 +3223,5 @@ body.dark-theme .dv-adk b, body.dark-theme #page-duvar .yh-bas h2, body.dark-the
 #page-duvar .dv-kat2 button i svg { width: 15px; height: 15px; }
 #page-duvar .dv-ust-btn { top: 12px; }
 #page-duvar .dv-kat2 button { white-space: nowrap; font-size: .78rem; }
+/* v77.8: Günün Âyeti yazısı kartın altına yaslı (kullanıcı isteği) */
+#page-home .ya-metin { align-items: flex-end !important; }
