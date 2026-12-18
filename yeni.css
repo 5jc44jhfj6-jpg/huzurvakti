@@ -2881,7 +2881,7 @@ body.dark-theme .kr-as-ayet small{color:#d9c9ad!important}
 body.dark-theme #page-home .ya-kisa button + button{border-left:0!important}
 /* v76.3 · Günün Âyeti düz yazı */
 /* v77.6: Günün Âyeti genel temanın yazı tipi Lora ile (Cormorant sırıtıyordu) */
-#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-family:var(--ya-serif)!important;font-style:normal!important;font-weight:500!important;font-size:18px!important;line-height:1.45!important}
+#page-home .ya-metin,#page-home .ya-ayet .ya-metin{font-family:var(--ya-serif)!important;font-style:normal!important;font-weight:500!important;font-size:16.5px!important;line-height:1.45!important}
 html.hv-buyuk #page-home .ya-ayet .ya-metin{font-size:21px!important}
 /* v76.3 · kısayollar arası belli belirsiz kısa çizgi (alt menüdeki gibi) */
 #page-home .ya-kisa button{position:relative}
@@ -3155,3 +3155,71 @@ body.dark-theme .th-bilgi .th-ek, [data-theme="dark"] .th-bilgi .th-ek { color: 
 #page-zikirmatik.zk-yeni .zikir-preset.active { box-shadow: inset 4px 0 0 #d9a94e; }
 .zikir-preset .zp-hedef { min-width: 34px; text-align: center; }
 body.dark-theme .zikir-preset .zp-ad { color: #f3dcae; } body.dark-theme .zikir-preset .zp-an { color: #cdb391; }
+
+/* ── v77.6: Duvar Kâğıtları yeni tasarım (kullanıcının taslağı) ── */
+#page-duvar .hero-frame-box { position: relative; background: radial-gradient(120% 60% at 50% 0%, #fffaf0, #f6ead2 60%, #efdcb8) !important; }
+#page-duvar .yh-bas h2 { font-family: var(--ya-serif); font-size: 2rem; color: #3a2410; }
+#page-duvar .yh-bas p { color: #8a5a1c; }
+.dv-ust-btn { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 3; }
+.dv-ust-btn button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #e2c48d; background: #fffaf0; display: grid; place-items: center; box-shadow: 0 3px 10px rgba(120,80,30,.15); cursor: pointer; }
+.dv-ust-btn button.on { background: linear-gradient(#f5d58a, #e2b765); }
+.dv-ust-btn svg, .dv-sik svg, .dv-kat2 i svg, .dv-kaydet svg { width: 20px; height: 20px; fill: none; stroke: #5a3410; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dv-karusel { position: relative; display: flex; justify-content: center; align-items: center; margin: 6px 0 0; padding: 8px 0; }
+.dv-karusel .dv-onizle { position: relative; z-index: 2; width: 58% !important; max-width: 260px; margin: 0 !important; border-radius: 22px !important; overflow: hidden; border: 3px solid #e2b765 !important; box-shadow: 0 12px 30px rgba(90,52,16,.28), 0 0 0 1px #c9973f !important; }
+.dv-karusel .dv-onizle canvas { display: block; width: 100% !important; height: auto !important; border-radius: 0 !important; }
+.dv-kom { position: absolute; top: 50%; width: 30%; max-width: 140px; aspect-ratio: 9/16; border: 0; border-radius: 16px; background-size: cover; background-position: center; opacity: .55; cursor: pointer; box-shadow: 0 8px 18px rgba(90,52,16,.18); filter: saturate(.8); }
+.dv-kom.sol { left: 4%; transform: translateY(-50%) perspective(500px) rotateY(18deg) scale(.86); }
+.dv-kom.sag { right: 4%; transform: translateY(-50%) perspective(500px) rotateY(-18deg) scale(.86); }
+.dv-ok { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e2c48d; background: #fffaf0; color: #5a3410; font-size: 1.5rem; line-height: 1; box-shadow: 0 3px 10px rgba(120,80,30,.2); cursor: pointer; }
+.dv-ok.sol { left: 2px; } .dv-ok.sag { right: 2px; }
+.dv-adsat { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 10px 0 2px; }
+.dv-adk { min-width: 58%; text-align: center; padding: 8px 22px; border-radius: 16px; background: linear-gradient(#fffaf0, #f8ecd2); border: 1px solid #e2c48d; box-shadow: 0 3px 10px rgba(120,80,30,.12); }
+.dv-adk b { display: block; font-family: var(--ya-serif); font-size: 1.12rem; color: #3a2410; }
+.dv-adk small { font-size: .8rem; color: #8a5a1c; }
+.dv-kalp { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e2c48d; background: #fffaf0; color: #8a5a1c; font-size: 1.35rem; box-shadow: 0 3px 10px rgba(120,80,30,.15); cursor: pointer; }
+.dv-kalp.on { color: #c0392b; }
+.dv-nokta { text-align: center; font-size: .74rem; font-weight: 700; color: #b08a5a; margin-bottom: 6px; }
+#page-duvar .dv-sekme4 { display: flex; gap: 0; padding: 5px; border-radius: 20px; background: #fffaf0; border: 1px solid #ecd9b4; box-shadow: 0 4px 14px rgba(120,80,30,.1); margin: 10px 0 12px; }
+#page-duvar .dv-sekme4 button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 0; border-radius: 15px; background: none; color: #3a2410; cursor: pointer; font-family: var(--ya-serif); }
+#page-duvar .dv-sekme4 button + button { border-left: 1px solid #f0e2c4; }
+#page-duvar .dv-sekme4 button span { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+#page-duvar .dv-sekme4 button b { font-size: .9rem; font-weight: 600; }
+#page-duvar .dv-sekme4 button small { font-family: var(--font-ui); font-size: .66rem; color: #8a6a48; }
+#page-duvar .dv-sekme4 button.on { flex: 1.35; flex-direction: row; justify-content: center; gap: 8px; background: linear-gradient(#4a2c14, #2e1a0b); color: #f6dca6; box-shadow: inset 0 0 0 1.5px #c9973f; border-left: 0; }
+#page-duvar .dv-sekme4 button.on + button { border-left: 0; }
+#page-duvar .dv-sekme4 button.on svg { stroke: #f6dca6; }
+#page-duvar .dv-sekme4 button.on small { color: #e0c48f; }
+.dv-kat2 { display: flex; gap: 8px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
+.dv-kat2 button { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 99px; border: 1px solid #ecd9b4; background: #fffaf0; color: #5a3410; font-family: var(--ya-serif); font-size: .9rem; cursor: pointer; }
+.dv-kat2 button i { display: grid; }
+.dv-kat2 button i svg { width: 18px; height: 18px; stroke: #b07a2e; }
+.dv-kat2 button.on { background: linear-gradient(#f5d58a, #e2b765); border-color: #d9a94e; font-weight: 700; color: #3a2410; }
+.dv-kat2 button.on i svg { stroke: #3a2410; }
+.dv-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.dv-kart { position: relative; aspect-ratio: 4/3.2; border: 0; border-radius: 14px; background-size: cover; background-position: center 38%; overflow: hidden; cursor: pointer; box-shadow: 0 4px 12px rgba(90,52,16,.18); text-align: left; padding: 0; }
+.dv-kart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(20,10,2,.72)); }
+.dv-kart.on { box-shadow: 0 0 0 3px #e2b765, 0 6px 16px rgba(90,52,16,.3); }
+.dv-kad { position: absolute; left: 8px; right: 8px; bottom: 6px; z-index: 1; display: flex; flex-direction: column; line-height: 1.15; }
+.dv-kad b { font-family: var(--ya-serif); font-size: .82rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dv-kad small { font-size: .66rem; color: #f2e2c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dv-tik, .dv-kfav { position: absolute; top: 6px; right: 6px; z-index: 1; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .85rem; }
+.dv-tik { background: linear-gradient(#f5d58a, #d9a94e); color: #3a2410; font-weight: 800; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.dv-kfav { color: #fff; border: 1.5px solid rgba(255,255,255,.9); background: rgba(0,0,0,.15); }
+.dv-kfav.on { color: #ff6b6b; border-color: #fff; background: rgba(255,255,255,.9); }
+#page-duvar .dv-kaydet { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 16px 0 10px; padding: 14px 16px; border-radius: 99px; background: linear-gradient(#5a3418, #2e1a0b) !important; color: #f6dca6 !important; border: 1.5px solid #c9973f; box-shadow: 0 6px 18px rgba(60,30,10,.3); font-family: var(--ya-serif); font-size: 1.08rem; }
+#page-duvar .dv-kaydet span { display: flex; align-items: center; gap: 8px; }
+#page-duvar .dv-kaydet svg { stroke: #f6dca6; }
+.dv-sus { font-style: normal; color: #e2b765; font-size: 1.3rem; }
+#page-duvar .dv-not { display: flex; gap: 10px; align-items: flex-start; background: #fffaf0 !important; border: 1px solid #ecd9b4 !important; border-radius: 14px; color: #5a3410 !important; }
+.dv-ibil { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #b08a5a; display: grid; place-items: center; font-family: Georgia, serif; font-style: italic; font-size: .8rem; color: #8a5a1c; }
+.dv-fara { margin-bottom: 10px; }
+body.dark-theme #page-duvar .hero-frame-box { background: radial-gradient(120% 60% at 50% 0%, #2a1c11, #21160d) !important; }
+body.dark-theme .dv-adk, body.dark-theme .dv-kalp, body.dark-theme .dv-ust-btn button, body.dark-theme .dv-ok, body.dark-theme #page-duvar .dv-sekme4, body.dark-theme .dv-kat2 button, body.dark-theme #page-duvar .dv-not { background: rgba(255,255,255,.06) !important; border-color: rgba(226,189,115,.3) !important; color: #f0d9b0 !important; }
+body.dark-theme .dv-adk b, body.dark-theme #page-duvar .yh-bas h2, body.dark-theme #page-duvar .dv-sekme4 button { color: #f3dcae; }
+#page-duvar #duvar-content { position: static !important; }
+#page-duvar .dv-ust-btn { top: 64px; right: 16px; }
+#page-duvar .dv-izgara .dv-kart { aspect-ratio: auto !important; height: 0 !important; min-height: 0 !important; padding: 0 0 80% 0 !important; display: block; }
+#page-duvar .dv-kat2 button { flex: 1 1 0; min-width: 0; padding: 7px 6px; font-size: .8rem; gap: 4px; }
+#page-duvar .dv-kat2 button i svg { width: 15px; height: 15px; }
+#page-duvar .dv-ust-btn { top: 12px; }
+#page-duvar .dv-kat2 button { white-space: nowrap; font-size: .78rem; }

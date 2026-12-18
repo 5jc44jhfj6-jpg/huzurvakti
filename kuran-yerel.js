@@ -141,8 +141,8 @@
       if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
       const L = [], iki = (n) => String(n).padStart(2, '0');
       for (let i = 1; i <= 79; i++) L.push('img/dv_k_' + iki(i) + '.jpg?v=3');
-      for (let i = 1; i <= 55; i++) L.push('img/pk_k_' + iki(i) + '.jpg?v=2');   // v77.6: yeni 55'li set   // v76.5: paylaşım arka planı küçükleri
-      ['13', '16', '17', '18', '19', '06', '22', '24', '14', '25'].forEach((n) => L.push('img/duvar_' + n + '.jpg'));
+      for (let i = 1; i <= 55; i++) L.push('img/pk_k_' + iki(i) + '.jpg?v=3');   // v77.6: yeni 55'li set   // v76.5: paylaşım arka planı küçükleri
+      ['01', '04', '06', '11', '12', '13', '15', '16', '17', '18'].forEach((n) => L.push('img/pk_' + n + '.jpg?v=3'));   // v77.6
       ['01_niyet', '02_tekbir', '03_tekbir_yakin', '04_kiyam', '05_ruku', '06_dogrulma', '07_secde', '08_celse', '09_tahiyyat', '10_selam_sag', '11_selam_sol', '12_dua']
         .forEach((n) => { L.push('img/namaz_' + n + '.jpg'); L.push('img/namaz_k_' + n + '.jpg?v=3'); });
       for (let i = 1; i <= 10; i++) L.push('img/kucuk_' + iki(i) + '.jpg');
