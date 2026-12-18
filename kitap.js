@@ -263,8 +263,14 @@
     const p0 = P[D.i], yerA = D.sabit || (p0 && p0.ilk) || 1; yz(yerAnah(), { s: D.s, a: yerA }); D.sabit = 0;   // döndürünce yer kaymasın
     // v74.1: en son kitap modunda okunduysa ana sayfadaki "Kur'an Oku" yine kitabı bu sayfada açar
     try { localStorage.setItem('hv_son_okuma', JSON.stringify({ mod: 'kitap', s: D.s, ts: Date.now() })); } catch (e) {}
-    try { if (typeof hvSetLastRead === 'function') hvSetLastRead(D.s, null, yerA, false); } catch (e) {}
+    // v77.3: "kaldığın yer" sayfa açılınca değil, sayfa gerçekten okununca (hatimZamanla) ilerler
     hatimZamanla();
+  }
+  // v77.3: sayfa ancak okunacak kadar açık kalırsa okundu sayılır (≈ 80 ms/kelime · en az 3, en çok 12 sn)
+  function sayfaSuresi(i, adet) {
+    let kel = 0;
+    for (let k = 0; k < adet; k++) { const el = kok && kok.querySelectorAll('.kt-kitap .kt-sayfa')[k]; if (el) kel += String(el.textContent || '').split(/\s+/).filter(Boolean).length; }
+    return Math.max(3000, Math.min(12000, kel * 80));
   }
   function hatimZamanla() {
     clearTimeout(D.isTm);
@@ -276,7 +282,7 @@
       if (!bas) return;
       const anah = s + ':' + bas + '-' + son; if (D.okundu[anah]) return; D.okundu[anah] = 1;
       try { if (typeof window.hvHatimIsaretle === 'function') window.hvHatimIsaretle(s, bas, son); } catch (e) {}
-    }, 1500);
+    }, sayfaSuresi(i, adet));
   }
   function ilkSayfa(a) {   // a. âyeti içeren sayfa
     const P = D.sayfalar; if (!a || a <= 1) return 0;

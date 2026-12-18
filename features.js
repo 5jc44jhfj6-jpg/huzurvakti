@@ -384,39 +384,39 @@ function renderGunlukDua(filter) {
 
 /* ══════════ ZİKİRMATİK ══════════ */
 const ZIKIR_PRESETS = [
-  { key: 'subhanallah', label: 'Sübhanallah', ar: 'سُبْحَانَ اللّٰه', target: 33 },
-  { key: 'elhamdulillah', label: 'Elhamdülillah', ar: 'اَلْحَمْدُ لِلّٰه', target: 33 },
-  { key: 'allahuekber', label: 'Allahu Ekber', ar: 'اَللّٰهُ اَكْبَر', target: 33 },
+  { key: 'subhanallah', label: 'Sübhânallâh', grup: 'tes', ar: 'سُبْحَانَ اللّٰه', target: 33 , anlam: 'Allah\'ı her türlü eksiklikten tenzih ederim' },
+  { key: 'elhamdulillah', label: 'Elhamdülillâh', grup: 'tes', ar: 'اَلْحَمْدُ لِلّٰه', target: 33 , anlam: 'Hamd yalnız Allah\'adır' },
+  { key: 'allahuekber', label: 'Allâhü Ekber', grup: 'tes', ar: 'اَللّٰهُ اَكْبَر', target: 33 , anlam: 'Allah en büyüktür' },
   // v71.6: en çok çekilen zikirler
-  { key: 'tevhid', label: 'Lâ ilâhe illallah', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ', target: 100, anlam: 'Allah’tan başka ilâh yoktur' },
-  { key: 'estagfirullah', label: 'Estağfirullah', ar: 'أَسْتَغْفِرُ اللّٰهَ', target: 100, anlam: 'Allah’tan bağışlanma dilerim' },
-  { key: 'salavat', label: 'Salavât-ı Şerîfe', ar: 'اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ', target: 100, anlam: 'Allah’ım, Efendimiz Muhammed’e salât eyle' },
-  { key: 'subhanallahivebihamdihi', label: 'Sübhânallâhi ve bihamdihî', ar: 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ', target: 100, anlam: 'Allah’ı hamdiyle tesbih ederim' },
-  { key: 'subhanallahilazim', label: 'Sübhânallâhi’l-azîm', ar: 'سُبْحَانَ اللّٰهِ الْعَظِيمِ', target: 100, anlam: 'Yüce Allah’ı tesbih ederim' },
-  { key: 'lahavle', label: 'Lâ havle ve lâ kuvvete illâ billâh', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ', target: 100, anlam: 'Güç ve kuvvet ancak Allah’ındır' },
-  { key: 'hasbunallah', label: 'Hasbünallâhu ve ni‘me’l-vekîl', ar: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ', target: 100, anlam: 'Allah bize yeter, O ne güzel vekildir' },
-  { key: 'yunus', label: 'Yûnus Duâsı', ar: 'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', target: 100, anlam: 'Senden başka ilâh yok; Sen münezzehsin, ben zalimlerden oldum' },
-  { key: 'yahayyu', label: 'Yâ Hayyu yâ Kayyûm', ar: 'يَا حَيُّ يَا قَيُّومُ', target: 100, anlam: 'Ey diri ve her şeyi ayakta tutan Allah' },
-  { key: 'yalatif', label: 'Yâ Latîf', ar: 'يَا لَطِيفُ', target: 129, anlam: 'Ey lütfu bol olan Allah' },
+  { key: 'tevhid', label: 'Lâ ilâhe illallâh', grup: 'zik', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ', target: 100, anlam: 'Allah’tan başka ilâh yoktur' },
+  { key: 'estagfirullah', label: 'Estağfirullâh', grup: 'zik', ar: 'أَسْتَغْفِرُ اللّٰهَ', target: 100, anlam: 'Allah’tan bağışlanma dilerim' },
+  { key: 'salavat', label: 'Salavât-ı Şerîfe', grup: 'zik', ar: 'اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ', target: 100, anlam: 'Allah’ım, Efendimiz Muhammed’e salât eyle' },
+  { key: 'subhanallahivebihamdihi', label: 'Sübhânallâhi ve bihamdihî', grup: 'zik', ar: 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ', target: 100, anlam: 'Allah’ı hamdiyle tesbih ederim' },
+  { key: 'subhanallahilazim', label: 'Sübhânallâhi\'l-azîm', grup: 'zik', ar: 'سُبْحَانَ اللّٰهِ الْعَظِيمِ', target: 100, anlam: 'Yüce Allah’ı tesbih ederim' },
+  { key: 'lahavle', label: 'Lâ havle ve lâ kuvvete illâ billâh', grup: 'zik', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ', target: 100, anlam: 'Güç ve kuvvet ancak Allah’ındır' },
+  { key: 'hasbunallah', label: 'Hasbünallâhu ve ni\'me\'l-vekîl', grup: 'zik', ar: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ', target: 100, anlam: 'Allah bize yeter, O ne güzel vekildir' },
+  { key: 'yunus', label: 'Yûnus Duâsı', grup: 'dua', ar: 'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', target: 100, anlam: 'Senden başka ilâh yok; Sen münezzehsin, ben zalimlerden oldum' },
+  { key: 'yahayyu', label: 'Yâ Hayyu Yâ Kayyûm', grup: 'esma', ar: 'يَا حَيُّ يَا قَيُّومُ', target: 100, anlam: 'Ey diri ve her şeyi ayakta tutan Allah' },
+  { key: 'yalatif', label: 'Yâ Latîf', grup: 'esma', ar: 'يَا لَطِيفُ', target: 129, anlam: 'Ey lütfu bol olan Allah' },
   // v72.1: daha çok çekilen zikirler (Esmâ zikirlerinde hedef, geleneğe göre ismin ebced değeri)
-  { key: 'tevhidtam', label: 'Tevhid (Lâ ilâhe illallâhu vahdehû…)', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ', target: 100, anlam: 'Allah’tan başka ilâh yoktur, O tektir, ortağı yoktur; mülk ve hamd O’nundur, O her şeye kadirdir' },
-  { key: 'bakiyat', label: 'Sübhânallâhi ve’l-hamdü lillâhi…', ar: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ', target: 100, anlam: 'Allah’ı tesbih ederim, hamd Allah’adır, Allah’tan başka ilâh yoktur, Allah en büyüktür' },
-  { key: 'istigfartam', label: 'Estağfirullâhe’l-azîm…', ar: 'أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', target: 100, anlam: 'Kendisinden başka ilâh olmayan, diri ve kayyûm olan yüce Allah’tan bağışlanma diler, O’na tövbe ederim' },
-  { key: 'rabbigfirli', label: 'Rabbiğfirlî', ar: 'رَبِّ اغْفِرْ لِي', target: 100, anlam: 'Rabbim, beni bağışla' },
-  { key: 'sehadet', label: 'Kelime-i Şehâdet', ar: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', target: 100, anlam: 'Allah’tan başka ilâh olmadığına, Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim' },
-  { key: 'kelimetevhid', label: 'Kelime-i Tevhîd', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ', target: 100, anlam: 'Allah’tan başka ilâh yoktur, Muhammed Allah’ın elçisidir' },
-  { key: 'hasbiyallah', label: 'Hasbiyallâhu lâ ilâhe illâ hû…', ar: 'حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', target: 7, anlam: 'Allah bana yeter, O’ndan başka ilâh yoktur; O’na güvendim, O büyük arşın Rabbidir (Tevbe 129)' },
-  { key: 'afuv', label: 'Allâhümme inneke afüvvün…', ar: 'اَللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', target: 100, anlam: 'Allah’ım, Sen affedicisin, affetmeyi seversin; beni affet' },
-  { key: 'besmele', label: 'Besmele', ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', target: 100, anlam: 'Rahmân ve Rahîm olan Allah’ın adıyla' },
-  { key: 'lafzatullah', label: 'Allah (Lafza-i Celâl)', ar: 'اَللّٰهُ', target: 100, anlam: 'Allah’ın zâtını bildiren özel ismi' },
-  { key: 'yarahman', label: 'Yâ Rahmân, Yâ Rahîm', ar: 'يَا رَحْمٰنُ يَا رَحِيمُ', target: 100, anlam: 'Ey dünyada ve âhirette merhamet eden Allah' },
-  { key: 'yavedud', label: 'Yâ Vedûd', ar: 'يَا وَدُودُ', target: 20, anlam: 'Ey kullarını seven ve sevilmeye lâyık olan Allah' },
-  { key: 'yafettah', label: 'Yâ Fettâh', ar: 'يَا فَتَّاحُ', target: 489, anlam: 'Ey hayır kapılarını açan Allah' },
-  { key: 'yarezzak', label: 'Yâ Rezzâk', ar: 'يَا رَزَّاقُ', target: 308, anlam: 'Ey bütün canlıların rızkını veren Allah' },
-  { key: 'yahafiz', label: 'Yâ Hafîz', ar: 'يَا حَفِيظُ', target: 998, anlam: 'Ey her şeyi koruyup gözeten Allah' },
-  { key: 'yasafi', label: 'Yâ Şâfî', ar: 'يَا شَافِي', target: 391, anlam: 'Ey şifa veren Allah' },
-  { key: 'yasabur', label: 'Yâ Sabûr', ar: 'يَا صَبُورُ', target: 298, anlam: 'Ey çok sabırlı olan Allah' },
-  { key: 'serbest', label: 'Serbest Sayaç', ar: 'لَا إِلٰهَ إِلَّا اللّٰه', target: 0 }
+  { key: 'tevhidtam', label: 'Tevhîd (vahdehû lâ şerîke leh)', grup: 'zik', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ', target: 100, anlam: 'Allah’tan başka ilâh yoktur, O tektir, ortağı yoktur; mülk ve hamd O’nundur, O her şeye kadirdir' },
+  { key: 'bakiyat', label: 'Bâkıyât-ı Sâlihât', grup: 'zik', ar: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ', target: 100, anlam: 'Allah’ı tesbih ederim, hamd Allah’adır, Allah’tan başka ilâh yoktur, Allah en büyüktür' },
+  { key: 'istigfartam', label: 'İstiğfar Duâsı', grup: 'dua', ar: 'أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', target: 100, anlam: 'Kendisinden başka ilâh olmayan, diri ve kayyûm olan yüce Allah’tan bağışlanma diler, O’na tövbe ederim' },
+  { key: 'rabbigfirli', label: 'Rabbiğfirlî', grup: 'dua', ar: 'رَبِّ اغْفِرْ لِي', target: 100, anlam: 'Rabbim, beni bağışla' },
+  { key: 'sehadet', label: 'Kelime-i Şehâdet', grup: 'zik', ar: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', target: 100, anlam: 'Allah’tan başka ilâh olmadığına, Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim' },
+  { key: 'kelimetevhid', label: 'Kelime-i Tevhîd', grup: 'zik', ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ', target: 100, anlam: 'Allah’tan başka ilâh yoktur, Muhammed Allah’ın elçisidir' },
+  { key: 'hasbiyallah', label: 'Hasbiyallâh Duâsı', grup: 'dua', ar: 'حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', target: 7, anlam: 'Allah bana yeter, O’ndan başka ilâh yoktur; O’na güvendim, O büyük arşın Rabbidir (Tevbe 129)' },
+  { key: 'afuv', label: 'Afv Duâsı', grup: 'dua', ar: 'اَللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', target: 100, anlam: 'Allah’ım, Sen affedicisin, affetmeyi seversin; beni affet' },
+  { key: 'besmele', label: 'Besmele', grup: 'zik', ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', target: 100, anlam: 'Rahmân ve Rahîm olan Allah’ın adıyla' },
+  { key: 'lafzatullah', label: 'Lafza-i Celâl (Allah)', grup: 'esma', ar: 'اَللّٰهُ', target: 100, anlam: 'Allah’ın zâtını bildiren özel ismi' },
+  { key: 'yarahman', label: 'Yâ Rahmân Yâ Rahîm', grup: 'esma', ar: 'يَا رَحْمٰنُ يَا رَحِيمُ', target: 100, anlam: 'Ey dünyada ve âhirette merhamet eden Allah' },
+  { key: 'yavedud', label: 'Yâ Vedûd', grup: 'esma', ar: 'يَا وَدُودُ', target: 20, anlam: 'Ey kullarını seven ve sevilmeye lâyık olan Allah' },
+  { key: 'yafettah', label: 'Yâ Fettâh', grup: 'esma', ar: 'يَا فَتَّاحُ', target: 489, anlam: 'Ey hayır kapılarını açan Allah' },
+  { key: 'yarezzak', label: 'Yâ Rezzâk', grup: 'esma', ar: 'يَا رَزَّاقُ', target: 308, anlam: 'Ey bütün canlıların rızkını veren Allah' },
+  { key: 'yahafiz', label: 'Yâ Hafîz', grup: 'esma', ar: 'يَا حَفِيظُ', target: 998, anlam: 'Ey her şeyi koruyup gözeten Allah' },
+  { key: 'yasafi', label: 'Yâ Şâfî', grup: 'esma', ar: 'يَا شَافِي', target: 391, anlam: 'Ey şifa veren Allah' },
+  { key: 'yasabur', label: 'Yâ Sabûr', grup: 'esma', ar: 'يَا صَبُورُ', target: 298, anlam: 'Ey çok sabırlı olan Allah' },
+  { key: 'serbest', label: 'Serbest Sayaç', grup: 'ser', ar: 'لَا إِلٰهَ إِلَّا اللّٰه', target: 0 , anlam: 'İstediğin zikri hedefsiz say' }
 ];
 let _zikirActive = 0;
 let _zikirCount = 0;
@@ -443,7 +443,14 @@ function renderZikirmatik() {
       </div>
       <div class="info-note" id="zikir-total-note"></div>`;
     const pw = document.getElementById('zikir-presets');
-    pw.innerHTML = ZIKIR_PRESETS.map((p, i) => `<button class="zikir-preset" data-i="${i}" onclick="zikirSelect(${i})"><span class="zp-ad">${p.label}</span>${p.target ? `<span class="zp-hedef">${p.target}</span>` : ''}</button>`).join('');
+    // v77.6: gruplu, anlamlı liste
+    const GRUP = [['tes', 'Namaz Tesbihatı'], ['zik', 'Zikirler'], ['dua', 'Dualar'], ['esma', "Esmâ-ül Hüsnâ"], ['ser', '']];
+    pw.innerHTML = GRUP.map(([g, ad]) => {
+      const sat = ZIKIR_PRESETS.map((p, i) => [p, i]).filter(([p]) => (p.grup || 'zik') === g);
+      if (!sat.length) return '';
+      return (ad ? `<div class="zp-grup">${ad}${g === 'esma' ? '<small>Hedef: ismin ebced değeri</small>' : ''}</div>` : '') +
+        sat.map(([p, i]) => `<button class="zikir-preset" data-i="${i}" onclick="zikirSelect(${i})"><span class="zp-m"><span class="zp-ad">${p.label}</span>${p.anlam ? `<small class="zp-an">${p.anlam}</small>` : ''}</span>${p.target ? `<span class="zp-hedef" data-k="${p.key}">${zpRozet(p)}</span>` : ''}</button>`).join('');
+    }).join('');
   }
   zikirSelect(_zikirActive, true);
   updateZikirVibBtn();
@@ -479,9 +486,11 @@ function zikirTap() {
   updateZikirTotalNote();
 }
 window.zikirTap = zikirTap;
+function zpRozet(p) { const n = hvLoad('zikir_c_' + p.key, 0) || 0; return n ? `${n % p.target || (n ? p.target : 0)}/${p.target}` : String(p.target); }
 function updateZikirCountUI() {
   const el = document.getElementById('zikir-count');
   if (el) el.textContent = _zikirCount;
+  try { const p0 = ZIKIR_PRESETS[_zikirActive]; const r = p0.target && document.querySelector('.zp-hedef[data-k="' + p0.key + '"]'); if (r) r.textContent = zpRozet(p0); } catch (e) {}
   const p = ZIKIR_PRESETS[_zikirActive];
   const tgt = document.getElementById('zikir-target');
   if (tgt && p.target) {

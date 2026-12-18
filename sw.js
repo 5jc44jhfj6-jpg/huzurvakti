@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '77.2';
+const V = '77.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,8 @@ const CORE_ASSETS = [
   './yeni.js?v=' + V,
   './ilmihal.js?v=' + V,
   './kissa.js?v=' + V,
+  './kibleharita.js?v=' + V,
+  './teheccud.js?v=' + V,
   './kavram.js?v=' + V,
   './notlar.js?v=' + V,
   './renk.js?v=' + V,
@@ -396,6 +398,8 @@ self.addEventListener('fetch', (event) => {
   const ses = req.headers.has('range') || req.destination === 'audio' || req.destination === 'video' ||
     /\.(mp3|m4a|aac|ogg|wav|mp4)$/i.test(url.pathname);
   if (ses) return;
+  // v77.4: Haritada Kıble uydu karoları önbelleğe alınmaz (tarayıcı kendisi yönetsin)
+  if (url.hostname === 'server.arcgisonline.com') return;
 
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(yaziTipi(req));
