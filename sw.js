@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '78.0';
+const V = '78.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -87,19 +87,19 @@ const CORE_ASSETS = [
   './img/ik_notlar.webp?v=w6',
   './img/ik_duvar.webp?v=w6',
   './img/kr_zemin.webp?v=w6',
-  './img/vakit_aksam.webp?v=w4',
-  './img/vakit_gece.webp?v=w4',
-  './img/vakit_ikindi.webp?v=w4',
-  './img/vakit_ogle.webp?v=w4',
-  './img/vakit_sabah.webp?v=w4',
-  './img/vakit_safak.webp?v=w4',
+  './img/sel_aksam.webp?v=s1',
+  './img/sel_gece.webp?v=s1',
+  './img/sel_ikindi.webp?v=s1',
+  './img/sel_ogle.webp?v=s1',
+  './img/sel_sabah.webp?v=s1',
+  './img/sel_safak.webp?v=s1',
   // v68.0 altın kemerli vakit kartları (internetsiz de görünsün)
-  './img/vk_safak.webp?v=w4',
-  './img/vk_gunes.webp?v=w4',
-  './img/vk_ogle.webp?v=w4',
-  './img/vk_ikindi.webp?v=w4',
-  './img/vk_aksam.webp?v=w4',
-  './img/vk_yatsi.webp?v=w4',
+  './img/vk_sel_safak.webp?v=s1',
+  './img/vk_sel_gunes.webp?v=s1',
+  './img/vk_sel_ogle.webp?v=s1',
+  './img/vk_sel_ikindi.webp?v=s1',
+  './img/vk_sel_aksam.webp?v=s1',
+  './img/vk_sel_yatsi.webp?v=s1',
   './img/sayac-serit-l.webp?v=s1',
   './img/sayac-serit-r.webp?v=s1',
   './img/sayac-serit-c.webp?v=s1',
