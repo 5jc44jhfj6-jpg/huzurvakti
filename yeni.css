@@ -539,16 +539,16 @@ body.dark-theme #page-zikirmatik.zk-yeni .zikir-presets { background: rgba(42, 2
 /* ══════════ DUA & SÛRE LİSTESİ: kartlarda küçük cami fotoğrafı ══════════ */
 .ez-grid .ez-card { position: relative; overflow: hidden; padding-top: 74px !important; }
 .ez-grid .ez-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 64px; background: center / cover no-repeat; border-bottom: 1px solid var(--border-light); }
-.ez-grid .ez-card:nth-child(10n+1)::before { background-image: url(img/kucuk_01.jpg); }
-.ez-grid .ez-card:nth-child(10n+2)::before { background-image: url(img/kucuk_06.jpg); }
-.ez-grid .ez-card:nth-child(10n+3)::before { background-image: url(img/kucuk_02.jpg); }
-.ez-grid .ez-card:nth-child(10n+4)::before { background-image: url(img/kucuk_07.jpg); }
-.ez-grid .ez-card:nth-child(10n+5)::before { background-image: url(img/kucuk_03.jpg); }
-.ez-grid .ez-card:nth-child(10n+6)::before { background-image: url(img/kucuk_08.jpg); }
-.ez-grid .ez-card:nth-child(10n+7)::before { background-image: url(img/kucuk_04.jpg); }
-.ez-grid .ez-card:nth-child(10n+8)::before { background-image: url(img/kucuk_09.jpg); }
-.ez-grid .ez-card:nth-child(10n+9)::before { background-image: url(img/kucuk_05.jpg); }
-.ez-grid .ez-card:nth-child(10n+10)::before { background-image: url(img/kucuk_10.jpg); }
+.ez-grid .ez-card:nth-child(10n+1)::before { background-image: url(img/pk_k_01.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+2)::before { background-image: url(img/pk_k_06.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+3)::before { background-image: url(img/pk_k_02.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+4)::before { background-image: url(img/pk_k_07.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+5)::before { background-image: url(img/pk_k_03.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+6)::before { background-image: url(img/pk_k_08.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+7)::before { background-image: url(img/pk_k_04.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+8)::before { background-image: url(img/pk_k_09.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+9)::before { background-image: url(img/pk_k_05.jpg?v=3); }
+.ez-grid .ez-card:nth-child(10n+10)::before { background-image: url(img/pk_k_10.jpg?v=3); }
 .ez-card-t { font-family: var(--ya-serif); }
 
 /* ══════════ GECE RUTİNİ ══════════ */
@@ -1341,7 +1341,7 @@ html.hv-buyuk #page-home .ya-metin { font-size: 17px; }
 #page-home .ya-ayet.ar-var .ya-metin { min-height: 0; }
 #page-home .ya-ayet.ar-var .ya-ar { line-height: 1.6; margin: 2px 6px 0; }
 /* v67.7: Sık dinlenenler — her sûreye ayrı cami */
-.dn-sik button { background: linear-gradient(transparent 38%, rgba(20,10,4,.82)), var(--dv, url(img/dv_k_04.jpg)) center 16% / cover no-repeat !important; }
+.dn-sik button { background: linear-gradient(transparent 38%, rgba(20,10,4,.82)), var(--dv, url(img/pk_k_01.jpg?v=3)) center 16% / cover no-repeat !important; }
 /* v67.7: Kur'an ana sayfası — arama kutusu ile Sûreler/Cüzler/Mushaf/Hatim birbirine yapışık, boşluklar kapandı */
 .kr-hero { height: 300px; padding-bottom: 8px; }
 .kr-ara-sonuc:empty { margin: 0; }
@@ -3224,4 +3224,6 @@ body.dark-theme .dv-adk b, body.dark-theme #page-duvar .yh-bas h2, body.dark-the
 #page-duvar .dv-ust-btn { top: 12px; }
 #page-duvar .dv-kat2 button { white-space: nowrap; font-size: .78rem; }
 /* v77.8: Günün Âyeti yazısı kartın altına yaslı (kullanıcı isteği) */
-#page-home .ya-metin { align-items: flex-end !important; }
+#page-home .ya-metin { align-items: safe center !important; }
+/* v78.0: tezhip önizlemeleri — kemerli üst süsleme görünsün (ortası boş olduğu için ortadan kırpınca düz görünüyordu) */
+button.tz { background-position: center 4% !important; }

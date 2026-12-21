@@ -249,7 +249,7 @@ function hvAyetCiz(v, animasyon) {
     if (bas) bas.textContent = yeni ? (v.tip === 'hadis' ? 'GÜNÜN HADİSİ' : 'GÜNÜN ÂYETİ') : (v.tip === 'hadis' ? '📿 Günün Hadisi' : '📖 Günün Âyeti');
     const met = (v.turkish || '').trim();
     const tirnakli = /[“”"«»]/.test(met);   // metinde zaten tırnak varsa ekleme
-    if (tr)  tr.textContent  = tirnakli ? met : (yeni ? ('“' + met + '”') : ('"' + met + '"'));
+    if (tr)  tr.textContent  = tirnakli ? (/^[“"«]/.test(met) || !/[”"»]$/.test(met) ? met : (yeni ? '“' : '"') + met) : (yeni ? ('“' + met + '”') : ('"' + met + '"'));
     if (src) src.textContent = yeni ? hvKartKaynak(v).replace(', ', ' · ') : ('— ' + hvKartKaynak(v));
     if (yeni && typeof hvYaAyetSigdir === 'function') hvYaAyetSigdir();
   };
@@ -2849,7 +2849,7 @@ function hvCardFit(ctx, text, maxW, maxH, opts) {
     size -= 2;
   }
   ctx.font = `${weight} ${min}px ${family}`;
-  return { size: min, lines: [String(text)], lh, family, weight };
+  return { size: min, lines: [String(text)], lh, family, weight, sigmadi: true };   // v78.0: sığmadı işareti
 }
 
 
@@ -2947,8 +2947,10 @@ async function hvBuildShareCard(data) {
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '')
     .trim().toLocaleUpperCase('tr');
 
-  const boxW = HV_CARD_W - M * 2;
-  const BOTTOM = HV_CARD_H - (yaziAlt ? 420 : (sade ? 330 : 470));   // Instagram hikayesi güvenli alanı
+  const orta = !!(sade && bg && bg._alt);   // v78.0: yeni tezhiplerde yazı süslemelerin arasında, tam ortada
+  const boxW = orta ? Math.round(HV_CARD_W * 0.72) : HV_CARD_W - M * 2;   // v78.0: yandaki süslere değmesin
+  const BOTTOM = orta ? Math.min(Math.round(HV_CARD_H * bg._alt) - 10, HV_CARD_H - 300) :   // imzanın üstünde kalsın
+    HV_CARD_H - (yaziAlt ? 420 : (sade ? 330 : 470));   // Instagram hikayesi güvenli alanı
   const LBL = yaziAlt ? 44 : 52;
   const lblH = label ? LBL + 58 : 0;
   const srcH = d.source ? 118 : 0;
@@ -2978,12 +2980,19 @@ async function hvBuildShareCard(data) {
       if (L.top <= L.avail && L.bodyFit.size >= 50) break;
     }
   } else if (sade) {   // v76.7: yazı süslemenin altında kalır; uzun âyet sığmazsa yazı küçülür (süslemenin üstüne çıkmaz)
-    const T = Math.round(HV_CARD_H * (bg._ust || 0.4));
-    for (const z of [d._pz || 1.2, 1, 0.85, 0.72, 0.6]) {
-      if (d.punto == null) d._pz = z;
-      L = yerlestir(T, 70, 62);
-      if (L.top <= L.avail || d.punto != null) break;
+    const u0 = bg._ust || 0.4;
+    // v78.0: ortalı arka planlarda (ebru) uzun âyet sığmazsa yazı alanı önce yukarı doğru büyür, sonra küçülür
+    const Ts = (orta && !bg._sabit ? [u0, u0 - 0.12, u0 - 0.24].filter(v => v >= 0.25) : [u0]).map(v => Math.round(HV_CARD_H * v) + (orta ? (bg._sabit ? 56 : 10) : 0));   // minyatürde başlık resmin çizgisine değmesin
+    let bitti = false;
+    for (const T of Ts) {
+      for (const z of (d.punto != null ? [null] : [d._pz || 1.2, 1, 0.85])) {
+        if (z != null) d._pz = z;
+        L = yerlestir(T, 70, 62);
+        if (L.top <= L.avail && !L.bodyFit.sigmadi) { bitti = true; break; }
+      }
+      if (bitti) break;
     }
+    if (!bitti && d.punto == null) for (const z of [0.72, 0.6]) { d._pz = z; L = yerlestir(Ts[Ts.length - 1], 70, 62); if (L.top <= L.avail && !L.bodyFit.sigmadi) break; }
   } else L = yerlestir(250, 80, 76);
   };
   yerlesim();
@@ -2991,10 +3000,16 @@ async function hvBuildShareCard(data) {
   const { TOP, avail, arFit, arH, bodyFit, bodyH } = L;
 
   let y = yaziAlt ? (bg._enAlt ? HV_CARD_H - 250 - L.top : Math.max(TOP, BOTTOM - L.top))   // v76.5: yeni arka planlarda yazı en altta
-                  : (sade ? Math.max(TOP, HV_CARD_H - 300 - L.top)   // v76.7: tezhipte de yazı altta
+                  : (orta ? TOP + Math.max(0, (avail - L.top) / 2) : sade ? Math.max(TOP, HV_CARD_H - 300 - L.top)   // v76.7: tezhipte de yazı altta
                   : TOP + Math.max(0, (avail - (lblH + arH + bodyH + srcH)) / 2));
   // v70: kullanıcı yazıyı sürükleyerek yukarı/aşağı taşıdıysa
-  y = Math.max(120, Math.min(HV_CARD_H - 250 - L.top, y + (Number(d.ofset) || 0)));   // v73.2: aşağı da taşınabilir (imza yazının altına kayar)
+  y = orta && bg._sabit ? Math.max(TOP, Math.min(BOTTOM - L.top, y + (Number(d.ofset) || 0)))   // v78.0: minyatürde yazı kâğıdın içinde kalır
+      : Math.max(120, Math.min(HV_CARD_H - 250 - L.top, y + (Number(d.ofset) || 0)));
+  if (orta && acik && TOP < Math.round(HV_CARD_H * (bg._ust || 0.4))) {   // v78.0: uzun yazı ebru çiçeklerine taşınca arkasına yumuşak krem perde
+    const g0 = Math.max(0, y - 90), g1 = Math.min(HV_CARD_H, y + L.top + 90);
+    const gp = ctx.createLinearGradient(0, g0, 0, g1); gp.addColorStop(0, 'rgba(250,240,220,0)'); gp.addColorStop(.18, 'rgba(250,240,220,.86)'); gp.addColorStop(.82, 'rgba(250,240,220,.86)'); gp.addColorStop(1, 'rgba(250,240,220,0)');
+    ctx.save(); ctx.fillStyle = gp; ctx.fillRect(0, g0, HV_CARD_W, g1 - g0); ctx.restore();
+  }   // v73.2: aşağı da taşınabilir (imza yazının altına kayar)
 
   if (label) {
     y += LBL;
