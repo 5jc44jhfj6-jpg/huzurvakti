@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '78.4';
+const V = '78.7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -61,7 +61,7 @@ const CORE_ASSETS = [
   './ezan.mp3',   // kendi ezan sesi — çevrimdışı da çalar (v64.8)
   // v67.0 yeni arayüz görselleri
   './img/acilis.jpg',
-  './img/kr_rahle.webp', './img/ik_df1.webp', './img/ik_df2.webp', './img/ik_df3.webp', './img/ik_df4.webp',
+  './img/kr_rahle2.webp', './img/kr_one_36.webp', './img/kr_one_67.webp', './img/kr_one_18.webp', './img/kr_one_55.webp', './img/kr_one_56.webp', './img/kr_one_48.webp', './img/ik2_sureler.webp', './img/ik2_cuzler.webp', './img/ik2_mushaf.webp', './img/ik2_hatim.webp', './img/ik2_imler.webp', './img/ik2_konular.webp', './img/ik2_notlar.webp', './img/ik2_duvar.webp', './img/ik_df1.webp', './img/ik_df2.webp', './img/ik_df3.webp', './img/ik_df4.webp',
   './img/sus_klasik_ust.webp', './img/sus_klasik_alt.webp', './img/sus_klasik_sol.webp', './img/sus_klasik_sag.webp', './img/sus_klasik_kartus.webp',
   './img/acilis2.jpg?v=1',
   './img/ikon_k_dua.png',
