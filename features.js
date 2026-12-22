@@ -4236,6 +4236,13 @@ function hvKsBaglam() {
   // v75.4: iPhone sessiz moddayken de okunsun. Web Audio varsayılan olarak sessiz düğmesine uyuyordu;
   // "oynatma" türü (Safari 16.4+) sesi müzik gibi çalar. Desteklemeyen telefonda hiçbir şey değişmez.
   try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+  // v78.4: uygulama arka plana gidip dönünce iPhone ses kartını askıya alıyor ve resume() yetmiyordu (kapatıp açınca düzeliyordu)
+  //        → takılı kalan kartı kapat, yenisini aç (dokunuşun içinde çağrıldığı için iOS izin verir)
+  if (HVK.ac && (HVK.ac.state === 'closed' || HVK.ac.state === 'interrupted' || (HVK.yenile && !HVK.plan.length))) {
+    try { HVK.ac.close(); } catch (e) {}
+    HVK.ac = null; HVK.acildi = false; HVK.tampon.clear();
+  }
+  HVK.yenile = false;
   if (!HVK.ac) { const C = window.AudioContext || window.webkitAudioContext; HVK.ac = new C(); }
   try { if (HVK.ac.state !== 'running') HVK.ac.resume(); } catch (e) {}   // dokunuşun içinde çağrılmalı (iOS)
   return HVK.ac;
@@ -4312,6 +4319,10 @@ function hvKsCal(liste, cb) {
       const src = ac.createBufferSource(); src.buffer = x.buf; src.connect(ac.destination);
       const d = Math.max(0.05, x.son - x.bas);
       src.start(t, x.bas, d);
+      if (!HVK.plan.length) {   // v78.4: ilk parça zamanlandı → 1,5 sn sonra saat ilerlemiyorsa ses kartı çalışmıyor demektir → normal oynatıcıya geç
+        const t0 = ac.currentTime, ii = i;
+        HVK.zaman.push(setTimeout(() => { if (n === HVK.nesil && ac.currentTime - t0 < 0.4) { hvKsDur(); try { if (cb.onHata) cb.onHata(ii); } catch (er) {} } }, 1500));
+      }
       src.onended = () => { const k = HVK.kaynak.indexOf(src); if (k >= 0) HVK.kaynak.splice(k, 1); };
       HVK.kaynak.push(src);
       HVK.plan.push({ i, t, d });
@@ -4324,6 +4335,8 @@ function hvKsCal(liste, cb) {
   })();
 }
 window.hvKsCal = hvKsCal;
+// v78.4: arka plana gidince bir sonraki oynatmada ses kartı yenilensin
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') HVK.yenile = true; });
 /* iOS: ses kartı yalnızca dokunuşun içinde açılabilir → oynatma düğmelerine dokunulduğunda hemen aç
    (her dokunuşta değil: başka uygulamada çalan müziği boş yere kesmesin) */
 ['touchend', 'click'].forEach(ev => document.addEventListener(ev, (e) => {
