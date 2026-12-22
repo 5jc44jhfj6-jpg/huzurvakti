@@ -3458,3 +3458,13 @@ body.dark-theme .kr-hub.krn { background: linear-gradient(#21160d, #1a120b) !imp
 .krn-hedef2 { padding: 5px 10px !important; }
 .krn-bolum { margin: 7px 0 4px !important; }
 .krn-dpanel { margin-top: 10px !important; }
+/* v78.7: Dinle → sûre seçimi */
+.krn-dsec-devam { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 4px 0 10px; border-radius: 16px; border: 1.5px solid #c99a4b; background: linear-gradient(#4a2c13, #2a170a); color: #f6e3b8; text-align: left; cursor: pointer; }
+.krn-dsec-devam svg { width: 20px; height: 20px; flex: none; }
+.krn-dsec-devam span { display: flex; flex-direction: column; } .krn-dsec-devam b { font: 600 15px Lora, serif; } .krn-dsec-devam small { font-size: 12px; opacity: .8; }
+.krn-dsec-ara { height: 42px !important; margin-bottom: 10px; background: var(--bg-card) !important; border: 1.2px solid var(--border-light) !important; }
+.krn-dsec-ara svg { color: #8a6a40 !important; } .krn-dsec-ara input { color: var(--text-main) !important; } .krn-dsec-ara input::placeholder { color: var(--text-sub) !important; }
+.krn-dsec { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow-y: auto; }
+.krn-dsec button { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; border: 1.2px solid var(--border-light); background: var(--bg-card); color: var(--text-main); cursor: pointer; text-align: left; }
+.krn-dsec button b { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.3px solid #c99a4b; color: #a8771f; font: 700 12px Outfit, sans-serif; }
+.krn-dsec button span { flex: 1; font: 600 15px Lora, serif; } .krn-dsec button small { color: var(--text-sub); font-size: 12px; }
