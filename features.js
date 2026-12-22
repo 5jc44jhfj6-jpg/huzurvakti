@@ -474,7 +474,7 @@ window.zikirSelect = zikirSelect;
 function zikirTap() {
   _zikirCount++;
   const p = ZIKIR_PRESETS[_zikirActive];
-  hvSave('zikir_c_' + p.key, _zikirCount);
+  hvSave('zikir_c_' + p.key, _zikirCount); hvSave('zikir_son', p.key);
   let total = hvLoad('zikir_total', 0) + 1;
   hvSave('zikir_total', total);
   if (hvLoad('zikir_vibrate', true)) hvVibrate(20);
