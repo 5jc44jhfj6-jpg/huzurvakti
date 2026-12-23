@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '79.5';
+const V = '79.6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -64,9 +64,6 @@ const CORE_ASSETS = [
   './img/kr_rahle2.webp', './img/ay_ust.webp', './img/ay_profil.webp', './img/ay_konum.webp', './img/ay_zil.webp', './img/ay_alarm.webp', './img/ay_kum.webp', './img/ay_mikrofon.webp', './img/ay_palet.webp', './img/ay_sandik.webp', './img/ay_kart.webp', './img/ay_arac.webp', './img/ay_bilgi.webp', './img/ay_mektup.webp', './img/tk_ust.webp', './img/tk_namaz.webp', './img/tk_kaza.webp', './img/tk_oruc.webp', './img/tk_hatim.webp', './img/tk_imsak.webp', './img/tk_takvim.webp', './img/tk_alev.webp', './img/tk_rahle.webp', './img/tk_r1.webp', './img/tk_r2.webp', './img/tk_r3.webp', './img/tk_r4.webp', './img/tk_r5.webp', './img/tk_r6.webp', './img/tk_r7.webp', './img/tk_r8.webp', './img/tk_r9.webp', './img/og_ust.webp', './img/og_k_namaz.webp', './img/og_k_kuran.webp', './img/og_k_dua.webp', './img/og_k_cocuk.webp', './img/og_fener.webp', './img/og_teheccud.webp', './img/og_soru.webp', './img/og_hac.webp', './img/og_kandil.webp', './img/og_nedir.webp', './img/og_iman.webp', './img/og_peygamber.webp', './img/og_siyer.webp', './img/og_hadis.webp', './img/og_kelime.webp', './img/og_sozluk.webp', './img/og_yarisma.webp', './img/og_bebek.webp', './img/og_zekat.webp', './img/kr_one_36.webp', './img/kr_one_67.webp', './img/kr_one_18.webp', './img/kr_one_55.webp', './img/kr_one_56.webp', './img/kr_one_48.webp', './img/ik2_sureler.webp', './img/ik2_cuzler.webp', './img/ik2_mushaf.webp', './img/ik2_hatim.webp', './img/ik2_imler.webp', './img/ik2_konular.webp', './img/ik2_notlar.webp', './img/ik2_duvar.webp', './img/ik_df1.webp', './img/ik_df2.webp', './img/ik_df3.webp', './img/ik_df4.webp',
   './img/sus_klasik_ust.webp', './img/sus_klasik_alt.webp', './img/sus_klasik_sol.webp', './img/sus_klasik_sag.webp', './img/sus_klasik_kartus.webp',
   './img/acilis2.jpg?v=1',
-  './img/ac_isik1.webp?v=1',
-  './img/ac_isik2.webp?v=1',
-  './img/ac_yazi.webp?v=1',
   './img/ikon_k_dua.png',
   './img/ikon_k_kible.png',
   './img/ikon_k_takip.png',
