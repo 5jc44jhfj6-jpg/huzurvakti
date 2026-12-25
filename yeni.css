@@ -3477,6 +3477,9 @@ body.light-theme .quran-search-bar, body .quran-search-bar { background: none !i
 @media (min-height: 761px) and (max-height: 805px) and (max-width: 599px) {
   #page-home .ya-ana:not(.ram-modu):has(#ozel-gun-serit > *) .ya-hero { height: calc(41vh - 66px) !important; }
 }
+@media (min-height: 746px) and (max-height: 760px) and (max-width: 599px) {      /* v79.9: bu aralık atlanmıştı, cuma günü 3 px taşıyordu */
+  #page-home .ya-ana:not(.ram-modu):has(#ozel-gun-serit > *) .ya-hero { height: calc(33vh - 14px) !important; }
+}
 @media (min-height: 701px) and (max-height: 745px) and (max-width: 599px) {
   #page-home .ya-ana:not(.ram-modu):has(#ozel-gun-serit > *) .ya-hero { height: calc(33vh - 20px) !important; }
 }

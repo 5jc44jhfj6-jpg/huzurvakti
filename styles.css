@@ -1310,7 +1310,7 @@ mark.hl { background: rgba(212, 175, 55, 0.42); color: #fff; border-radius: 3px;
 .im-iftar { color: #ffd36a; font-weight: 700; }
 .imsak-today { background: linear-gradient(90deg, rgba(212,175,55,0.28), rgba(212,175,55,0.12)) !important; }
 .imsak-today td { border-color: var(--gold); }
-.imsak-today .im-day { color: #fff; }
+.imsak-today .im-day { color: #8a3d06; font-weight: 700; }
 
 /* ══════════════════════════════════════════════════════════
    v55.5 — ANA SAYFA YENİDEN: uyumlu renkler + yeni geri sayım
