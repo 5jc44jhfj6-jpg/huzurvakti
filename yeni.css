@@ -2245,24 +2245,26 @@ html { touch-action: manipulation; }
 #page-home .ya-tarih { position: absolute; z-index: 3; left: 16px; right: 120px; top: 52px; font-family: var(--ya-serif); font-size: 13px; font-weight: 500; letter-spacing: .3px; color: #fff4df; text-shadow: 0 1px 4px rgba(0, 0, 0, .65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 #page-home .ya-tarih:empty { display: none; }
 /* 2) Üç Aylar bandı (Ramazan'a kalan günler, Miraç · Berat · Ramazan çizgisi) */
-#page-home .ozel-serit .ua-bant { display: block; width: 100%; padding: 6px 14px 3px; border: none; border-bottom: 1px solid var(--ya-cizgi); background: linear-gradient(#fbf2de, #f4e3c0); text-align: left; cursor: pointer; font: inherit; color: inherit; }
-.ua-bant .ua-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--ya-serif); }
-.ua-bant .ua-b { font-size: 13.5px; font-weight: 700; color: #5a3517; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ua-bant .ua-r { font-size: 13px; color: #7a4a1e; white-space: nowrap; }
-.ua-bant .ua-r b { font-size: 16px; color: #5a3517; }
-.ua-bant .ua-yol { position: relative; display: block; height: 25px; margin: 4px 8px 0 6px; }
-.ua-bant .ua-yol::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 4px; border-radius: 3px; background: rgba(168, 105, 47, .18); }
-.ua-bant .ua-dolu { position: absolute; left: 0; top: 4px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, #c98a3c, #8a531f); }
-.ua-bant .ua-n { position: absolute; top: 0; width: 0; }
-.ua-bant .ua-n em { position: absolute; left: -6px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #fffaf0; border: 2px solid #b97a35; box-sizing: border-box; }
-.ua-bant .ua-n small { position: absolute; top: 13px; left: 0; transform: translateX(-50%); font-family: var(--ya-serif); font-size: 11px; line-height: 1.1; color: #6a4a2c; white-space: nowrap; }
-.ua-bant .ua-n.sag small { left: auto; right: -7px; transform: none; }
-.ua-bant .ua-n.sol small { left: -7px; transform: none; }
-.ua-bant .ua-n.gecti em { background: #b97a35; }
-.ua-bant .ua-n.gecti small { color: #9b8a78; }
-.ua-bant .ua-n.son em { left: -7px; top: -1px; width: 14px; height: 14px; background: #8a531f; border-color: #8a531f; }
-.ua-bant .ua-n.son small { font-weight: 700; color: #5a3517; }
-.ua-bant .ua-n.bugun em { left: -4px; top: 2px; width: 8px; height: 8px; background: #5a3517; border: none; }
+/* v80.6 · Üç Aylar bandı: asılı fener + altın ışıltı. Yalnız transform/opacity oynar (pil ve iPhone'da titreme olmasın diye filtre yok) */
+#page-home .ozel-serit .ua-bant { position: relative; display: block; width: 100%; height: 62px; padding: 0; border: none; border-bottom: 1px solid var(--ya-cizgi); overflow: hidden; background: linear-gradient(#fffaf0, #f7e8c8); text-align: center; cursor: pointer; font: inherit; color: #3b2110; }
+.ua-bant .ua-isik { position: absolute; left: -16px; top: -17px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(rgba(255,195,82,.72), rgba(255,213,130,.33) 38%, transparent 68%); animation: uaIsik 8s ease-in-out infinite; }
+.ua-bant .ua-fener { position: absolute; left: 16px; top: -1px; width: 36px; height: 60px; transform-origin: 50% 0; animation: uaSal 4.4s ease-in-out infinite; }
+.ua-bant .ua-fener::before { content: ''; position: absolute; left: 50%; top: 0; width: 1.5px; height: 12px; margin-left: -.75px; background: #a8691a; }
+.ua-bant .ua-fener::after { content: ''; position: absolute; left: 0; right: 0; top: 10px; bottom: 0; background: url(img/uc_fener.webp?v=1) center / contain no-repeat; }
+.ua-bant .ua-fener i { position: absolute; z-index: 1; left: 6px; top: 27px; width: 24px; height: 26px; border-radius: 45%; background: radial-gradient(rgba(255,246,200,.9), rgba(255,205,90,.5) 45%, transparent 72%); animation: uaAlev 8s ease-in-out infinite; }
+.ua-bant .ua-toz i { position: absolute; left: 32px; top: 47px; width: 3px; height: 3px; border-radius: 50%; background: #e8a021; box-shadow: 0 0 5px 1.5px #ffcf60; opacity: 0; animation: uaToz 5s linear infinite; }
+.ua-toz i:nth-child(1) { --x: -13px; margin-left: -9px; animation-delay: -0.00s; } .ua-toz i:nth-child(2) { --x: 9px; margin-left: 5px; animation-delay: -0.72s; } .ua-toz i:nth-child(3) { --x: 16px; margin-left: 9px; animation-delay: -1.44s; } .ua-toz i:nth-child(4) { --x: -7px; margin-left: -3px; animation-delay: -2.16s; } .ua-toz i:nth-child(5) { --x: 18px; margin-left: 11px; animation-delay: -2.88s; } .ua-toz i:nth-child(6) { --x: 3px; margin-left: 1px; animation-delay: -3.60s; } .ua-toz i:nth-child(7) { --x: -17px; margin-left: -12px; animation-delay: -4.32s; }
+.ua-bant .ua-ad { position: absolute; left: 58px; width: 76px; top: 50%; transform: translateY(-50%); font: 700 15.5px/1.3 Lora, serif; } .ua-bant .ua-ad span { display: block; } .ua-bant .ua-ad.uzun span { font-size: 13px; }
+.ua-bant .ua-say { position: absolute; left: 134px; top: 5px; width: 104px; height: 52px; background: url(img/uc_cerceve.webp?v=1) center / 100% 100% no-repeat; } .ua-bant .ua-say small { display: block; margin-top: 9px; font: 600 11.5px/1 Lora, serif; } .ua-bant .ua-say b { display: block; margin-top: 2px; font: 700 20.5px/1.1 Lora, serif; color: #4a2109; }
+.ua-bant .ua-gun { position: absolute; left: 240px; right: 5px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; } .ua-bant .ua-gun > span { flex: 0 1 auto; padding: 0 3.5px; white-space: nowrap; font: 400 11.5px/1.35 Lora, serif; color: #5a3f25; } .ua-bant .ua-gun > span + span { border-left: 1px solid rgba(216,171,85,.7); } .ua-bant .ua-gun b { display: block; font: 700 11px/1.35 Lora, serif; color: #3b2110; letter-spacing: -.2px; } .ua-bant .ua-gun .gecti { opacity: .55; }
+@media (max-width: 399px) { .ua-bant .ua-fener { left: 13px; } .ua-bant .ua-ad { left: 53px; } .ua-bant .ua-say { left: 129px; } .ua-bant .ua-gun { left: 235px; } .ua-bant .ua-gun > span { padding: 0 2.5px; } }
+@media (max-width: 389px) { .ua-bant .ua-gun > span:last-child:not(.sira), .ua-bant .ua-gun > .gecti { display: none; } .ua-bant .ua-gun > span { padding: 0 7px; } }
+@media (max-width: 355px) { .ua-bant .ua-gun > span:not(.sira) { display: none; } .ua-bant .ua-gun > span + span { border: 0; } }
+@keyframes uaSal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes uaIsik { 0%, 100% { opacity: .55; transform: scale(.94); } 22% { opacity: .8; transform: scale(1.02); } 41% { opacity: .66; transform: scale(.98); } 63% { opacity: .95; transform: scale(1.07); } 82% { opacity: .7; transform: none; } }
+@keyframes uaAlev { 0%, 100% { opacity: .25; transform: scale(1, .96); } 18% { opacity: .6; transform: scale(1.03, 1.04); } 35% { opacity: .4; transform: scale(.98, 1); } 58% { opacity: .75; transform: scale(1.05, 1.07); } 79% { opacity: .42; transform: none; } }
+@keyframes uaToz { 0% { opacity: 0; transform: none; } 18% { opacity: .95; } 70% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--x), -45px); } }
+@media (prefers-reduced-motion: reduce) { .ua-bant i { animation: none !important; } }
 /* Ramazan'a Hazırlık sayfası (banda dokununca) */
 .rh { text-align: left !important; }
 .rh h3 { text-align: center; margin-bottom: 2px !important; }
@@ -3485,6 +3487,8 @@ body.light-theme .quran-search-bar, body .quran-search-bar { background: none !i
 }
 @media (max-height: 700px) and (max-width: 599px) {
   #page-home .ya-ana:not(.ram-modu):has(#ozel-gun-serit > *) .ya-hero { height: calc(33vh - 30px) !important; }
-  #page-home .ozel-serit .ua-yol { display: none; }   /* küçük ekranda Üç Aylar bandı tek satır */
-  #page-home .ozel-serit .ua-bant { padding: 8px 14px; }
+  #page-home .ozel-serit .ua-bant { height: 40px; } .ua-bant .ua-gun { display: none; }   /* küçük ekranda Üç Aylar bandı tek satır */
+  .ua-bant .ua-fener { transform: scale(.68); left: 10px; animation: none; } .ua-bant .ua-isik { top: -30px; } .ua-bant .ua-toz { display: none; }
+  .ua-bant .ua-ad { left: 48px; width: auto; font-size: 14.5px; white-space: nowrap; } .ua-bant .ua-ad span { display: inline; } .ua-bant .ua-ad:not(.uzun) span::before { content: '· '; }
+  .ua-bant .ua-say { left: auto; right: 6px; top: 5px; width: 128px; height: 30px; border-radius: 15px; border: 1.3px solid #d8ab55; box-sizing: border-box; background: #fffaf0; } .ua-bant .ua-say small, .ua-bant .ua-say b { display: inline; margin: 0; line-height: 27px; } .ua-bant .ua-say small { font-size: 12.5px; margin-right: 4px; } .ua-bant .ua-say b { font-size: 15.5px; }
 }
