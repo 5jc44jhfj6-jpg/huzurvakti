@@ -788,7 +788,7 @@ body.light-theme .quran-search-bar, body.light-theme .search-bar-wrap { backgrou
 .dn-hafiz button.on { background: linear-gradient(160deg, #3b2414, #1e1007); border-color: #3b2414; color: #f6dca6; box-shadow: 0 8px 18px rgba(40,20,5,.25); }
 .dn-hafiz button.on small { color: #e8cf9f; }
 .dn-hafiz button.on .dn-av { background: radial-gradient(circle at 35% 30%, #f6dca6, #c99645); color: #2b1a10; }
-#page-dinle .dn-ayar select.mv-qari { display: none !important; }
+#page-dinle .dn-ayar select.mv-qari:not(#dn-uyku-sec) { display: none !important; }   /* v82.0: uyku zamanlayıcısının kutusu da gizleniyordu */
 #page-dinle .dn-ayar { padding: 10px 14px !important; }
 .dn-sik { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .dn-sik button { position: relative; aspect-ratio: 1 / 1.05; border: none; border-radius: 16px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 8px; text-align: left;
@@ -3516,3 +3516,20 @@ body.light-theme .quran-search-bar, body .quran-search-bar { background: none !i
 @media (max-width: 380px) { .imsakiye-table td { font-size: .8rem; padding: 7px 1px; } .imsakiye-table th { font-size: .68rem; padding: 8px 1px; } .imsakiye-table.ram .im-wd { font-size: .6rem; } }
 .krn-et span { white-space: nowrap; }
 .imsakiye-table.ram tr.imsak-today td { background: linear-gradient(#54301a, #38200f) !important; color: #f6e3b8; border-bottom-color: #c9973f; } .imsakiye-table.ram tr.imsak-today :is(.im-imsak, .im-iftar) { color: #ffd98a; } .imsakiye-table.ram tr.imsak-today .im-day b { color: #ffe6b0; } .imsakiye-table.ram tr.imsak-today .im-wd, .imsakiye-table.ram tr.imsak-today em { color: #e6cda0; }
+
+/* ═══ v82.0 · TÜRKÇE MEÂL DİNLEME ═══ */
+.krn-dil { display: flex; gap: 4px; padding: 4px; margin: 2px 0 10px; border: 1.3px solid #dcb974; border-radius: 16px; background: linear-gradient(#f3e2bf, #f8ecd2); }
+.krn-dil button { flex: 1 1 auto; padding: 9px 6px; border: 0; border-radius: 12px; background: none; color: #6b4a28; font: 600 14px Lora, serif; white-space: nowrap; cursor: pointer; }
+.krn-dil button.on { background: linear-gradient(#4a2c13, #2a170a); color: #f6e3b8; box-shadow: 0 2px 7px rgba(60,30,8,.3), inset 0 0 0 1px rgba(214,169,87,.6); }
+.krn-yeni { position: relative; box-sizing: border-box; background: linear-gradient(100deg, #5a3518, #2a170a) !important; border: 1.3px solid #d6a957 !important; padding-right: 34px !important; }
+.krn-yeni img { box-sizing: border-box; width: 34px !important; height: 34px !important; padding: 4px !important; border: 1px solid #d6a957 !important; border-radius: 50%; background: radial-gradient(#fffaf0, #f3dfb4); }
+.krn-yeni-x { position: absolute; right: 2px; top: 50%; width: 32px; height: 40px; margin-top: -20px; border: 0; background: none; color: rgba(246,227,184,.75); font-size: 13px; cursor: pointer; }
+#page-dinle .dn-ayet-kutu { height: 178px; min-height: 0; margin-top: 2px; margin-bottom: 8px; padding: 12px 6px 8px 14px; border: 1.3px solid #dcb974; border-radius: 16px; background: linear-gradient(#fffaf0, #fbf0d8); justify-content: flex-start; }
+#page-dinle .dn-ayet-ust { padding-right: 8px; color: #8a5a1c; }
+#page-dinle .dn-ayet-sayac { color: #8a6a40; }
+#page-dinle .dn-ayet-meal { flex: 1; min-height: 0; display: flex; overflow-y: auto; padding-right: 8px; color: #2b1a10; -webkit-overflow-scrolling: touch; }
+#page-dinle .dn-ayet-meal p { width: 100%; margin: auto 0; font: 500 1.06rem/1.55 Lora, serif; text-align: center; }
+#page-dinle .dn-ayet-bos { margin: auto; color: #8a6a40; }
+#dn-uyku-sec { min-width: 0 !important; height: 38px; padding: 0 10px; border: 1.3px solid #dcb974; border-radius: 12px; background: #fffaf0; color: #4a2c13; font: 600 14px Outfit, sans-serif; }
+#page-dinle .dn-ayar .dn-uyku { width: 100%; box-sizing: border-box; }
+#page-dinle .dn-not summary { margin-top: 8px; color: #8a5a1c; font-weight: 600; cursor: pointer; } #page-dinle .dn-not details[open] summary { margin-bottom: 6px; }

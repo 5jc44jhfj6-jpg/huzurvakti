@@ -22,7 +22,7 @@
 const CACHE_NAME = 'namaz-dostu-v74.6';
 
 // Sürüm etiketli çekirdek dosyalar (sayfanın gerçekte istediği URL'ler)
-const V = '81.1';
+const V = '82.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   './hadisler.js?v=' + V,
   './app.js?v=' + V,
   './features.js?v=' + V,
+  './mealzaman.js?v=' + V,
   './mealses.js?v=' + V,
   './yeni.js?v=' + V,
   './ilmihal.js?v=' + V,
@@ -136,6 +137,7 @@ const CORE_ASSETS = [
 const SAYFA_SURE = 3500;   // sayfa açılışında ağı en fazla bu kadar bekle (ms)
 const DOSYA_SURE = 8000;   // eski sürümü elimizde olan dosya için ağ bekleme sınırı
 const DIS_SURE = 10000;    // dış servisler için ağ bekleme sınırı
+const KAPSAM = new URL('./', self.location.href).pathname;   // uygulamanın klasörü (/huzurvakti/)
 
 // ─── Kurulum: çekirdek dosyaları tek tek önbelleğe al ───
 // v73.6: Değişmemiş dosya (aynı adres, aynı etiket) eski sürümün önbelleğinden kopyalanır,
@@ -403,6 +405,9 @@ self.addEventListener('fetch', (event) => {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
 
   const sameOrigin = url.origin === self.location.origin;
+  // v81.2: Aynı adresteki başka klasörler (ör. /meal-sesi/ ses deposu) uygulamanın parçası değil:
+  // tarayıcıya bırak, önbelleğe alma (yoksa dinlenen her sûre telefonda yer kaplar)
+  if (sameOrigin && !url.pathname.startsWith(KAPSAM)) return;
 
   const isNavigation = req.mode === 'navigate' ||
     (req.headers.get('accept') || '').includes('text/html');
